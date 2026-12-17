@@ -1,0 +1,814 @@
+diff --git a/linux/keyman-config/keyman_config/fcitx_util.py b/linux/keyman-config/keyman_config/fcitx_util.py
+index 1d98ef6..817e35a 100644
+--- a/linux/keyman-config/keyman_config/fcitx_util.py
++++ b/linux/keyman-config/keyman_config/fcitx_util.py
+@@ -1,14 +1,174 @@
++"""
++Turn Keyman keyboards on and off in fcitx5.
++
++fcitx5 finds the keyboards by itself: its Keyman module (fcitx5-keyman) lists every
++keyboard in the keyman data folders as the input method "keyman:<keyboard id>". A
++keyboard can be typed with once it is in the current group of input methods.
++"""
++import logging
++import shutil
+ import subprocess
++import time
+ 
+ import dbus
+ 
++from keyman_config import _
++
++FCITX_BUS = 'org.fcitx.Fcitx5'
++FCITX_CONTROLLER = 'org.fcitx.Fcitx.Controller1'
++WAIT_SECONDS = 10
++
++
++class FcitxError(Exception):
++    """fcitx5 could not do what it was asked to"""
++
+ 
+ def is_fcitx_running():
+     try:
+         for service in dbus.SessionBus().list_names():
+-            if service == 'org.fcitx.Fcitx5':
++            if service == FCITX_BUS:
+                 return True
+         return False
+     except Exception:
+         return False
+ 
++
++def get_fcitx_keyboard_id(keyboard_id):
++    return f'keyman:{keyboard_id}'
++
++
++def get_keyboards_on():
++    """
++    Returns:
++        set: ids of the Keyman keyboards that are turned on
++    """
++    try:
++        methods = _get_group(_get_controller())[2]
++    except dbus.DBusException as e:
++        logging.warning('Could not get the input methods from fcitx5: %s', e)
++        return set()
++    prefix = get_fcitx_keyboard_id('')
++    return {method[len(prefix):] for method, _layout in methods if method.startswith(prefix)}
++
++
++def set_keyboards_on(keyboard_ids, on):
++    """
++    Add keyboards to the current group of input methods, or take them out of it
++
++    Args:
++        keyboard_ids (list): Keyboard IDs
++        on (bool): True to turn the keyboards on, False to turn them off
++    """
++    try:
++        _set_keyboards_on([get_fcitx_keyboard_id(id) for id in keyboard_ids], on)
++    except dbus.DBusException as e:
++        raise FcitxError(_('fcitx5 does not answer: {error}').format(error=e.get_dbus_message())) from e
++
++
++def add_keyboards(keyboard_ids):
++    """
++    Let fcitx5 find keyboards that were just copied into place, and turn on the new ones.
++    Keyboards that fcitx5 knew before stay on or off, as they were.
++
++    Args:
++        keyboard_ids (list): Keyboard IDs
++    """
++    try:
++        controller = _get_controller()
++        methods = [get_fcitx_keyboard_id(id) for id in keyboard_ids]
++        new_methods = [method for method in methods if method not in _get_known_methods(controller)]
++        if len(new_methods) < len(methods):
++            # fcitx5 goes on using the old version of a keyboard until it restarts
++            _restart_fcitx(controller)
++        else:
++            controller.Refresh()
++        _wait_for_methods(methods)
++        _set_keyboards_on(new_methods, True)
++    except dbus.DBusException as e:
++        raise FcitxError(_('fcitx5 does not answer: {error}').format(error=e.get_dbus_message())) from e
++
++
++def forget_keyboards():
++    """
++    Let fcitx5 forget keyboards whose files were deleted
++    """
++    try:
++        _restart_fcitx(_get_controller())
++    except dbus.DBusException as e:
++        logging.warning('Could not restart fcitx5: %s', e)
++
++
++def _get_controller():
++    proxy = dbus.SessionBus().get_object(FCITX_BUS, '/controller', introspect=False)
++    return dbus.Interface(proxy, FCITX_CONTROLLER)
++
++
++def _get_known_methods(controller):
++    return {str(method[0]) for method in controller.AvailableInputMethods()}
++
++
++def _get_group(controller):
++    group = str(controller.CurrentInputMethodGroup())
++    layout, methods = controller.InputMethodGroupInfo(group)
++    return group, str(layout), [(str(method), str(override)) for method, override in methods]
++
++
++def _set_keyboards_on(methods, on):
++    controller = _get_controller()
++    group, layout, before = _get_group(controller)
++    if on:
++        if any(method not in _get_known_methods(controller) for method in methods):
++            controller.Refresh()
++            _wait_for_methods(methods)
++        present = [method for method, _layout in before]
++        after = before + [(method, '') for method in methods if method not in present]
++    else:
++        after = [item for item in before if item[0] not in methods]
++    if after == before:
++        return
++
++    if not on and str(controller.CurrentInputMethod()) in methods:
++        # go back to the normal keyboard before its replacement disappears
++        controller.Deactivate()
++    controller.SetInputMethodGroupInfo(group, layout, dbus.Array(after, signature='(ss)'))
++    if _get_group(controller)[2] != after:
++        # fcitx5 silently drops what it doesn't know
++        raise FcitxError(_('fcitx5 did not accept the change.'))
++
++
++def _restart_fcitx(controller):
++    # Omarchy runs fcitx5 as a service and has its own command to restart it
++    if command := shutil.which('omarchy-restart-xcompose'):
++        result = subprocess.run([command], capture_output=True, text=True, check=False)
++        if result.returncode == 0:
++            return
++        logging.warning('%s failed: %s', command, result.stderr.strip())
++
++    owner = _get_owner()
++    controller.Restart()
++    deadline = time.monotonic() + WAIT_SECONDS
++    while time.monotonic() < deadline and _get_owner() in (None, owner):
++        time.sleep(0.1)
++
++
++def _get_owner():
++    try:
++        return str(dbus.SessionBus().get_name_owner(FCITX_BUS))
++    except dbus.DBusException:
++        return None
++
++
++def _wait_for_methods(methods):
++    deadline = time.monotonic() + WAIT_SECONDS
++    while True:
++        try:
++            missing = [method for method in methods if method not in _get_known_methods(_get_controller())]
++        except dbus.DBusException:
++            # still starting
++            missing = methods
++        if not missing:
++            return
++        if time.monotonic() > deadline:
++            raise FcitxError(
++                _('fcitx5 does not see the keyboard. Is its Keyman module (fcitx5-keyman) installed?'))
++        time.sleep(0.1)
+diff --git a/linux/keyman-config/keyman_config/ibus_util.py b/linux/keyman-config/keyman_config/ibus_util.py
+index 639d0a0..041601e 100644
+--- a/linux/keyman-config/keyman_config/ibus_util.py
++++ b/linux/keyman-config/keyman_config/ibus_util.py
+@@ -10,8 +10,12 @@ import time
+ 
+ import gi
+ 
+-gi.require_version('IBus', '1.0')
+-from gi.repository import IBus
++try:
++    gi.require_version('IBus', '1.0')
++    from gi.repository import IBus
++except (ImportError, ValueError):
++    # not needed with fcitx5
++    IBus = None
+ from packaging import version
+ 
+ from keyman_config.gnome_keyboards_util import is_gnome_desktop
+diff --git a/linux/keyman-config/keyman_config/install_kmp.py b/linux/keyman-config/keyman_config/install_kmp.py
+index 5408c7e..fbe69f1 100755
+--- a/linux/keyman-config/keyman_config/install_kmp.py
++++ b/linux/keyman-config/keyman_config/install_kmp.py
+@@ -13,7 +13,7 @@ from keyman_config.canonical_language_code_utils import CanonicalLanguageCodeUti
+ from keyman_config.convertico import checkandsaveico, extractico
+ from keyman_config.custom_keyboards import CustomKeyboards
+ from keyman_config.dbus_util import get_keyman_config_service
+-from keyman_config.fcitx_util import is_fcitx_running
++from keyman_config.fcitx_util import FcitxError, add_keyboards, is_fcitx_running
+ from keyman_config.get_kmp import (InstallLocation, get_keyboard_data,
+                                    get_keyboard_dir, get_keyman_doc_dir,
+                                    get_keyman_font_dir)
+@@ -21,7 +21,7 @@ from keyman_config.gnome_keyboards_util import (GnomeKeyboardsUtil,
+                                                 get_ibus_keyboard_id,
+                                                 is_gnome_desktop)
+ from keyman_config.ibus_util import get_ibus_bus, install_to_ibus, restart_ibus
+-from keyman_config.kmpmetadata import KMFileTypes, get_metadata
++from keyman_config.kmpmetadata import KMFileTypes, get_metadata, save_metadata
+ from keyman_config.kvk2ldml import convert_kvk_to_ldml, output_ldml
+ 
+ # TODO userdir install
+@@ -258,7 +258,7 @@ class InstallKmp():
+             language = self._add_custom_keyboard(firstKeyboard, packageDir, requested_language)
+ 
+         if is_fcitx_running():
+-            return self._install_keyboards_to_fcitx()
++            return self._install_keyboards_to_fcitx(keyboards, packageDir)
+ 
+         restart_ibus()
+         if is_gnome_desktop():
+@@ -295,8 +295,14 @@ class InstallKmp():
+         gnomeKeyboardsUtil.write_input_sources(sources)
+         return ''
+ 
+-    def _install_keyboards_to_fcitx(self):
+-        return _('Please use fcitx5-configtool to add the keyboard to the desired group')
++    def _install_keyboards_to_fcitx(self, keyboards, packageDir):
++        # fcitx5-keyman doesn't read the kmp.inf of old packages
++        save_metadata(packageDir)
++        try:
++            add_keyboards([kb['id'] for kb in keyboards])
++        except FcitxError as e:
++            return _('The keyboard is installed, but it could not be turned on.') + '\n\n' + str(e)
++        return ''
+ 
+ 
+ def extract_kmp(kmpfile, directory):
+diff --git a/linux/keyman-config/keyman_config/install_window.py b/linux/keyman-config/keyman_config/install_window.py
+index cb25893..40a19ad 100755
+--- a/linux/keyman-config/keyman_config/install_window.py
++++ b/linux/keyman-config/keyman_config/install_window.py
+@@ -6,7 +6,6 @@ import contextlib
+ import logging
+ import os
+ import pathlib
+-import subprocess
+ import sys
+ import tempfile
+ import webbrowser
+@@ -25,7 +24,6 @@ from gi.repository import Gtk, WebKit2
+ 
+ from keyman_config import _, secure_lookup
+ from keyman_config.accelerators import bind_accelerator, init_accel
+-from keyman_config.fcitx_util import is_fcitx_running
+ from keyman_config.get_kmp import (InstallLocation, get_keyboard_dir,
+                                    get_keyman_dir)
+ from keyman_config.install_kmp import (InstallError, InstallStatus,
+@@ -358,19 +356,13 @@ class InstallKmpWindow(Gtk.Dialog):
+         logging.info("Installing keyboard")
+         try:
+             if result := install_kmp(self.kmpfile, language=self.language):
+-                # If install_kmp returns a string, it is an instruction for the end user,
+-                # because for fcitx they will need to take extra steps to complete
+-                # installation themselves.
++                # If install_kmp returns a string, the files are in place but the
++                # keyboard could not be turned on. It tells the end user why.
+                 dialog = Gtk.MessageDialog(
+                   self, 0, Gtk.MessageType.INFO,
+                   Gtk.ButtonsType.OK, result)
+                 dialog.run()
+                 dialog.destroy()
+-                if is_fcitx_running():
+-                    try:
+-                        subprocess.run(['fcitx5-configtool'])
+-                    except FileNotFoundError:
+-                        logging.warning('Ignoring not found fcitx5-configtool')
+ 
+             if self.viewwindow:
+                 self.viewwindow.refresh_installed_kmp()
+diff --git a/linux/keyman-config/keyman_config/keyboard_layouts_model.py b/linux/keyman-config/keyman_config/keyboard_layouts_model.py
+index d6e9ff7..cd285f4 100644
+--- a/linux/keyman-config/keyman_config/keyboard_layouts_model.py
++++ b/linux/keyman-config/keyman_config/keyboard_layouts_model.py
+@@ -20,10 +20,13 @@ class Model(IntEnum):
+     INSTALLPATH = 6
+     WELCOMEFILE = 7
+     OPTIONSFILE = 8
++    KEYBOARDID = 9
++    ON = 10
+ 
+ 
+ def create_kbd_layouts_model():
+-    return Gtk.ListStore(
++    # A package with several keyboards has a row below it for each of them
++    return Gtk.TreeStore(
+       # Keep in sync with Model above
+       GdkPixbuf.Pixbuf,  # icon
+       str,    # name
+@@ -33,4 +36,6 @@ def create_kbd_layouts_model():
+       str,    # InstallLocation area
+       str,    # Tooltip with InstallLocation path
+       str,    # path to welcome file if it exists or None
+-      str)    # path to options file if it exists or None
++      str,    # path to options file if it exists or None
++      str,    # keyboard ID, or None for a package with several keyboards
++      bool)   # whether the keyboard is turned on (fcitx5 only)
+diff --git a/linux/keyman-config/keyman_config/keyboard_layouts_widget.py b/linux/keyman-config/keyman_config/keyboard_layouts_widget.py
+index d676413..85f6439 100644
+--- a/linux/keyman-config/keyman_config/keyboard_layouts_widget.py
++++ b/linux/keyman-config/keyman_config/keyboard_layouts_widget.py
+@@ -11,6 +11,7 @@ gi.require_version('Gtk', '3.0')
+ from gi.repository import Gtk
+ 
+ from keyman_config import _
++from keyman_config.fcitx_util import FcitxError, get_keyboards_on, is_fcitx_running, set_keyboards_on
+ from keyman_config.get_kmp import (InstallLocation, get_keyboard_dir,
+                                    get_keyman_dir)
+ from keyman_config.keyboard_details import KeyboardDetailsView
+@@ -47,6 +48,13 @@ class KeyboardLayoutsWidget(Gtk.Box):
+         column = Gtk.TreeViewColumn(_("Area"), renderer, text=Model.AREA)
+         self.tree.append_column(column)
+ 
++        if is_fcitx_running():
++            self._add_on_column()
++
++        # show the keyboards of every package, also after the list was refreshed
++        self.tree.expand_all()
++        store.connect("row-has-child-toggled", lambda model, path, _iter: self.tree.expand_row(path, False))
++
+         self.tree.set_tooltip_column(column=Model.INSTALLPATH)
+ 
+         select = self.tree.get_selection()
+@@ -56,6 +64,36 @@ class KeyboardLayoutsWidget(Gtk.Box):
+ 
+         self.pack_start(self._add_keyboard_buttons(), False, False, 12)
+ 
++    def _add_on_column(self):
++        renderer = Gtk.CellRendererToggle()
++        renderer.connect("toggled", self._on_keyboard_toggled)
++        # i18n: column header in table displaying installed keyboards: is the keyboard turned on?
++        column = Gtk.TreeViewColumn(_("On"), renderer, active=Model.ON)
++        column.set_cell_data_func(
++          renderer, lambda _column, cell, model, treeiter, _data:
++          cell.set_visible(model[treeiter][Model.KEYBOARDID] is not None))
++        self.tree.insert_column(column, 0)
++        # Another program may have turned keyboards on or off meanwhile
++        self.parent.connect("focus-in-event", lambda *_args: self._update_on_column())
++        self._update_on_column()
++
++    def _update_on_column(self):
++        on = get_keyboards_on()
++
++        def update(model, _path, treeiter):
++            model[treeiter][Model.ON] = model[treeiter][Model.KEYBOARDID] in on
++        self.tree.get_model().foreach(update)
++
++    def _on_keyboard_toggled(self, _renderer, path):
++        row = self.tree.get_model()[path]
++        try:
++            set_keyboards_on([row[Model.KEYBOARDID]], not row[Model.ON])
++        except FcitxError as e:
++            dialog = Gtk.MessageDialog(self.parent, 0, Gtk.MessageType.ERROR, Gtk.ButtonsType.OK, str(e))
++            dialog.run()
++            dialog.destroy()
++        self._update_on_column()
++
+     def _add_keyboard_buttons(self):
+         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+ 
+@@ -117,7 +155,8 @@ class KeyboardLayoutsWidget(Gtk.Box):
+             else:
+                 self.help_button.set_sensitive(False)
+             # options file if it exists
+-            if model[treeiter][Model.OPTIONSFILE]:
++            if model[treeiter][Model.OPTIONSFILE] and not is_fcitx_running():
++                # fcitx5-keyman doesn't read the options that the form saves
+                 self.options_button.set_sensitive(True)
+             else:
+                 self.options_button.set_sensitive(False)
+diff --git a/linux/keyman-config/keyman_config/kmpmetadata.py b/linux/keyman-config/keyman_config/kmpmetadata.py
+index 82e90b1..853f24a 100755
+--- a/linux/keyman-config/keyman_config/kmpmetadata.py
++++ b/linux/keyman-config/keyman_config/kmpmetadata.py
+@@ -4,6 +4,7 @@ import configparser
+ import json
+ import logging
+ import os
++import re
+ import sys
+ from enum import Enum
+ from json.decoder import JSONDecodeError
+@@ -385,16 +386,15 @@ def parseinfdata(inffile, verbose=False):
+             info['version'] = {'description': "1.0"}
+         # inf file may not have keyboards in legacy kmps so generate it if needed
+         if files and not keyboards:
+-            id = "unknown"
+             keyboards = []
+             for kbfile in files:
+                 if kbfile['type'] == KMFileTypes.KM_KMX:
+                     id = os.path.basename(os.path.splitext(kbfile['name'])[0])
+-                    keyboards = [{
+-                      'name': id,
++                    keyboards.append({
++                      'name': re.sub('^Keyboard ', '', kbfile['description']) or id,
+                       'id': id,
+                       'version': secure_lookup(info, 'version', 'description')
+-                    }]
++                    })
+ 
+         kblist = []
+         if files:
+@@ -415,6 +415,30 @@ def parseinfdata(inffile, verbose=False):
+     return info, system, options, keyboards, files
+ 
+ 
++def save_metadata(packageDir):
++    """
++    Write a kmp.json for a package that only has the older kmp.inf
++
++    Args:
++        packageDir (str): Directory the package was extracted to
++    """
++    jsonfile = os.path.join(packageDir, 'kmp.json')
++    if os.path.isfile(jsonfile):
++        return
++    info, system, options, keyboards, files = parseinfdata(os.path.join(packageDir, 'kmp.inf'))
++    if not keyboards:
++        return
++    data = {
++        'system': system or {},
++        'options': options or {},
++        'info': info,
++        'files': [{'name': f['name'], 'description': f['description']} for f in files or []],
++        'keyboards': keyboards
++    }
++    with open(jsonfile, 'w', encoding='utf-8') as write_file:
++        json.dump(data, write_file, ensure_ascii=False, indent=2)
++
++
+ def parsemetadata(jsonfile, verbose=False):
+     """
+     Parse the metadata in a kmp.json file.
+diff --git a/linux/keyman-config/keyman_config/list_installed_kmp.py b/linux/keyman-config/keyman_config/list_installed_kmp.py
+index 2bac9c8..ac48ea5 100755
+--- a/linux/keyman-config/keyman_config/list_installed_kmp.py
++++ b/linux/keyman-config/keyman_config/list_installed_kmp.py
+@@ -61,6 +61,7 @@ def get_installed_kmp_paths(check_paths):
+                 description (str): Keyboard description
+                 has_kbjson (bool): Keyboard is in the json file
+                 has_kboptions (bool): Keyboard uses options.htm form
++                keyboards (list): (id, name) of every keyboard in the package
+     """
+     installed_keyboards = {}
+     for keymanpath in check_paths:
+@@ -107,7 +108,8 @@ def get_installed_kmp_paths(check_paths):
+                         "packageID": o, "keyboardID": keyboardID, "name": name,
+                         "kmpname": md_name, "version": version, "kmpversion": md_version,
+                         "areapath": keymanpath, "description": description,
+-                        "has_kbjson": has_kbjson, "has_kboptions": has_kboptions}
++                        "has_kbjson": has_kbjson, "has_kboptions": has_kboptions,
++                        "keyboards": [(kb['id'], kb.get('name') or kb['id']) for kb in keyboards or []]}
+     return installed_keyboards
+ 
+ 
+diff --git a/linux/keyman-config/keyman_config/uninstall_kmp.py b/linux/keyman-config/keyman_config/uninstall_kmp.py
+index 9fc302c..bd7f4fa 100755
+--- a/linux/keyman-config/keyman_config/uninstall_kmp.py
++++ b/linux/keyman-config/keyman_config/uninstall_kmp.py
+@@ -8,7 +8,7 @@ from shutil import rmtree
+ from keyman_config import _
+ from keyman_config.custom_keyboards import CustomKeyboards
+ from keyman_config.dbus_util import get_keyman_config_service
+-from keyman_config.fcitx_util import is_fcitx_running
++from keyman_config.fcitx_util import FcitxError, forget_keyboards, is_fcitx_running, set_keyboards_on
+ from keyman_config.get_kmp import (InstallLocation, get_keyboard_dir,
+                                    get_keyman_doc_dir, get_keyman_font_dir)
+ from keyman_config.gnome_keyboards_util import (GnomeKeyboardsUtil,
+@@ -55,7 +55,7 @@ def _uninstall_kmp_common(location, packageID, removeLanguages):
+         logging.info(f'Uninstalling {where} keyboard: "{packageID}"')
+         if keyboards:
+             if is_fcitx_running():
+-                _uninstall_keyboards_from_fcitx5()
++                _uninstall_keyboards_from_fcitx5(keyboards)
+             elif is_gnome_desktop():
+                 _uninstall_keyboards_from_gnome(keyboards, kbdir)
+             else:
+@@ -81,6 +81,9 @@ def _uninstall_kmp_common(location, packageID, removeLanguages):
+     _uninstall_dir('documentation', kbdocdir)
+     _uninstall_dir('font', kbfontdir)
+ 
++    if removeLanguages and keyboards and is_fcitx_running():
++        forget_keyboards()
++
+     if error_dirs:
+         msg = _('You do not have permission to uninstall the files in %s. You need to run this with `sudo`.') % ', '.join(error_dirs)
+         logging.error(msg)
+@@ -132,8 +135,12 @@ def _uninstall_keyboards_from_gnome(keyboards, packageDir):
+     gnomeKeyboardsUtil.write_input_sources(sources)
+ 
+ 
+-def _uninstall_keyboards_from_fcitx5():
+-    return _('Please use fcitx5-configtool to remove the keyboard from the group')
++def _uninstall_keyboards_from_fcitx5(keyboards):
++    try:
++        set_keyboards_on([kb['id'] for kb in keyboards], False)
++    except FcitxError as e:
++        # fcitx5 drops keyboards without files by itself when it starts again
++        logging.warning(e)
+ 
+ 
+ def uninstall_kmp(packageID, sharedarea=False, removeLanguages=True):
+diff --git a/linux/keyman-config/keyman_config/view_installed.py b/linux/keyman-config/keyman_config/view_installed.py
+index c8416df..13236a3 100755
+--- a/linux/keyman-config/keyman_config/view_installed.py
++++ b/linux/keyman-config/keyman_config/view_installed.py
+@@ -19,7 +19,7 @@ from keyman_config.accelerators import bind_accelerator, init_accel
+ from keyman_config.convertico import checkandsaveico
+ from keyman_config.dbus_util import get_keyman_config_service
+ from keyman_config.downloadkeyboard import DownloadKmpWindow
+-from keyman_config.fcitx_util import is_fcitx_running
++from keyman_config.fcitx_util import get_keyboards_on, is_fcitx_running
+ from keyman_config.get_kmp import (InstallLocation, get_keyboard_dir,
+                                    get_install_area_string, get_keyman_dir)
+ from keyman_config.ibus_util import IbusDaemon, verify_ibus_daemon
+@@ -149,7 +149,11 @@ class ViewInstalledWindow(ViewInstalledWindowBase):
+         self.store = create_kbd_layouts_model()
+         self.refresh_installed_kmp()
+         stack.add_titled(KeyboardLayoutsWidget(self, self.store, self.restart), "KeyboardLayouts", _("Keyboard Layouts"))
+-        stack.add_titled(OptionsWidget(self.sentry), "Options", _("Options"))
++        if not is_fcitx_running():
++            # these options are for the IBus engine
++            stack.add_titled(OptionsWidget(self.sentry), "Options", _("Options"))
++        else:
++            sidebar.set_no_show_all(True)
+         return outerHbox
+ 
+     def _add_app_buttons(self):
+@@ -228,7 +232,7 @@ class ViewInstalledWindow(ViewInstalledWindowBase):
+                 logging.info(f"Error reading icon file {icofile_name}: {value.message}")
+                 icofile = None
+ 
+-            store.append([
++            row = [
+               icofile,
+               kmpdata['name'],
+               kmpdata['kmpversion'],
+@@ -237,7 +241,15 @@ class ViewInstalledWindow(ViewInstalledWindowBase):
+               get_install_area_string(install_area),
+               path.replace(os.path.expanduser('~'), '~'),
+               welcome_file,
+-              options_file])
++              options_file]
++            keyboards = kmpdata['keyboards']
++            single = len(keyboards) == 1
++            on = self.keyboards_on
++            parent = store.append(None, row + [keyboards[0][0] if single else None, single and keyboards[0][0] in on])
++            if not single:
++                for id, name in keyboards:
++                    # only the package row shows the icon, version and area
++                    store.append(parent, [None, name, '', row[3], install_area, ''] + row[6:] + [id, id in on])
+ 
+     def _try_restore_package_json(self, packageId, area):
+         packageDir = get_keyman_dir(area)
+@@ -258,6 +270,7 @@ class ViewInstalledWindow(ViewInstalledWindowBase):
+         logging.debug("Refreshing listview")
+         self.store.clear()
+         self.incomplete_kmp = []
++        self.keyboards_on = get_keyboards_on() if is_fcitx_running() else set()
+         self._add_keyboards_from_area(InstallLocation.User)
+         self._add_keyboards_from_area(InstallLocation.Shared)
+         self._add_keyboards_from_area(InstallLocation.OS)
+diff --git a/linux/keyman-config/km-config b/linux/keyman-config/km-config
+index 2107232..73e94fc 100755
+--- a/linux/keyman-config/km-config
++++ b/linux/keyman-config/km-config
+@@ -56,6 +56,7 @@ if __name__ == '__main__':
+         sys.exit(1)
+ 
+     # Add these imports only after the check for missing dependencies!
++    from keyman_config.fcitx_util import is_fcitx_running
+     from keyman_config.handle_install import download_and_install_package
+     from keyman_config.ibus_util import verify_ibus_daemon
+     from keyman_config.view_installed import ViewInstalledWindow
+@@ -63,7 +64,8 @@ if __name__ == '__main__':
+ 
+     logging.info('Keyman version %s %s', __versionwithtag__, __pkgversion__)
+ 
+-    verify_ibus_daemon(False)
++    if not is_fcitx_running():
++        verify_ibus_daemon(False)
+ 
+     if args.install:
+         download_and_install_package(args.install)
+diff --git a/linux/keyman-config/locale/keyman-config.pot b/linux/keyman-config/locale/keyman-config.pot
+index ed37715..c4f4ece 100644
+--- a/linux/keyman-config/locale/keyman-config.pot
++++ b/linux/keyman-config/locale/keyman-config.pot
+@@ -339,3 +339,24 @@ msgstr ""
+ #: keyman_config/welcome.py:45
+ msgid "_OK"
+ msgstr ""
++
++#. i18n: column header in table displaying installed keyboards: is the keyboard turned on?
++#: keyman_config/keyboard_layouts_widget.py
++msgid "On"
++msgstr ""
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not answer: {error}"
++msgstr ""
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 did not accept the change."
++msgstr ""
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not see the keyboard. Is its Keyman module (fcitx5-keyman) installed?"
++msgstr ""
++
++#: keyman_config/install_kmp.py
++msgid "The keyboard is installed, but it could not be turned on."
++msgstr ""
+diff --git a/linux/keyman-config/locale/ru_RU.po b/linux/keyman-config/locale/ru_RU.po
+index 5948898..11777b6 100644
+--- a/linux/keyman-config/locale/ru_RU.po
++++ b/linux/keyman-config/locale/ru_RU.po
+@@ -330,3 +330,23 @@ msgstr "Открыть в веб-браузере по умолчанию для
+ msgid "_OK"
+ msgstr "_OK"
+ 
++#. i18n: column header in table displaying installed keyboards: is the keyboard turned on?
++#: keyman_config/keyboard_layouts_widget.py
++msgid "On"
++msgstr "Вкл."
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not answer: {error}"
++msgstr "fcitx5 не отвечает: {error}"
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 did not accept the change."
++msgstr "fcitx5 не принял изменение."
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not see the keyboard. Is its Keyman module (fcitx5-keyman) installed?"
++msgstr "fcitx5 не видит клавиатуру. Установлен ли его модуль Keyman (fcitx5-keyman)?"
++
++#: keyman_config/install_kmp.py
++msgid "The keyboard is installed, but it could not be turned on."
++msgstr "Клавиатура установлена, но включить её не удалось."
+diff --git a/linux/keyman-config/locale/uk_UA.po b/linux/keyman-config/locale/uk_UA.po
+index 2d68b91..16d8613 100644
+--- a/linux/keyman-config/locale/uk_UA.po
++++ b/linux/keyman-config/locale/uk_UA.po
+@@ -330,3 +330,23 @@ msgstr "Відкрити в веб-браузері за замовчуванн
+ msgid "_OK"
+ msgstr "_OK"
+ 
++#. i18n: column header in table displaying installed keyboards: is the keyboard turned on?
++#: keyman_config/keyboard_layouts_widget.py
++msgid "On"
++msgstr "Увімк."
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not answer: {error}"
++msgstr "fcitx5 не відповідає: {error}"
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 did not accept the change."
++msgstr "fcitx5 не прийняв зміну."
++
++#: keyman_config/fcitx_util.py
++msgid "fcitx5 does not see the keyboard. Is its Keyman module (fcitx5-keyman) installed?"
++msgstr "fcitx5 не бачить клавіатуру. Чи встановлено його модуль Keyman (fcitx5-keyman)?"
++
++#: keyman_config/install_kmp.py
++msgid "The keyboard is installed, but it could not be turned on."
++msgstr "Клавіатуру встановлено, але ввімкнути її не вдалося."
+diff --git a/linux/keyman-config/tests/fcitx_util_tests.py b/linux/keyman-config/tests/fcitx_util_tests.py
+new file mode 100644
+index 0000000..9cfefcc
+--- /dev/null
++++ b/linux/keyman-config/tests/fcitx_util_tests.py
+@@ -0,0 +1,120 @@
++#!/usr/bin/python3
++import unittest
++from unittest.mock import patch
++
++import dbus
++
++from keyman_config import fcitx_util
++from keyman_config.fcitx_util import FcitxError, add_keyboards, get_keyboards_on, set_keyboards_on
++
++
++class FakeController:
++    """Behaves like fcitx5: it finds new keyboards on Refresh() or a restart only"""
++
++    def __init__(self, known, group, on_disk=()):
++        self.known = ['keyboard-us'] + [f'keyman:{id}' for id in known]
++        self.on_disk = self.known + [f'keyman:{id}' for id in on_disk]
++        self.group = [(method, '') for method in group]
++        self.current = group[0]
++        self.calls = []
++
++    def AvailableInputMethods(self):
++        return [(method, method, method, '', '', '', True) for method in self.known]
++
++    def CurrentInputMethodGroup(self):
++        return 'Default'
++
++    def CurrentInputMethod(self):
++        return self.current
++
++    def InputMethodGroupInfo(self, _group):
++        return 'us', list(self.group)
++
++    def SetInputMethodGroupInfo(self, _group, _layout, methods):
++        self.calls.append('set')
++        self.group = [(str(m), str(o)) for m, o in methods if m in self.known]
++
++    def Deactivate(self):
++        self.calls.append('deactivate')
++
++    def Refresh(self):
++        self.calls.append('refresh')
++        self.known = list(self.on_disk)
++
++    def restart(self):
++        self.calls.append('restart')
++        self.known = list(self.on_disk)
++
++
++class FcitxUtilTests(unittest.TestCase):
++    def use(self, controller):
++        for name, value in (('_get_controller', lambda: controller),
++                            ('_restart_fcitx', lambda c: c.restart()), ('WAIT_SECONDS', 0)):
++            patcher = patch.object(fcitx_util, name, value)
++            patcher.start()
++            self.addCleanup(patcher.stop)
++        return controller
++
++    def test_GetKeyboardsOn_OnlyKeyman(self):
++        self.use(FakeController(['foo', 'bar'], ['keyboard-us', 'keyman:bar', 'mozc']))
++        self.assertEqual(get_keyboards_on(), {'bar'})
++
++    def test_SetKeyboardsOn_AppendsAndKeepsOrder(self):
++        fcitx = self.use(FakeController(['foo', 'bar'], ['keyboard-us', 'keyman:bar']))
++        set_keyboards_on(['foo', 'bar'], True)
++        self.assertEqual([m for m, _ in fcitx.group], ['keyboard-us', 'keyman:bar', 'keyman:foo'])
++        self.assertEqual(fcitx.calls, ['set'])
++
++    def test_SetKeyboardsOn_NothingToDo(self):
++        fcitx = self.use(FakeController(['foo'], ['keyboard-us', 'keyman:foo']))
++        set_keyboards_on(['foo'], True)
++        self.assertEqual(fcitx.calls, [])
++
++    def test_SetKeyboardsOn_FindsKeyboardCopiedByHand(self):
++        fcitx = self.use(FakeController([], ['keyboard-us'], on_disk=['foo']))
++        set_keyboards_on(['foo'], True)
++        self.assertEqual(get_keyboards_on(), {'foo'})
++        self.assertEqual(fcitx.calls, ['refresh', 'set'])
++
++    def test_SetKeyboardsOff_LeavesOthersAlone(self):
++        fcitx = self.use(FakeController(['foo', 'bar'], ['keyboard-us', 'keyman:foo', 'keyman:bar']))
++        set_keyboards_on(['foo'], False)
++        self.assertEqual([m for m, _ in fcitx.group], ['keyboard-us', 'keyman:bar'])
++        self.assertEqual(fcitx.calls, ['set'])
++
++    def test_SetKeyboardsOff_CurrentKeyboard(self):
++        fcitx = self.use(FakeController(['foo'], ['keyboard-us', 'keyman:foo']))
++        fcitx.current = 'keyman:foo'
++        set_keyboards_on(['foo'], False)
++        self.assertEqual(fcitx.calls, ['deactivate', 'set'])
++
++    def test_AddKeyboards_NewOnesAreTurnedOn(self):
++        fcitx = self.use(FakeController(['bar'], ['keyboard-us'], on_disk=['foo', 'foo2']))
++        add_keyboards(['foo', 'foo2'])
++        self.assertEqual(get_keyboards_on(), {'foo', 'foo2'})
++        self.assertEqual(fcitx.calls, ['refresh', 'set'])
++
++    def test_AddKeyboards_UpdateRestartsAndKeepsOff(self):
++        fcitx = self.use(FakeController(['foo', 'bar'], ['keyboard-us', 'keyman:bar']))
++        add_keyboards(['foo', 'bar'])
++        self.assertEqual(get_keyboards_on(), {'bar'})
++        self.assertEqual(fcitx.calls, ['restart'])
++
++    def test_AddKeyboards_WithoutKeymanModule(self):
++        self.use(FakeController([], ['keyboard-us']))
++        with self.assertRaisesRegex(FcitxError, 'fcitx5-keyman'):
++            add_keyboards(['foo'])
++
++    def test_DBusErrorIsReported(self):
++        fcitx = self.use(FakeController(['foo'], ['keyboard-us']))
++
++        def fail(*_args):
++            raise dbus.DBusException('gone')
++        fcitx.InputMethodGroupInfo = fail
++        with self.assertRaisesRegex(FcitxError, 'gone'):
++            set_keyboards_on(['foo'], True)
++        self.assertEqual(get_keyboards_on(), set())
++
++
++if __name__ == '__main__':
++    unittest.main()

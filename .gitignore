@@ -1,3 +1,7 @@
 build/
 *.kpj.user
 __pycache__/
+linux/*/src/
+linux/*/pkg/
+linux/*/*.tar.gz
+*.pkg.tar.zst

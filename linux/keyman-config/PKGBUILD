@@ -1,0 +1,74 @@
+# Keyman Configuration (km-config) for fcitx5, for Arch Linux and Omarchy: install, remove
+# and switch on Keyman keyboards. Without IBus, which Keyman's own package needs.
+pkgname=keyman-config
+pkgver=18.0.255
+pkgrel=1
+pkgdesc="Keyman Configuration: install and manage Keyman keyboards in fcitx5"
+arch=('any')
+url="https://keyman.com/linux/"
+license=('MIT')
+depends=('fcitx5-keyman' 'gtk3' 'webkit2gtk-4.1' 'python' 'python-dbus' 'python-fonttools' 'python-gobject'
+         'python-lxml' 'python-magic' 'python-numpy' 'python-packaging' 'python-pillow' 'python-pyxdg' 'python-qrcode'
+         'python-requests' 'python-requests-cache' 'dconf' 'hicolor-icon-theme')
+makedepends=('gettext')
+conflicts=('keyman')
+source=("https://downloads.keyman.com/linux/stable/$pkgver/keyman-$pkgver.tar.gz"
+        "fcitx5.patch")
+sha256sums=('72d13d37a583fba0789052e0d329083c457dde7432112f6c99e0529a7db51e9e'
+            'e7467447ab2bb79ac01b431bd3490b994027169d8d812d82afed283390023883')
+
+prepare() {
+  # - keyboards are switched on and off in fcitx5, with a checkbox in the list
+  # - IBus is optional
+  # - old packages with a kmp.inf (Keyman 6 and before) work in fcitx5
+  patch -d keyman -Np1 -i "$srcdir/fcitx5.patch"
+}
+
+build() {
+  cd keyman/linux/keyman-config
+  # What Keyman's build.sh does. _UPLOADSENTRY_ stays empty: a changed version must not
+  # send its crash reports to the Keyman team.
+  sed -e "s/_VERSIONWITHTAG_/$pkgver/; s/_VERSIONGITTAG_/release-$pkgver/; s/_VERSION_/$pkgver/" \
+      -e "s/_MAJORVERSION_/${pkgver%%.*}/; s/_RELEASEVERSION_/${pkgver%.*}/" \
+      -e "s/_TIER_/stable/; s/_ENVIRONMENT_/stable/; s/_UPLOADSENTRY_//; s/(local)/$pkgrel/" \
+      keyman_config/version.py.in >keyman_config/version.py
+  local po
+  for po in locale/*.po; do
+    mkdir -p "mo/$(basename "$po" .po)/LC_MESSAGES"
+    msgfmt -o "mo/$(basename "$po" .po)/LC_MESSAGES/keyman-config.mo" "$po"
+  done
+}
+
+check() {
+  cd keyman/linux/keyman-config
+  PYTHONPATH=. /usr/bin/python -m unittest discover -s tests -p 'fcitx_util_tests.py'
+}
+
+package() {
+  cd keyman/linux/keyman-config
+  # /usr/bin/python: another python may come first in PATH (mise, a venv)
+  local site share="$pkgdir/usr/share" size
+  site=$(/usr/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+  install -d "$pkgdir$site" "$share/locale" "$share/keyman/icons"
+  find keyman_config -name __pycache__ -prune -exec rm -rf {} +
+  cp -r keyman_config "$pkgdir$site/"
+  rm -r "$pkgdir$site/keyman_config/icons" "$pkgdir$site/keyman_config/version.py.in"
+  /usr/bin/python -m compileall -q -s "$pkgdir" "$pkgdir$site/keyman_config"
+
+  install -Dm755 -t "$pkgdir/usr/bin" km-config km-package-{get,install,list-installed,uninstall} km-kvk2ldml
+  install -Dm644 -t "$share/keyman/icons" keyman_config/icons/*
+  cp -r mo/. "$share/locale/"
+  install -Dm644 resources/km-config.desktop "$share/applications/km-config.desktop"
+  install -Dm644 resources/keyman.sharedmimeinfo "$share/mime/packages/keyman.xml"
+  install -Dm644 resources/com.keyman.gschema.xml "$share/glib-2.0/schemas/com.keyman.gschema.xml"
+  for size in 16 24 32 48 64 128; do
+    [[ ! -f icons/$size/km-config.png ]] ||
+      install -Dm644 icons/$size/km-config.png "$share/icons/hicolor/${size}x$size/apps/km-config.png"
+    [[ ! -f icons/$size/application-x-kmp.png ]] ||
+      install -Dm644 icons/$size/application-x-kmp.png "$share/icons/hicolor/${size}x$size/mimetypes/application-x-kmp.png"
+  done
+  for size in km-*.bash-completion; do
+    install -Dm644 "$size" "$share/bash-completion/completions/${size%.bash-completion}"
+  done
+  install -Dm644 COPYING "$share/licenses/$pkgname/COPYING"
+}

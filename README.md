@@ -52,6 +52,12 @@ The typing rules are the same on all three keyboards: `.s` and `.ш`, `` `m `` a
 
 Omarchy types through fcitx5, so the script builds the [fcitx5-keyman](https://github.com/fcitx/fcitx5-keyman) module from `linux/fcitx5-keyman` (it asks for your password to install it), copies the keyboards to `~/.local/share/keyman` and adds them to the Super + I switcher. The bar shows ॐLA, ॐRU or ॐUK. IBus and the AUR package `keyman` are not needed.
 
+To manage Keyman keyboards in a window, as on Windows, build Keyman Configuration for fcitx5:
+
+    cd keyman-mantra-svara/linux/keyman-config && makepkg -si
+
+It is Keyman's own `km-config` with a [patch](linux/keyman-config/fcitx5.patch). It installs, downloads and removes keyboards, and a checkbox switches each one on or off in fcitx5. Open **Keyman Configuration** from the launcher, or open a `.kmp` file.
+
 `engine.patch` fixes the module where typed text came out wrong: in terminals (`iī` for ī), in Chromium (double svaras and Cyrillic), with Caps Lock, and with Backspace after a svara.
 
 ### Font
@@ -89,4 +95,4 @@ Oleksandr Popov (Ananta Rāma dāsa)
 
 ## License
 
-[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself.
+[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too.
