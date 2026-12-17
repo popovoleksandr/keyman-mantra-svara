@@ -686,6 +686,16 @@ index 2d68b91..16d8613 100644
 +#: keyman_config/install_kmp.py
 +msgid "The keyboard is installed, but it could not be turned on."
 +msgstr "Клавіатуру встановлено, але ввімкнути її не вдалося."
+diff --git a/linux/keyman-config/resources/km-config.desktop b/linux/keyman-config/resources/km-config.desktop
+index 91cacce..2f9367b 100644
+--- a/linux/keyman-config/resources/km-config.desktop
++++ b/linux/keyman-config/resources/km-config.desktop
+@@ -11,4 +11,4 @@ StartupNotify=true
+ Categories=Settings;
+ Keywords=keyman;keyboard;input;
+ X-Desktop-File-Install-Version=0.21
+-MimeType=application/x-kmp;x-scheme-handler/x-kmp;application/keyman;x-scheme-handler/keyman
++MimeType=application/x-kmp;application/vnd.keyman.kmp+zip;x-scheme-handler/x-kmp;application/keyman;x-scheme-handler/keyman
 diff --git a/linux/keyman-config/tests/fcitx_util_tests.py b/linux/keyman-config/tests/fcitx_util_tests.py
 new file mode 100644
 index 0000000..9cfefcc

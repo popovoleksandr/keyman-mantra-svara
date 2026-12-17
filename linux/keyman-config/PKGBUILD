@@ -2,7 +2,7 @@
 # and switch on Keyman keyboards. Without IBus, which Keyman's own package needs.
 pkgname=keyman-config
 pkgver=18.0.255
-pkgrel=1
+pkgrel=2
 pkgdesc="Keyman Configuration: install and manage Keyman keyboards in fcitx5"
 arch=('any')
 url="https://keyman.com/linux/"
@@ -15,11 +15,12 @@ conflicts=('keyman')
 source=("https://downloads.keyman.com/linux/stable/$pkgver/keyman-$pkgver.tar.gz"
         "fcitx5.patch")
 sha256sums=('72d13d37a583fba0789052e0d329083c457dde7432112f6c99e0529a7db51e9e'
-            'e7467447ab2bb79ac01b431bd3490b994027169d8d812d82afed283390023883')
+            '9ce4f42a38e6b8384daef62abc0b41fb1ac05e5716965cd83044887fd2cc1691')
 
 prepare() {
   # - keyboards are switched on and off in fcitx5, with a checkbox in the list
   # - IBus is optional
+  # - .kmp files open from browsers and xdg-open too, which call them vnd.keyman.kmp+zip
   # - old packages with a kmp.inf (Keyman 6 and before) work in fcitx5
   patch -d keyman -Np1 -i "$srcdir/fcitx5.patch"
 }
