@@ -1,5 +1,9 @@
 # Mantra Svara change history
 
+## 1.3.2 (2026-12-17)
+
+* Manuals: the example is now the beginning of Ṛg Veda 1.89.6, with the correct pūṣā.
+
 ## 1.3.1 (2026-12-17)
 
 * Corrected the spelling of the author's name.

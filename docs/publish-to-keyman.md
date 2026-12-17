@@ -20,7 +20,7 @@ Run this next to the `keyman-mantra-svara` folder, with [GitHub CLI](https://cli
 
 The last command opens the pull request in the browser. Suggested text:
 
-> Sanskrit transliteration with the svara marks of Vedic mantra books, for Latin (IAST), Russian and Ukrainian. The typing rules follow The Heidelberg Input Solution.
+> Sanskrit transliteration with the svara marks of Vedic mantra books, in Latin (IAST) and Cyrillic (Russian and Ukrainian). The typing rules follow The Heidelberg Input Solution.
 >
 > The package contains three keyboards, because they share one set of rules and one manual. If you prefer one keyboard per folder, I can split them.
 >
@@ -37,5 +37,5 @@ Leave "Allow edits by maintainers" on.
 ## Updating later
 
 1. Change the keyboards, raise `&KEYBOARDVERSION` in the three `.kmn` files and add an entry to `HISTORY.md`.
-2. Commit, then `git tag v1.3.1 && git push origin main v1.3.1`. GitHub Actions publishes the release.
-3. Repeat the steps above with the title "[mantra_svara] Update to 1.3.1". Run `gh repo sync` in the fork first.
+2. Commit, then `git tag v1.4.0 && git push origin main v1.4.0`. GitHub Actions publishes the release.
+3. Repeat the steps above with the title "[mantra_svara] Update to 1.4.0". Run `gh repo sync` in the fork first.

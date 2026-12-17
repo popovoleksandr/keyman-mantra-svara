@@ -8,7 +8,7 @@
   .big { font-size: 1.35em; }
 </style>
 <p><b>English</b> | <a href="mantra_svara_ru.php">Русский</a> | <a href="mantra_svara_uk.php">Українська</a></p>
-<p>Three keyboards for typing Sanskrit mantras in transliteration with svara marks: Latin, Russian and Ukrainian. The typing rules follow The Heidelberg Input Solution.</p>
+<p>Three keyboards for typing Sanskrit mantras in transliteration with svara marks, in Latin and Cyrillic (Russian and Ukrainian). The typing rules follow The Heidelberg Input Solution.</p>
 
 <h2>Installing and switching</h2>
 <p><b>Windows.</b> Install Keyman from keyman.com/windows. Double-click <b>mantra_svara.kmp</b> and click Install. To switch keyboards press left <kbd>Alt</kbd> + <kbd>Shift</kbd>, or click the Keyman icon near the clock. The same icon opens the On Screen Keyboard.</p>
@@ -146,12 +146,12 @@
 <p>On the Ukrainian keyboard right Alt + U types ґ instead of the breve.</p>
 
 <h2>Example</h2>
-<p class="big">ॐ svǎsti nâḥ pū̌śā vǐśvavê̂dāḥ ।</p>
-<p class="keys">Keys: <kbd>OM</kbd> <kbd>sva\sti</kbd> <kbd>na/.h</kbd> <kbd>puu\`saa</kbd> <kbd>vi\`svave//daa.h</kbd> <kbd>|</kbd></p>
-<p class="big">ॐ сва̌сти на̂х̣ пӯ̌ш́а̄ ви̌ш́ваве̂̂да̄х̣ ।</p>
-<p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сти</kbd> <kbd>на/.х</kbd> <kbd>пуу\`шаа</kbd> <kbd>ви\`шваве//даа.х</kbd> <kbd>\</kbd></p>
-<p class="big">ॐ сва̌сті на̂х̣ пӯ̌ш́а̄ ві̌ш́ваве̂̂да̄х̣ ।</p>
-<p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сті</kbd> <kbd>на/.х</kbd> <kbd>пуу\`шаа</kbd> <kbd>ві\`шваве//даа.х</kbd> <kbd>\</kbd></p>
+<p class="big">ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।</p>
+<p class="keys">Keys: <kbd>OM</kbd> <kbd>sva\sti</kbd> <kbd>na\</kbd> <kbd>indro//</kbd> <kbd>v.r\ddha`sra!vaa.h</kbd> <kbd>|</kbd> <kbd>sva\sti</kbd> <kbd>na/.h</kbd> <kbd>puu\.saa</kbd> <kbd>vi\`svave//daa.h</kbd> <kbd>|</kbd></p>
+<p class="big">ॐ сва̌сти на̌ индро̂̂ вр̣̌ддхаш́ра̍ва̄х̣ । сва̌сти на̂х̣ пӯ̌ш̣а̄ ви̌ш́ваве̂̂да̄х̣ ।</p>
+<p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сти</kbd> <kbd>на\</kbd> <kbd>индро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сти</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ви\`шваве//даа.х</kbd> <kbd>\</kbd></p>
+<p class="big">ॐ сва̌сті на̌ індро̂̂ вр̣̌ддхаш́ра̍ва̄х̣ । сва̌сті на̂х̣ пӯ̌ш̣а̄ ві̌ш́ваве̂̂да̄х̣ ।</p>
+<p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сті</kbd> <kbd>на\</kbd> <kbd>індро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сті</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ві\`шваве//даа.х</kbd> <kbd>\</kbd></p>
 
 <h2>Fonts</h2>
 <p>The svaras are ordinary Unicode characters, so the text can be copied, searched and sent. How well the marks stack depends on the font. <b>Gentium Plus</b> and <b>Charis SIL</b> (free, software.sil.org) place all of them correctly. Noto Serif and Noto Sans do too, except for the kampa digits. Many other fonts put double marks side by side. Old fonts with their own encoding, such as Balaram, ScaTimes and ScaGoudy, do not work: they have no svaras or Cyrillic and show ñ as ṣ. The red colour of ॐ and the daṇḍas in mantra books is formatting: set it in your editor.</p>

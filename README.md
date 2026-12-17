@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/popovoleksandr/keyman-mantra-svara/actions/workflows/build.yml/badge.svg)](https://github.com/popovoleksandr/keyman-mantra-svara/actions/workflows/build.yml)
 
-Three [Keyman](https://keyman.com) keyboards for Sanskrit transliteration with the svara marks used in Vedic mantra books, in one package:
+Three [Keyman](https://keyman.com) keyboards for Sanskrit transliteration with the svara marks used in Vedic mantra books, in Latin and Cyrillic (Russian and Ukrainian), in one package:
 
 | Keyboard | ID | Letters |
 |---|---|---|
@@ -25,7 +25,11 @@ Type the letter, then the svara key:
 | pracaya (short vowels) | `a!` | a̍ | U+030D |
 | kampa | `1\` `3\` | 1̱̍ 3̱̍ | U+0331 U+030D |
 
-For example, ``OM sva\sti na/.h puu\`saa vi\`svave//daa.h |`` gives ॐ svǎsti nâḥ pū̌śā vǐśvavê̂dāḥ ।
+For example, the beginning of Ṛg Veda 1.89.6:
+
+    OM sva\sti na\ indro// v.r\ddha`sra!vaa.h | sva\sti na/.h puu\.saa vi\`svave//daa.h |
+
+> ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।
 
 The transliteration rules follow the "Transliteration [US]" keyboard of [The Heidelberg Input Solution](https://keyman.com/keyboards/heidelberginputsolution). The svara set follows the appendix "Vedic Pronunciation & Intonation" of *Vaiṣṇava Sūkta Mañjarī* (Bhaktivedānta Academy).
 
