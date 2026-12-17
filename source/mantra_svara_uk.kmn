@@ -7,7 +7,7 @@ c mantra_svara; the svara keys are the same characters: / \ !
 store(&VERSION) '14.0'
 store(&NAME) 'Mantra Svara (Ukrainian)'
 store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
-store(&KEYBOARDVERSION) '1.3.2'
+store(&KEYBOARDVERSION) '1.4.0'
 store(&TARGETS) 'desktop web'
 store(&BITMAP) 'mantra_svara_uk.ico'
 store(&VISUALKEYBOARD) 'mantra_svara_uk.kvks'
@@ -92,6 +92,11 @@ store(graveK) 'мМнН'
 c Characters that show that a following "ОМ" is part of a longer word.
 store(inWord) 'йцукенгґшщзхїфівапролджєячсмитьбюӯЙЦУКЕНГҐШЩЗХЇФІВАПРОЛДЖЄЯЧСМИТЬБЮӮ' 'ӗӖ' \
               U+0301 U+0302 U+0303 U+0304 U+0306 U+0307 U+030C U+030D U+0310 U+0323 U+0331 U+0332
+
+c Gāna note numbers, and what they may follow
+store(digit)  '0123456789'
+store(raised) '⁰¹²³⁴⁵⁶⁷⁸⁹'
+store(noted)  outs(inWord) 'ӈӇª'
 
 c ========================================================================== --
 
@@ -262,6 +267,13 @@ c     the ` key pressed twice gives the apostrophe (avagraha)
 'Н+г' > 'Ӈ'
 'Н+Г' > 'Ӈ'
 '*а'  > 'ª'
+
+c --- Gāna: the note number printed above a letter is typed after it and comes out
+c     raised: o*4, aa*20. With "+" the star or the next digit stays plain.
+any(noted) '*' any(digit)  > context(1) index(raised,3)
+any(raised) any(digit)     > context(1) index(raised,2)
+any(noted) '*+' any(digit) > context(1) '*' index(digit,4)
+any(raised) '+' any(digit) > context(1) index(digit,3)
 '`' any(graveK)  > index(graveK,2) U+0307
 '`ш' > 'ш' U+0301
 '`Ш' > 'Ш' U+0301

@@ -59,7 +59,7 @@
     <Keyboard>
       <Name>Mantra Svara (Latin)</Name>
       <ID>mantra_svara</ID>
-      <Version>1.3.2</Version>
+      <Version>1.4.0</Version>
       <Languages>
         <Language ID="sa-Latn">Sanskrit (Latin)</Language>
       </Languages>
@@ -67,7 +67,7 @@
     <Keyboard>
       <Name>Mantra Svara (Russian)</Name>
       <ID>mantra_svara_ru</ID>
-      <Version>1.3.2</Version>
+      <Version>1.4.0</Version>
       <Languages>
         <Language ID="ru">Russian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
@@ -76,7 +76,7 @@
     <Keyboard>
       <Name>Mantra Svara (Ukrainian)</Name>
       <ID>mantra_svara_uk</ID>
-      <Version>1.3.2</Version>
+      <Version>1.4.0</Version>
       <Languages>
         <Language ID="uk">Ukrainian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>

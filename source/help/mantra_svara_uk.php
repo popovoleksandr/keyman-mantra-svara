@@ -44,6 +44,7 @@
 <tr><td>данда, подвійна данда</td><td>після пробілу: <kbd>\</kbd> <kbd>\\</kbd><br>у будь-якому місці: правий Alt + <kbd>\</kbd>, один або два рази</td><td class=big>।&nbsp; ॥</td></tr>
 <tr><td>чандрабінду</td><td><kbd>гг~м</kbd> <kbd>гг(~м)</kbd></td><td class=big>ґм̐&nbsp; ґ(м̐)</td></tr>
 <tr><td>аваграха</td><td><kbd>``сйа</kbd></td><td class=big>'сйа</td></tr>
+<tr><td>номер ноти в гані (Сама-веда)</td><td><kbd>о*4</kbd> <kbd>аа*20</kbd></td><td class=big>о⁴&nbsp; а̄²⁰</td></tr>
 </table>
 <h3>Латинська розкладка</h3>
 <table>
@@ -52,6 +53,7 @@
 <tr><td>данда, подвійна данда</td><td>після пробілу: <kbd>\</kbd> <kbd>\\</kbd><br>у будь-якому місці: правий Alt + <kbd>\</kbd>, один або два рази<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: звичайний |)</td><td class=big>।&nbsp; ॥</td></tr>
 <tr><td>чандрабінду</td><td><kbd>g~m</kbd> <kbd>g(~m)</kbd> <kbd>gm^^</kbd></td><td class=big>gm̐&nbsp; g(m̐)&nbsp; gm̐</td></tr>
 <tr><td>аваграха</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>'sya</td></tr>
+<tr><td>номер ноти в гані (Сама-веда)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>o⁴&nbsp; ā²⁰</td></tr>
 </table>
 
 <h2>Транслітерація: українська розкладка</h2>

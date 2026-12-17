@@ -44,6 +44,7 @@
 <tr><td>данда, двойная данда</td><td>после пробела: <kbd>\</kbd> <kbd>\\</kbd><br>в любом месте: правый Alt + <kbd>\</kbd>, один или два раза</td><td class=big>।&nbsp; ॥</td></tr>
 <tr><td>чандрабинду</td><td><kbd>г~м</kbd> <kbd>г(~м)</kbd></td><td class=big>гм̐&nbsp; г(м̐)</td></tr>
 <tr><td>аваграха</td><td><kbd>``сйа</kbd></td><td class=big>'сйа</td></tr>
+<tr><td>номер ноты в гане (Сама-веда)</td><td><kbd>о*4</kbd> <kbd>аа*20</kbd></td><td class=big>о⁴&nbsp; а̄²⁰</td></tr>
 </table>
 <h3>Латинская раскладка</h3>
 <table>
@@ -52,6 +53,7 @@
 <tr><td>данда, двойная данда</td><td>после пробела: <kbd>\</kbd> <kbd>\\</kbd><br>в любом месте: правый Alt + <kbd>\</kbd>, один или два раза<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: обычный |)</td><td class=big>।&nbsp; ॥</td></tr>
 <tr><td>чандрабинду</td><td><kbd>g~m</kbd> <kbd>g(~m)</kbd> <kbd>gm^^</kbd></td><td class=big>gm̐&nbsp; g(m̐)&nbsp; gm̐</td></tr>
 <tr><td>аваграха</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>'sya</td></tr>
+<tr><td>номер ноты в гане (Сама-веда)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>o⁴&nbsp; ā²⁰</td></tr>
 </table>
 
 <h2>Транслитерация: русская раскладка</h2>

@@ -31,6 +31,8 @@ For example, the beginning of Ṛg Veda 1.89.6:
 
 > ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।
 
+The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰.
+
 The transliteration rules follow the "Transliteration [US]" keyboard of [The Heidelberg Input Solution](https://keyman.com/keyboards/heidelberginputsolution). The svara set follows the appendix "Vedic Pronunciation & Intonation" of *Vaiṣṇava Sūkta Mañjarī* (Bhaktivedānta Academy).
 
 The typing rules are the same on all three keyboards: `.s` and `.ш`, `` `m `` and `` `м ``, `a/` and `а/`. The exceptions are signs that the Cyrillic layouts have no key for (`|`, `^^`, `<<`), the order of quotation marks, and the extra letters ё and ґ. The full key lists are in the manuals.
@@ -67,7 +69,7 @@ Then choose Gentium Plus as the font in your editor. [Charis SIL](https://softwa
 ## Known limits
 
 * There is no touch layout for phones yet.
-* The numerals written above the text in Sāma Veda gāna notation are not supported: Unicode has no combining Arabic numerals.
+* The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The line drawn above some gāna syllables is not supported.
 * On the Latin keyboard, letters with a precomposed form (â, ǎ, ā, ṛ and so on) are output precomposed (NFC). The exception is n with caron, which stays n + U+030C.
 
 ## Build

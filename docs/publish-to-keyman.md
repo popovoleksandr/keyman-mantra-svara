@@ -37,5 +37,5 @@ Leave "Allow edits by maintainers" on.
 ## Updating later
 
 1. Change the keyboards, raise `&KEYBOARDVERSION` in the three `.kmn` files and add an entry to `HISTORY.md`.
-2. Commit, then `git tag v1.4.0 && git push origin main v1.4.0`. GitHub Actions publishes the release.
-3. Repeat the steps above with the title "[mantra_svara] Update to 1.4.0". Run `gh repo sync` in the fork first.
+2. Commit, then `git tag v1.5.0 && git push origin main v1.5.0`. GitHub Actions publishes the release.
+3. Repeat the steps above with the title "[mantra_svara] Update to 1.5.0". Run `gh repo sync` in the fork first.

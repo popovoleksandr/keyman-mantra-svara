@@ -19,7 +19,7 @@ for n in(1,2,3): seqs|={''.join(x) for x in itertools.product('aAiuerlmnhtdskg'+
 for a in ['','.','`','~','_','.+','*','n+']:
     for c in let:
         for b in ['',c,c+c,'+'+c,'h']:
-            for s in ['','/','//','///','\\','\\\\','\\\\\\','!','!!','/\\','\\/','/!','!/','\\\\/','//!','{BKSP}','/{BKSP}','\\\\{BKSP}','!{BKSP}','~~','~~/']: seqs.add(a+c+b+s)
+            for s in ['','/','//','///','\\','\\\\','\\\\\\','!','!!','/\\','\\/','/!','!/','\\\\/','//!','*4','*20','*+4','*4+2','/*1','{BKSP}','/{BKSP}','\\\\{BKSP}','!{BKSP}','~~','~~/']: seqs.add(a+c+b+s)
 R=random.Random(7)
 for _ in range(8000): seqs.add(''.join(R.choice(LA*2+'AIURMNOS'+SIG*3) for _ in range(R.randint(3,12))))
 seqs=sorted(seqs,key=lambda q:(len(q),q))
