@@ -79,7 +79,7 @@ After changing a manual (`source/welcome*.htm`), run `python3 extras/make-help.p
 
 ## Author
 
-Oleksandr Popov (Ananta Ram das)
+Oleksandr Popov (Ananta Rāma dāsa)
 
 ## License
 

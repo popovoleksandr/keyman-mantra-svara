@@ -1,5 +1,9 @@
 # Mantra Svara change history
 
+## 1.3.1 (2026-12-17)
+
+* Corrected the spelling of the author's name.
+
 ## 1.3.0 (2026-12-17)
 
 * First public release: Latin (IAST), Russian and Ukrainian keyboards with the svara marks of Vedic mantra books, and the same typing rules on all three.
