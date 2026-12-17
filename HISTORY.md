@@ -1,0 +1,7 @@
+# Mantra Svara change history
+
+## 1.3.0 (2026-12-17)
+
+* First public release: Latin (IAST), Russian and Ukrainian keyboards with the svara marks of Vedic mantra books, and the same typing rules on all three.
+* Manuals in English, Russian and Ukrainian.
+* Install script for Omarchy (fcitx5).

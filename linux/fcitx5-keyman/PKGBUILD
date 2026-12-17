@@ -1,0 +1,46 @@
+# Keyman keyboards (.kmp) in fcitx5, for Arch Linux and Omarchy.
+# Keyman Core is linked statically, so neither IBus nor the AUR package "keyman" is needed.
+pkgname=fcitx5-keyman
+pkgver=1.1.6
+_keyman=18.0.255
+pkgrel=2
+pkgdesc="Keyman keyboards for fcitx5 (with Keyman Core $_keyman built in)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/fcitx/fcitx5-keyman"
+license=('GPL-2.0-or-later' 'MIT')
+depends=('fcitx5' 'icu' 'glibc' 'libstdc++' 'libgcc')
+makedepends=('cmake' 'extra-cmake-modules' 'gettext' 'meson' 'ninja' 'nlohmann-json' 'python')
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/fcitx/fcitx5-keyman/archive/refs/tags/$pkgver.tar.gz"
+        "https://downloads.keyman.com/linux/stable/$_keyman/keyman-$_keyman.tar.gz"
+        "engine.patch")
+sha256sums=('f89074dfd38a9f39c98a2462b495a7107e208ec0ac870b6edca1c5f79dd02b0e'
+            '72d13d37a583fba0789052e0d329083c457dde7432112f6c99e0529a7db51e9e'
+            '6851c34b19fa90c6049c1813abfddbada6d31ef5d58dc243c836e92955de52f1')
+
+prepare() {
+  # - terminals: replace letters with Backspace keys (upstream leaves "iī" for ī)
+  # - Backspace that turns one letter into another (â to a)
+  # - Caps Lock
+  # - <id>.label files: a short text for the panel
+  patch -d "$pkgname-$pkgver" -Np1 -i "$srcdir/engine.patch"
+
+  # Keyman's own build script copies this file before it calls meson
+  mkdir -p keyman/core/resources
+  cp keyman/resources/build/meson/standard.meson.build keyman/core/resources/meson.build
+}
+
+build() {
+  meson setup keyman/core core-build --prefix="$srcdir/core" --libdir=lib --buildtype=release \
+    --default-library=static --wrap-mode=nodownload -Dkeyman_core_tests=false
+  meson install -C core-build
+
+  PKG_CONFIG_PATH="$srcdir/core/lib/pkgconfig:$PKG_CONFIG_PATH" \
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 keyman/LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.keyman.md"
+}

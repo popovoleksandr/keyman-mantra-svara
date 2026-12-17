@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>18.0.255.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <FollowKeyboardVersion/>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <WelcomeFile>welcome.htm</WelcomeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+  </Options>
+  <StartMenu>
+    <Folder></Folder>
+    <Items/>
+  </StartMenu>
+  <Info>
+    <Name URL="">Mantra Svara</Name>
+    <Copyright URL="">© 2026 Oleksandr Popov (Ananta Ram das)</Copyright>
+    <Author URL="">Oleksandr Popov (Ananta Ram das)</Author>
+    <Description URL="">Sanskrit transliteration, Latin (IAST), Russian and Ukrainian, with Vedic svara marks, typed with Heidelberg-style rules.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\mantra_svara.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara.kvk</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_ru.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_ru.kvk</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_uk.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_uk.kvk</Name>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+    </File>
+    <File>
+      <Name>welcome_ru.htm</Name>
+    </File>
+    <File>
+      <Name>welcome_uk.htm</Name>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+    </File>
+    <File>
+      <Name>..\LICENSE.md</Name>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <Name>Mantra Svara (Latin)</Name>
+      <ID>mantra_svara</ID>
+      <Version>1.3.0</Version>
+      <Languages>
+        <Language ID="sa-Latn">Sanskrit (Latin)</Language>
+      </Languages>
+    </Keyboard>
+    <Keyboard>
+      <Name>Mantra Svara (Russian)</Name>
+      <ID>mantra_svara_ru</ID>
+      <Version>1.3.0</Version>
+      <Languages>
+        <Language ID="ru">Russian</Language>
+        <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
+      </Languages>
+    </Keyboard>
+    <Keyboard>
+      <Name>Mantra Svara (Ukrainian)</Name>
+      <ID>mantra_svara_uk</ID>
+      <Version>1.3.0</Version>
+      <Languages>
+        <Language ID="uk">Ukrainian</Language>
+        <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+  <Strings/>
+</Package>

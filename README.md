@@ -1,0 +1,86 @@
+# Mantra Svara
+
+[![Build](https://github.com/popovoleksandr/keyman-mantra-svara/actions/workflows/build.yml/badge.svg)](https://github.com/popovoleksandr/keyman-mantra-svara/actions/workflows/build.yml)
+
+Three [Keyman](https://keyman.com) keyboards for Sanskrit transliteration with the svara marks used in Vedic mantra books, in one package:
+
+| Keyboard | ID | Letters |
+|---|---|---|
+| Latin | `mantra_svara` | IAST |
+| Russian | `mantra_svara_ru` | а̄ ӣ ӯ р̣ м̇ х̣ н̇ н̃ н̣ т̣ д̣ ш́ ш̣ ш |
+| Ukrainian | `mantra_svara_uk` | а̄ і̄ ӯ р̣ м̇ х̣ н̇ н̃ н̣ т̣ д̣ ш́ ш̣ ш ґ |
+
+**[Download mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp)** · Manuals: [English](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome.htm), [Русский](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_ru.htm), [Українська](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_uk.htm)
+
+## Typing
+
+Type the letter, then the svara key:
+
+| Svara | Keys | Result | Unicode |
+|---|---|---|---|
+| udātta | `a/` | â | U+0302 |
+| dīrgha-udātta | `aa//` | ā̂̂ | U+0302 U+0302 |
+| anudātta | `a\` | ǎ | U+030C |
+| atinīca | `a\\` | ǎ̌ | U+030C U+030C |
+| pracaya (short vowels) | `a!` | a̍ | U+030D |
+| kampa | `1\` `3\` | 1̱̍ 3̱̍ | U+0331 U+030D |
+
+For example, ``OM sva\sti na/.h puu\`saa vi\`svave//daa.h |`` gives ॐ svǎsti nâḥ pū̌śā vǐśvavê̂dāḥ ।
+
+The transliteration rules follow the "Transliteration [US]" keyboard of [The Heidelberg Input Solution](https://keyman.com/keyboards/heidelberginputsolution). The svara set follows the appendix "Vedic Pronunciation & Intonation" of *Vaiṣṇava Sūkta Mañjarī* (Bhaktivedānta Academy).
+
+The typing rules are the same on all three keyboards: `.s` and `.ш`, `` `m `` and `` `м ``, `a/` and `а/`. The exceptions are signs that the Cyrillic layouts have no key for (`|`, `^^`, `<<`), the order of quotation marks, and the extra letters ё and ґ. The full key lists are in the manuals.
+
+## Install
+
+### Windows, macOS, Linux
+
+1. Install [Keyman](https://keyman.com/downloads/).
+2. Download [mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp) and open it. On Linux, open it from `km-config`.
+3. Switch keyboards: left Alt + Shift on Windows, the Input menu on macOS, Super + Space on most Linux desktops.
+
+### Omarchy
+
+    git clone https://github.com/popovoleksandr/keyman-mantra-svara.git
+    keyman-mantra-svara/linux/install-omarchy.sh
+
+Omarchy types through fcitx5, so the script builds the [fcitx5-keyman](https://github.com/fcitx/fcitx5-keyman) module from `linux/fcitx5-keyman` (it asks for your password to install it), copies the keyboards to `~/.local/share/keyman` and adds them to the Super + I switcher. The bar shows ॐLA, ॐRU or ॐUK. IBus and the AUR package `keyman` are not needed.
+
+`engine.patch` fixes the module where typed text came out wrong: in terminals (`iī` for ī), in Chromium (double svaras and Cyrillic), with Caps Lock, and with Backspace after a svara.
+
+### Font
+
+The svaras are ordinary Unicode characters, but many fonts lack them or put double marks side by side. Use **Gentium Plus**, which places all of them correctly:
+
+| System | How to install it |
+|---|---|
+| Windows, macOS | Download it from [software.sil.org/gentium](https://software.sil.org/gentium/download/), unzip, open the `.ttf` files and click Install |
+| Arch, Omarchy | `sudo pacman -S ttf-gentium-plus` |
+| Debian, Ubuntu | `sudo apt install fonts-sil-gentiumplus` |
+
+Then choose Gentium Plus as the font in your editor. [Charis SIL](https://software.sil.org/charis/) works too. Fonts made for plain IAST usually do not: they have ā and ṛ, but no ā̂ or ṛ̌. Old fonts with their own encoding, such as Balaram, do not work at all.
+
+## Known limits
+
+* There is no touch layout for phones yet.
+* The numerals written above the text in Sāma Veda gāna notation are not supported: Unicode has no combining Arabic numerals.
+* On the Latin keyboard, letters with a precomposed form (â, ǎ, ā, ṛ and so on) are output precomposed (NFC). The exception is n with caron, which stays n + U+030C.
+
+## Build
+
+Open `mantra_svara.kpj` in Keyman Developer, or run:
+
+    npm install -g @keymanapp/kmc
+    kmc build mantra_svara.kpj
+
+The installable package is `build/mantra_svara.kmp`. GitHub Actions builds it on every push and runs the checks in `tests/`, including one that types the same keys on all three keyboards and compares the results (`python3 tests/test_same_rules.py --all` checks every combination). A tag such as `v1.3.0` also publishes a release.
+
+After changing a manual (`source/welcome*.htm`), run `python3 extras/make-help.py` to update the pages for help.keyman.com.
+
+## Author
+
+Oleksandr Popov (Ananta Ram das)
+
+## License
+
+[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself.
