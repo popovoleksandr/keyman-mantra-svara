@@ -67,7 +67,19 @@
        auto utf16Context = utf8ToUTF16(new_context);
        km_core_state_context_set_if_needed(
            state, reinterpret_cast<km_core_cu *>(utf16Context.data()));
-@@ -208,6 +232,89 @@
+@@ -203,11 +227,101 @@
+     }
+   }
+ 
++  // Tell Keyman the text before the cursor as this engine knows it.
++  void setContext() {
++    const auto utf16Context = utf8ToUTF16(utf32ToUTF8(typed));
++    km_core_state_context_set_if_needed(
++        state, reinterpret_cast<const km_core_cu *>(utf16Context.data()));
++  }
++
+   void clearContext() const {
+     FCITX_KEYMAN_DEBUG() << "Clear context";
      km_core_state_context_clear(state);
    }
  
@@ -157,7 +169,7 @@
    void reset() {
      lctrl_pressed = false;
      rctrl_pressed = false;
-@@ -222,6 +329,10 @@
+@@ -222,6 +336,10 @@
    bool rctrl_pressed = false;
    bool lalt_pressed = false;
    bool ralt_pressed = false;
@@ -168,7 +180,7 @@
  
  private:
    KeymanKeyboardData *keyboard_;
-@@ -299,6 +410,12 @@
+@@ -299,6 +417,12 @@
      result.emplace_back(stringutils::concat("keyman:", id),
                          stringutils::concat(keyboard->name, " (Keyman)"),
                          keyboard->language, "keyman");
@@ -181,7 +193,23 @@
      result.back().setIcon(icon).setConfigurable(true).setUserData(
          std::move(keyboard));
    }
-@@ -437,6 +554,7 @@
+@@ -433,10 +557,22 @@
+     return;
+   }
+ 
+-  if (keycode_to_vk[keycode] == 0) {
++  // With Num Lock off the digit keys of the numeric keypad move the cursor.
++  // Keyman knows them only as digits, and a keyboard with rules for them would
++  // type a digit.
++  const auto vk = keycode_to_vk[keycode];
++  const auto sym = keyEvent.rawKey().sym();
++  const bool keypadMove =
++      ((vk >= KM_CORE_VKEY_NP0 && vk <= KM_CORE_VKEY_NP9) ||
++       vk == KM_CORE_VKEY_NPDOT) &&
++      !((sym >= FcitxKey_KP_0 && sym <= FcitxKey_KP_9) ||
++        sym == FcitxKey_KP_Decimal || sym == FcitxKey_KP_Separator);
++
++  if (vk == 0 || keypadMove) {
      // key that we don't handles
      if (keyEvent.key().isCursorMove()) {
        km_core_state_context_clear(keyman->state);
@@ -189,7 +217,7 @@
        keyman->updateContext();
      }
      return;
-@@ -447,6 +565,9 @@
+@@ -447,6 +583,9 @@
    if (state.test(KeyState::Shift)) {
      km_mod_state |= KM_CORE_MODIFIER_SHIFT;
    }
@@ -199,7 +227,7 @@
    if (state.test(KeyState::Mod5)) {
      km_mod_state |= KM_CORE_MODIFIER_RALT;
      FCITX_KEYMAN_DEBUG() << "modstate KM_CORE_MODIFIER_RALT from Mod5";
-@@ -476,8 +597,11 @@
+@@ -476,15 +615,18 @@
      }
    }
  
@@ -213,7 +241,15 @@
      keyman->updateContext();
    }
  
-@@ -493,43 +617,46 @@
+   FCITX_KEYMAN_DEBUG() << "before process key event context: "
+                        << get_current_context_text_debug(keyman->state);
+   FCITX_KEYMAN_DEBUG() << "km_mod_state=" << km_mod_state;
+-  km_core_process_event(keyman->state, keycode_to_vk[keycode], km_mod_state,
++  km_core_process_event(keyman->state, vk, km_mod_state,
+                         !keyEvent.isRelease(), 0);
+   FCITX_KEYMAN_DEBUG() << "after process key event context : "
+                        << get_current_context_text_debug(keyman->state);
+@@ -493,43 +635,48 @@
    auto numOfDelete = actions->code_points_to_delete;
    FCITX_KEYMAN_DEBUG() << "BACK action " << numOfDelete;
  
@@ -266,6 +302,8 @@
 +          !state.testAny(KeyStates{KeyState::Ctrl, KeyState::Alt,
 +                                   KeyState::Super})) {
 +        keyman->typed.push_back(c);
++        // Keyman has no rule for this key and does not know what it typed.
++        keyman->setContext();
 +      } else if (!keyEvent.key().isModifier()) {
 +        keyman->forgetReported();
 +      }
@@ -281,7 +319,7 @@
    FCITX_KEYMAN_DEBUG() << "PERSIST_OPT action";
    for (size_t i = 0; actions->persist_options[i].scope; i++) {
      if (actions->persist_options[i].key && actions->persist_options[i].value) {
-@@ -555,6 +682,7 @@
+@@ -555,6 +702,7 @@
      return;
    }
    keyman->clearContext();
@@ -289,3 +327,25 @@
    keyman->reset();
  }
  
+--- a/src/kmpdata.h
++++ b/src/kmpdata.h
+@@ -109,7 +109,18 @@
+     KM_CORE_VKEY_oE2,     //        public static final int KEY_102ND = 0x56;
+     // additional on linux
+     KM_CORE_VKEY_F11, //        public static final int KEY_F11 = 0x57;
+-    KM_CORE_VKEY_F12  //        public static final int KEY_F12 = 0x58;
++    KM_CORE_VKEY_F12, //        public static final int KEY_F12 = 0x58;
++    KM_CORE_VKEY__00, //        0x59
++    KM_CORE_VKEY__00, //        0x5A
++    KM_CORE_VKEY__00, //        0x5B
++    KM_CORE_VKEY__00, //        0x5C
++    KM_CORE_VKEY__00, //        0x5D
++    KM_CORE_VKEY__00, //        0x5E
++    KM_CORE_VKEY__00, //        0x5F
++    // The rest of the numeric keypad, so that a keyboard can have rules for it
++    KM_CORE_VKEY_ENTER,  //        public static final int KEY_KPENTER = 0x60;
++    KM_CORE_VKEY__00,    //        public static final int KEY_RIGHTCTRL = 0x61;
++    KM_CORE_VKEY_NPSLASH //        public static final int KEY_KPSLASH = 0x62;
+ 
+     // Many more KEYS currently not used by KMW...
+ };

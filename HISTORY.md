@@ -1,5 +1,10 @@
 # Mantra Svara change history
 
+## 1.4.1 (2026-12-18)
+
+* The keys of the numeric keypad now work like the main keys on all three keyboards: `a/` with the keypad slash gives â, and the keypad `*` and digits type note numbers and kampa. Before, they typed plain characters.
+* Omarchy: the fcitx5 module passes the keypad slash to the keyboards, and leaves the keypad digits alone when Num Lock is off.
+
 ## 1.4.0 (2026-12-17)
 
 * New on all three keyboards: the note numbers of Sāma Veda gāna as raised digits after the letter: `o*4` gives o⁴, `aa*20` gives ā²⁰.

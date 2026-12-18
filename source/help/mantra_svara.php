@@ -28,7 +28,7 @@
 <tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
 <tr><td>svarita, level</td><td>no mark</td><td class=big>a</td><td>no mark</td><td class=big>а</td></tr>
 </table>
-<p><b>Where the svara keys are.</b> Latin keyboard: <kbd>/</kbd> is next to the right Shift, <kbd>\</kbd> is above Enter. Russian and Ukrainian keyboards: both are on the key above Enter: <kbd>\</kbd> alone, <kbd>/</kbd> with Shift. <kbd>!</kbd> is Shift + 1 everywhere.</p>
+<p><b>Where the svara keys are.</b> Latin keyboard: <kbd>/</kbd> is next to the right Shift, <kbd>\</kbd> is above Enter. Russian and Ukrainian keyboards: both are on the key above Enter: <kbd>\</kbd> alone, <kbd>/</kbd> with Shift. <kbd>!</kbd> is Shift + 1 everywhere. The <kbd>/</kbd>, <kbd>*</kbd> and digit keys of the numeric keypad work too.</p>
 <ul>
 <li><b>Wrong svara?</b> Press the right svara key: it replaces the mark. Backspace removes the mark and keeps the letter.</li>
 <li><b>Need the plain sign after a letter?</b> Press once more than there are marks: <kbd>a///</kbd> → a/, <kbd>a\\\</kbd> → a\, <kbd>a!!</kbd> → a!.</li>

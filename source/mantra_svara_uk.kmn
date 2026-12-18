@@ -7,7 +7,7 @@ c mantra_svara; the svara keys are the same characters: / \ !
 store(&VERSION) '14.0'
 store(&NAME) 'Mantra Svara (Ukrainian)'
 store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
-store(&KEYBOARDVERSION) '1.4.0'
+store(&KEYBOARDVERSION) '1.4.1'
 store(&TARGETS) 'desktop web'
 store(&BITMAP) 'mantra_svara_uk.ico'
 store(&VISUALKEYBOARD) 'mantra_svara_uk.kvks'
@@ -44,6 +44,13 @@ store(kSym)  [K_BKQUOTE] [K_1] [K_2] [K_3] [K_4] [K_5] [K_6] [K_7] [K_8] [K_9] [
              [SHIFT K_7] [SHIFT K_8] [SHIFT K_9] [SHIFT K_0] [SHIFT K_HYPHEN] [SHIFT K_EQUAL] \
              [SHIFT K_BKSLASH] [SHIFT K_SLASH]
 store(cSym)  '`1234567890-=\.~!"№;%:?*()_+/,'
+
+c The numeric keypad types the same characters as the main keys, so that a svara,
+c a kampa or a note number can be typed there too.
+store(kNum)  [K_NPSLASH] [K_NPSTAR] [K_NPMINUS] [K_NPPLUS] \
+             [SHIFT K_NPSLASH] [SHIFT K_NPSTAR] [SHIFT K_NPMINUS] [SHIFT K_NPPLUS] \
+             [K_NP0] [K_NP1] [K_NP2] [K_NP3] [K_NP4] [K_NP5] [K_NP6] [K_NP7] [K_NP8] [K_NP9]
+store(cNum)  '/*-+/*-+0123456789'
 
 c -------------------------------------------------------------- svara stores --
 
@@ -105,6 +112,7 @@ group(main) using keys
 + any(kLow) > index(cLow,1) use(compose)
 + any(kUp)  > index(cUp,1)  use(compose)
 + any(kSym) > index(cSym,1) use(compose)
++ any(kNum) > index(cNum,1) use(compose)
 
 c Backspace takes off the svara first and leaves the letter in place.
 U+0302 U+0302     + [K_BKSP] > nul

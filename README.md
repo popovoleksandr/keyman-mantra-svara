@@ -33,6 +33,8 @@ For example, the beginning of Ṛg Veda 1.89.6:
 
 The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰.
 
+The `/`, `*` and digit keys of the numeric keypad work the same as the main keys.
+
 The transliteration rules follow the "Transliteration [US]" keyboard of [The Heidelberg Input Solution](https://keyman.com/keyboards/heidelberginputsolution). The svara set follows the appendix "Vedic Pronunciation & Intonation" of *Vaiṣṇava Sūkta Mañjarī* (Bhaktivedānta Academy).
 
 The typing rules are the same on all three keyboards: `.s` and `.ш`, `` `m `` and `` `м ``, `a/` and `а/`. The exceptions are signs that the Cyrillic layouts have no key for (`|`, `^^`, `<<`), the order of quotation marks, and the extra letters ё and ґ. The full key lists are in the manuals.
@@ -58,7 +60,7 @@ To manage Keyman keyboards in a window, as on Windows, build Keyman Configuratio
 
 It is Keyman's own `km-config` with a [patch](linux/keyman-config/fcitx5.patch). It installs, downloads and removes keyboards, and a checkbox switches each one on or off in fcitx5. Open **Keyman Configuration** from the launcher, or open a `.kmp` file.
 
-`engine.patch` fixes the module where typed text came out wrong: in terminals (`iī` for ī), in Chromium (double svaras and Cyrillic), with Caps Lock, and with Backspace after a svara.
+`engine.patch` fixes the module where typed text came out wrong: in terminals (`iī` for ī), in Chromium (double svaras and Cyrillic), with Caps Lock, with Backspace after a svara, and with the numeric keypad.
 
 ### Font
 

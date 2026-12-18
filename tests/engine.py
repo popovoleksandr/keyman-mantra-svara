@@ -36,6 +36,7 @@ def load(keyboard):
     for k,(a,b) in {0xba:';:',0xbb:'=+',0xbc:',<',0xbd:'-_',0xbe:'.>',0xbf:'/?',0xc0:'`~',0xdb:'[{',0xdc:'\\|',0xdd:']}',0xde:'\'"'}.items(): K[a]=(k,0);K[b]=(k,1)
     K[' ']=(32,0)
     PHYS=dict(K)
+    NP={'/':0x6f,'*':0x6a,'-':0x6d,'+':0x6b,'.':0x6e,**{str(d):0x60+d for d in range(10)}}
     if keyboard[-3:] in ('_ru','_uk'):
         q="qwertyuiop[]asdfghjkl;'zxcvbnm,."; Q='QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>'; r={'_ru':'йцукенгшщзхъфывапролджэячсмитьбю','_uk':'йцукенгшщзхїфівапролджєячсмитьбю'}[keyboard[-3:]]
         K={' ':(32,0)}
@@ -43,15 +44,17 @@ def load(keyboard):
         for a,b in zip("`1234567890-=\\/","`1234567890-=\\."): K[b]=PHYS[a]
         for a,b in zip("~!@#$%^&*()_+|?",'~!"№;%:?*()_+/,'): K[b]=PHYS[a]
     def typ(keys,caps=False,start='',fresh=False):
-        """fresh: re-sync the context from the document before each key, as apps with surrounding text do"""
+        """keys: {NP/} and {NP4} are the keys / and 4 of the numeric keypad
+        fresh: re-sync the context from the document before each key, as apps with surrounding text do"""
         st=C.c_void_p(); env=(C.c_uint8*64)()
         assert L.km_core_state_create(kb,env,C.byref(st))==0
         doc=start
         def sync():
             u=doc[-60:].encode('utf-16le')+b'\0\0'; L.km_core_state_context_set_if_needed(st,u)
         sync()
-        for t in re.findall(r'\{(?:BKSP|RA\+.)\}|.',keys):
+        for t in re.findall(r'\{(?:BKSP|RA\+.|NP.)\}|.',keys):
             if t=='{BKSP}': vk,m=8,0
+            elif t.startswith('{NP'): vk,m=NP[t[3]],0; t=t[3]
             elif t.startswith('{RA+') : vk,s=PHYS[t[4]]; m=8|(16 if s else 0)
             else: vk,s=K[t]; m=16 if s else 0
             if caps: m|=0x100

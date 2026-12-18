@@ -3,7 +3,7 @@
 pkgname=fcitx5-keyman
 pkgver=1.1.6
 _keyman=18.0.255
-pkgrel=2
+pkgrel=3
 pkgdesc="Keyman keyboards for fcitx5 (with Keyman Core $_keyman built in)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/fcitx/fcitx5-keyman"
@@ -16,12 +16,13 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/fcitx/fcitx5-keyman/archive
         "engine.patch")
 sha256sums=('f89074dfd38a9f39c98a2462b495a7107e208ec0ac870b6edca1c5f79dd02b0e'
             '72d13d37a583fba0789052e0d329083c457dde7432112f6c99e0529a7db51e9e'
-            '6851c34b19fa90c6049c1813abfddbada6d31ef5d58dc243c836e92955de52f1')
+            '7f6a643c8a3ffc8ced1686e3674e2de2faf269eeba36a616ef00c11ec39bb1c6')
 
 prepare() {
   # - terminals: replace letters with Backspace keys (upstream leaves "iī" for ī)
   # - Backspace that turns one letter into another (â to a)
   # - Caps Lock
+  # - the numeric keypad: its / and Enter reach the keyboard, its digits only with Num Lock on
   # - <id>.label files: a short text for the panel
   patch -d "$pkgname-$pkgver" -Np1 -i "$srcdir/engine.patch"
 

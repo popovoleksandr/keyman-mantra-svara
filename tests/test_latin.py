@@ -34,6 +34,9 @@ T=[ # keys, expected
 ('e{RA+`}','e\u0300'),('e{RA+~}','e\u0303'),('s{RA+/}','s\u0301'),('o{RA+/}{RA+/}','o\u030b'),('a{RA+^}','a'+u),('s{RA+6}','s'+u),('s{RA+v}','s'+a),
 ('a{RA+-}','a\u0304'),('a{RA+-}{RA+-}','a\u0331'),('a{RA+u}{RA+u}','a\u032e'),('a{RA+u}','a\u0306'),('n{RA+n}','n\u0307'),('n{RA+m}','n\u0307'),('a{RA+;}','a\u0308'),('s{RA+;}{RA+;}','s\u0324'),
 ('r{RA+o}{RA+o}{RA+-}','r\u0325\u0304'),('a{RA+o}','a\u030a'),('a{RA+C}','a\u0310'),('n{RA+.}','n\u0323'),('c{RA+,}','c\u0327'),('a{RA+(}','a\u0328'),('{RA+9}{RA+0}','ʿʾ'),('a{RA+1}','a'+p),
+# the numeric keypad types the same characters
+('a{NP/}','â'),('a{NP/}{NP/}','â'+u),('a{NP/}{NP/}{NP/}','a/'),('aa/{NP/}','ā'+uu),('a\\{NP/}','â'),('A{NP/}','Â'),('o{NP*}{NP4}','o⁴'),('aa{NP*}{NP2}{NP0}','ā²⁰'),('o*{NP4}','o⁴'),('o{NP*}4','o⁴'),
+('{NP1}\\','1\u0331\u030d'),('{NP3}\\','3\u0331\u030d'),('a{NP+}a','aa'),('n{NP+}g','ŋ'),('a{NP*}{NP+}{NP4}','a*4'),('{NP-}{NP-}','–'),('{NP0}{NP1}{NP2}{NP3}{NP4}{NP5}{NP6}{NP7}{NP8}{NP9}','0123456789'),('2{NP*}3','2*3'),('and{NP/}or','and/or'),
 # plain US keys
 ("abcdefghijklmnopqrstuvwxyz","abcdefghijklmnopqrstuvwxyz"),("ABCDEFGHIJKLNMOPQRSTUVWXYZ","ABCDEFGHIJKLNMOPQRSTUVWXYZ"),("1234567890-=[]; ',.","1234567890-=[]; ',."),("@#$%&*()_+{}:\"<>?~`^","@#$%&*()_+{}:\"<>?~`^"),
 ]
