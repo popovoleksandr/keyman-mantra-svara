@@ -72,6 +72,8 @@ The svaras are ordinary Unicode characters, but many fonts lack them or put doub
 | Arch, Omarchy | `sudo pacman -S ttf-gentium-plus` |
 | Debian, Ubuntu | `sudo apt install fonts-sil-gentiumplus` |
 
+The four font files are also in the [`fonts`](fonts) folder of this repository.
+
 Then choose Gentium Plus as the font in your editor. [Charis SIL](https://software.sil.org/charis/) works too. Fonts made for plain IAST usually do not: they have ā and ṛ, but no ā̂ or ṛ̌. Old fonts with their own encoding, such as Balaram, do not work at all.
 
 ## Known limits
@@ -97,4 +99,4 @@ Oleksandr Popov (Ananta Rāma dāsa)
 
 ## License
 
-[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too.
+[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too. The fonts in `fonts` are by SIL International, under the [SIL Open Font License](fonts/OFL.txt).
