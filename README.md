@@ -31,7 +31,7 @@ For example, the beginning of Ṛg Veda 1.89.6:
 
 > ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।
 
-The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰.
+The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰. The [Mantra Svara font](#font) draws them above the letter.
 
 The `/`, `*` and digit keys of the numeric keypad work the same as the main keys.
 
@@ -74,12 +74,14 @@ The svaras are ordinary Unicode characters, but many fonts lack them or put doub
 
 The four font files are also in the [`fonts`](fonts) folder of this repository.
 
+For Sāma Veda gāna the same folder has **Mantra Svara**: Gentium Plus that draws a note number above its letter instead of after it. The text itself stays o⁴. [`fonts/README.md`](fonts/README.md) shows it and tells what to expect.
+
 Then choose Gentium Plus as the font in your editor. [Charis SIL](https://software.sil.org/charis/) works too. Fonts made for plain IAST usually do not: they have ā and ṛ, but no ā̂ or ṛ̌. Old fonts with their own encoding, such as Balaram, do not work at all.
 
 ## Known limits
 
 * There is no touch layout for phones yet.
-* The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The line drawn above some gāna syllables is not supported.
+* The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The Mantra Svara font draws them above the letter, with [limits of its own](fonts/README.md#mantra-svara). The line drawn above some gāna syllables is not supported.
 * On the Latin keyboard, letters with a precomposed form (â, ǎ, ā, ṛ and so on) are output precomposed (NFC). The exception is n with caron, which stays n + U+030C.
 
 ## Build
@@ -93,10 +95,12 @@ The installable package is `build/mantra_svara.kmp`. GitHub Actions builds it on
 
 After changing a manual (`source/welcome*.htm`), run `python3 extras/make-help.py` to update the pages for help.keyman.com.
 
+`python3 extras/make-font.py fonts fonts` builds the Mantra Svara fonts from the Gentium Plus ones (needs fontTools).
+
 ## Author
 
 Oleksandr Popov (Ananta Rāma dāsa)
 
 ## License
 
-[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too. The fonts in `fonts` are by SIL International, under the [SIL Open Font License](fonts/OFL.txt).
+[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too. The fonts in `fonts` are under the [SIL Open Font License](fonts/OFL.txt): Gentium Plus by SIL International, and Mantra Svara, which is Gentium Plus with changes.
