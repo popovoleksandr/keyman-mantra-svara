@@ -1,5 +1,10 @@
 # Mantra Svara change history
 
+## 1.5.0 (2026-12-19)
+
+* New on all three keyboards: the line that mantra books draw above several gāna syllables. `*(` before the first letter under the line and `*)` after the last give ˹ and ˺: `to*(yaa*)2i` gives to˹yā˺2i.
+* New font in the `fonts` folder: Mantra Svara, which is Gentium Plus that draws a gāna note number above its letter and the line above the letters between ˹ and ˺.
+
 ## 1.4.1 (2026-12-18)
 
 * The keys of the numeric keypad now work like the main keys on all three keyboards: `a/` with the keypad slash gives â, and the keypad `*` and digits type note numbers and kampa. Before, they typed plain characters.

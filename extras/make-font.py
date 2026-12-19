@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Build the Mantra Svara fonts from Gentium Plus.
 
-Mantra Svara is Gentium Plus with one addition: a raised digit that follows a
-letter (o⁴, ā²⁰) is drawn above that letter, the way the note numbers of Sāma
-Veda gāna are printed. The text itself stays o⁴, so it can be copied and
-searched, and any other font shows it as o⁴.
+Mantra Svara is Gentium Plus with two additions, for Sāma Veda gāna as mantra
+books print it:
+
+* a raised digit that follows a letter (o⁴, ā²⁰) is drawn above that letter;
+* the letters between ˹ and ˺ get a line above them, and the two marks
+  are not shown.
+
+The text itself stays o⁴ and to˹yā˺, so it can be copied and searched, and any
+other font shows it that way.
 
 Usage: make-font.py <folder with GentiumPlus-*.ttf> <output folder>
 
@@ -24,6 +29,7 @@ from fontTools.otlLib.builder import (
     buildMark2Record,
     buildMarkArray,
     buildMarkBasePosSubtable,
+    buildMultipleSubstSubtable,
     buildSingleSubstSubtable,
 )
 from fontTools.pens.transformPen import TransformPen
@@ -32,13 +38,13 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
 
 FAMILY = "Mantra Svara"
-VERSION = "0.100"
+VERSION = "1.000"
 MAKER = "Oleksandr Popov (Ananta Rāma dāsa)"
 URL = "https://github.com/popovoleksandr/keyman-mantra-svara"
 DESCRIPTION = (
-    "Gentium Plus 6.200 by SIL International with one addition: a raised digit "
-    "after a letter (o⁴) is drawn above that letter, for the note numbers of "
-    "Sāma Veda gāna."
+    "Gentium Plus 6.200 by SIL International with two additions for Sāma Veda "
+    "gāna: a raised digit after a letter (o⁴) is drawn above that letter, and "
+    "the letters between ˹ and ˺ get a line above them."
 )
 CHANGES = "Changes for Mantra Svara copyright (c) 2026 Oleksandr Popov"
 STYLES = {"Regular": "Regular", "Italic": "Italic", "Bold": "Bold", "BoldItalic": "Bold Italic"}
@@ -57,6 +63,13 @@ SMALL = "āīūēōёї"
 SMALL_MARKS = [0x304, 0x307, 0x308, 0x303]
 # A number of up to this many digits is centred over its letter.
 GROUP = 4
+# The line above several letters is typed as ˹ before the first letter and ˺
+# after the last.
+OPEN, CLOSE = 0x02F9, 0x02FA
+# How far up the numbers the line runs. It is half as thick as the macron.
+LINE_AT = 0.55
+# Each piece of the line reaches this far past its letter, so that pieces join.
+OVERLAP = 40
 # The x of the letter's middle in a mark glyph, as in Gentium's own marks: where
 # marks are not positioned at all, the number still lands over the letter before.
 AX = -515
@@ -284,6 +297,113 @@ def add_positions(font, slant, tall, bases, first, later, left, width):
             record.Feature.LookupCount = len(record.Feature.LookupListIndex)
 
 
+def add_line(font, slant, digits):
+    """The letters between ˹ and ˺ get a line above them. Each glyph is followed
+    by a piece of the line as wide as itself, which stands like a mark over the
+    glyph before it. The two marks become empty glyphs, but only where the line
+    is drawn, so that a mark without its line stays visible."""
+    glyf, hmtx, gdef = font["glyf"], font["hmtx"], font["GDEF"].table
+    classes, cmap = gdef.GlyphClassDef.classDefs, font.getBestCmap()
+    opening, closing = cmap[OPEN], cmap[CLOSE]
+    # Everything with a width can be under the line: letters, spaces, signs.
+    under = [
+        name
+        for name in font.getGlyphOrder()
+        if hmtx[name][0] > 0 and classes.get(name) != 3 and name not in (opening, closing)
+    ]
+    macron = glyf[cmap[0x304]]
+    thick = round((macron.yMax - macron.yMin) / 2)
+    foot = min(glyf[name].yMin for name in digits)
+    top = max(glyf[name].yMax for name in digits)
+    y = round(foot + LINE_AT * (top - foot) - thick / 2)
+    # Italic letters lean, so the line above them starts further right.
+    lean = round((y - font["OS/2"].sxHeight / 2) * slant)
+
+    def add_glyph(name, left=0, right=0):
+        pen = TTGlyphPen(None)
+        if right > left:
+            pen.moveTo((left, y))
+            pen.lineTo((left, y + thick))
+            pen.lineTo((right, y + thick))
+            pen.lineTo((right, y))
+            pen.closePath()
+        glyph = pen.glyph()
+        glyph.recalcBounds(glyf)
+        glyf[name] = glyph
+        hmtx[name] = (0, left)
+        classes[name] = 3  # a mark: it has no width and does not stop kerning
+
+    pieces = {}
+    for width in sorted({hmtx[name][0] for name in under}):
+        pieces[width] = f"overline.w{width}"
+        add_glyph(pieces[width], lean - width - OVERLAP, lean + OVERLAP)
+    add_glyph("overline.open")
+    add_glyph("overline.close")
+
+    order = font.getReverseGlyphMap(rebuild=True)
+    # The rules below skip every mark but the line's own.
+    own = ot.Coverage()
+    own.glyphs = sorted(["overline.open", *pieces.values()], key=order.__getitem__)
+    gdef.MarkGlyphSetsDef.Coverage.append(own)
+    gdef.MarkGlyphSetsDef.MarkSetCount = len(gdef.MarkGlyphSetsDef.Coverage)
+    only_own = {"flags": 0x0010, "markFilterSet": len(gdef.MarkGlyphSetsDef.Coverage) - 1}
+
+    gsub = font["GSUB"].table
+    lookups = gsub.LookupList.Lookup
+
+    def add(subtable, **flags):
+        lookups.append(buildLookup([subtable], **flags))
+        return len(lookups) - 1
+
+    def chain(before, glyphs, after, target):
+        st = ot.ChainContextSubst()
+        st.Format = 3
+        st.BacktrackCoverage = [buildCoverage(c, order) for c in before]
+        st.BacktrackGlyphCount = len(before)
+        st.InputCoverage = [buildCoverage(glyphs, order)]
+        st.InputGlyphCount = 1
+        st.LookAheadCoverage = [buildCoverage(c, order) for c in after]
+        st.LookAheadGlyphCount = len(after)
+        record = ot.SubstLookupRecord()
+        record.SequenceIndex = 0
+        record.LookupListIndex = target
+        st.SubstLookupRecord = [record]
+        st.SubstCount = 1
+        return st
+
+    hide_open = add(buildSingleSubstSubtable({opening: "overline.open"}))
+    hide_close = add(buildSingleSubstSubtable({closing: "overline.close"}))
+    draw = add(buildMultipleSubstSubtable({n: [n, pieces[hmtx[n][0]]] for n in under}))
+    rules = [
+        # ˹ before something that can be under the line starts it,
+        add(chain([], [opening], [under], hide_open)),
+        # each glyph after the start or after a piece of the line gets a piece,
+        add(chain([["overline.open", *pieces.values()]], under, [], draw), **only_own),
+        # and ˺ after a piece ends it.
+        add(chain([list(pieces.values())], [closing], [], hide_close), **only_own),
+    ]
+    for record in gsub.FeatureList.FeatureRecord:
+        if record.FeatureTag == "ccmp":
+            record.Feature.LookupListIndex += rules
+            record.Feature.LookupCount = len(record.Feature.LookupListIndex)
+
+
+def keep_kerning(font, old_marks):
+    """Gentium's kerning does not reach across a mark between two letters. The
+    new marks must not stop it, or a word would change its width when it gets a
+    number or a line. So kerning now looks at the marks Gentium had and skips
+    the rest."""
+    gdef, order = font["GDEF"].table, font.getReverseGlyphMap(rebuild=True)
+    seen = ot.Coverage()
+    seen.glyphs = sorted(old_marks, key=order.__getitem__)
+    gdef.MarkGlyphSetsDef.Coverage.append(seen)
+    gdef.MarkGlyphSetsDef.MarkSetCount = len(gdef.MarkGlyphSetsDef.Coverage)
+    for lookup in font["GPOS"].table.LookupList.Lookup:
+        if lookup.LookupType == 2 and not lookup.LookupFlag & 0xFF18:
+            lookup.LookupFlag |= 0x0010
+            lookup.MarkFilteringSet = len(gdef.MarkGlyphSetsDef.Coverage) - 1
+
+
 def rename(font, style):
     """Give the font its own name, as the licence of Gentium Plus asks, and say
     in it where it comes from."""
@@ -315,12 +435,15 @@ def build(source, target, style):
     # The date of the original is kept, so the same input gives the same files.
     font = TTFont(source, recalcTimestamp=False)
     slant = math.tan(math.radians(-font["post"].italicAngle))
+    old_marks = [n for n, c in font["GDEF"].table.GlyphClassDef.classDefs.items() if c == 3]
     (_, to_base), _ = above(font)
     bases = letters(font, to_base.BaseCoverage.glyphs)
     tall = level(font)
     sources, first, later, left, width = add_digits(font, slant, tall)
     add_substitutions(font, bases, sources, first, later)
     add_positions(font, slant, tall, bases, first, later, left, width)
+    add_line(font, slant, first[0])
+    keep_kerning(font, old_marks)
     rename(font, style)
     # SIL's TypeTuner table describes the glyphs of the original font only.
     if "Silt" in font:

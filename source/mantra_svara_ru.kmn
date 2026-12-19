@@ -7,7 +7,7 @@ c mantra_svara; the svara keys are the same characters: / \ !
 store(&VERSION) '14.0'
 store(&NAME) 'Mantra Svara (Russian)'
 store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
-store(&KEYBOARDVERSION) '1.4.1'
+store(&KEYBOARDVERSION) '1.5.0'
 store(&TARGETS) 'desktop web'
 store(&BITMAP) 'mantra_svara_ru.ico'
 store(&VISUALKEYBOARD) 'mantra_svara_ru.kvks'
@@ -278,6 +278,19 @@ any(noted) '*' any(digit)  > context(1) index(raised,3)
 any(raised) any(digit)     > context(1) index(raised,2)
 any(noted) '*+' any(digit) > context(1) '*' index(digit,4)
 any(raised) '+' any(digit) > context(1) index(digit,3)
+
+c --- Gāna: the line printed above several letters. "*(" before the first letter
+c     under it and "*)" after the last give ˹ and ˺, and the Mantra Svara font
+c     draws the line between them. "*(" works after a letter, a note number or a
+c     space and at the start of the text, so that 5*(2+3) stays as typed.
+c     With "+" the star stays plain.
+any(noted) '*('  > context(1) U+02F9
+any(raised) '*(' > context(1) U+02F9
+' *('    > ' ' U+02F9
+nul '*(' > U+02F9
+'*)'     > U+02FA
+'*+('    > '*('
+'*+)'    > '*)'
 '`' any(graveK)  > index(graveK,2) U+0307
 '`ш' > 'ш' U+0301
 '`Ш' > 'Ш' U+0301

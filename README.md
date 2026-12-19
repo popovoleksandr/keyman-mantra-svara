@@ -31,7 +31,11 @@ For example, the beginning of Ṛg Veda 1.89.6:
 
 > ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।
 
-The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰. The [Mantra Svara font](#font) draws them above the letter.
+The note numbers of Sāma Veda gāna are typed after the letter, with a star: `o*4` gives o⁴, `aa*20` gives ā²⁰.
+
+The line that mantra books draw above several gāna syllables is typed as `*(` before its first letter and `*)` after its last: `to*(yaa*)2i` gives to˹yā˺2i.
+
+The [Mantra Svara font](#font) draws the numbers above their letters and the line above the letters between ˹ and ˺.
 
 The `/`, `*` and digit keys of the numeric keypad work the same as the main keys.
 
@@ -74,14 +78,14 @@ The svaras are ordinary Unicode characters, but many fonts lack them or put doub
 
 The four font files are also in the [`fonts`](fonts) folder of this repository.
 
-For Sāma Veda gāna the same folder has **Mantra Svara**: Gentium Plus that draws a note number above its letter instead of after it. The text itself stays o⁴. [`fonts/README.md`](fonts/README.md) shows it and tells what to expect.
+For Sāma Veda gāna the same folder has **Mantra Svara**: Gentium Plus that draws a note number above its letter instead of after it, and a line above the letters between ˹ and ˺. The text itself stays o⁴ and to˹yā˺2i. [`fonts/README.md`](fonts/README.md) shows it and tells what to expect.
 
 Then choose Gentium Plus as the font in your editor. [Charis SIL](https://software.sil.org/charis/) works too. Fonts made for plain IAST usually do not: they have ā and ṛ, but no ā̂ or ṛ̌. Old fonts with their own encoding, such as Balaram, do not work at all.
 
 ## Known limits
 
 * There is no touch layout for phones yet.
-* The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The Mantra Svara font draws them above the letter, with [limits of its own](fonts/README.md#mantra-svara). The line drawn above some gāna syllables is not supported.
+* The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it, and the line above gāna syllables comes out as ˹ and ˺ around them: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The Mantra Svara font draws both as mantra books print them, with [limits of its own](fonts/README.md#mantra-svara).
 * On the Latin keyboard, letters with a precomposed form (â, ǎ, ā, ṛ and so on) are output precomposed (NFC). The exception is n with caron, which stays n + U+030C.
 
 ## Build
