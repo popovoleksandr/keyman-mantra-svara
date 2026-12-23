@@ -12,6 +12,8 @@ Three [Keyman](https://keyman.com) keyboards for Sanskrit transliteration with t
 
 **[Download mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp)** · Manuals: [English](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome.htm), [Русский](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_ru.htm), [Українська](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_uk.htm)
 
+In Obsidian, install the [Mantra Svara plugin](https://github.com/popovoleksandr/obsidian-mantra-svara-plugin), select a verse, then right-click and choose **Format → Mantra**. The plugin applies the bundled font to that verse and lets you adjust its size independently.
+
 ## Typing
 
 Type the letter, then the svara key:
