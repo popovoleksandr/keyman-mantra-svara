@@ -1,6 +1,6 @@
 # Mantra Svara change history
 
-## 1.6.0 (2026-12-24)
+## 1.7.0 (2026-12-24)
 
 * New keyboards: Hindi (`mantra_svara_hi`) types Devanagari and Bengali (`mantra_svara_bn`) types Bengali script. The keys are those of the Latin keyboard and the svara marks are those of the transliteration: `sva\sti` puts the caron of svǎsti on स्व and স্ব.
 * New fonts, in the package and in the `fonts` folder: Mantra Svara Devanagari and Mantra Svara Bengali, which are Noto Serif Devanagari and Noto Serif Bengali with these svara marks added. Keyman installs them with the keyboards.
