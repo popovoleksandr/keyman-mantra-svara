@@ -8,6 +8,8 @@ pages = {
     'welcome.htm': ('mantra_svara.php', 'Mantra Svara Keyboard Help'),
     'welcome_ru.htm': ('mantra_svara_ru.php', 'Mantra Svara: инструкция'),
     'welcome_uk.htm': ('mantra_svara_uk.php', 'Mantra Svara: інструкція'),
+    'welcome_hi.htm': ('mantra_svara_hi.php', 'Mantra Svara: निर्देशिका'),
+    'welcome_bn.htm': ('mantra_svara_bn.php', 'Mantra Svara: নির্দেশিকা'),
 }
 for manual, (page, title) in pages.items():
     text = open(os.path.join(source, manual), encoding='utf-8').read()

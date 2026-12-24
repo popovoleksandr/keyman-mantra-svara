@@ -18,7 +18,7 @@
     <Name URL="">Mantra Svara</Name>
     <Copyright URL="">© 2026 Oleksandr Popov (Ananta Rāma dāsa)</Copyright>
     <Author URL="">Oleksandr Popov (Ananta Rāma dāsa)</Author>
-    <Description URL="">Sanskrit transliteration with Vedic svara marks, in Latin (IAST) and Cyrillic (Russian and Ukrainian), typed with Heidelberg-style rules.</Description>
+    <Description URL="">Sanskrit with Vedic svara marks: transliteration in Latin (IAST) and Cyrillic (Russian and Ukrainian), and Devanagari and Bengali script, typed with Heidelberg-style rules.</Description>
   </Info>
   <Files>
     <File>
@@ -40,6 +40,18 @@
       <Name>..\build\mantra_svara_uk.kvk</Name>
     </File>
     <File>
+      <Name>..\build\mantra_svara_hi.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_hi.kvk</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_bn.kmx</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_bn.kvk</Name>
+    </File>
+    <File>
       <Name>welcome.htm</Name>
     </File>
     <File>
@@ -47,6 +59,12 @@
     </File>
     <File>
       <Name>welcome_uk.htm</Name>
+    </File>
+    <File>
+      <Name>welcome_hi.htm</Name>
+    </File>
+    <File>
+      <Name>welcome_bn.htm</Name>
     </File>
     <File>
       <Name>readme.htm</Name>
@@ -59,7 +77,7 @@
     <Keyboard>
       <Name>Mantra Svara (Latin)</Name>
       <ID>mantra_svara</ID>
-      <Version>1.5.0</Version>
+      <Version>1.6.0</Version>
       <Languages>
         <Language ID="sa-Latn">Sanskrit (Latin)</Language>
       </Languages>
@@ -67,7 +85,7 @@
     <Keyboard>
       <Name>Mantra Svara (Russian)</Name>
       <ID>mantra_svara_ru</ID>
-      <Version>1.5.0</Version>
+      <Version>1.6.0</Version>
       <Languages>
         <Language ID="ru">Russian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
@@ -76,10 +94,28 @@
     <Keyboard>
       <Name>Mantra Svara (Ukrainian)</Name>
       <ID>mantra_svara_uk</ID>
-      <Version>1.5.0</Version>
+      <Version>1.6.0</Version>
       <Languages>
         <Language ID="uk">Ukrainian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
+      </Languages>
+    </Keyboard>
+    <Keyboard>
+      <Name>Mantra Svara (Hindi)</Name>
+      <ID>mantra_svara_hi</ID>
+      <Version>1.6.0</Version>
+      <Languages>
+        <Language ID="hi">Hindi</Language>
+        <Language ID="sa">Sanskrit</Language>
+      </Languages>
+    </Keyboard>
+    <Keyboard>
+      <Name>Mantra Svara (Bengali)</Name>
+      <ID>mantra_svara_bn</ID>
+      <Version>1.6.0</Version>
+      <Languages>
+        <Language ID="bn">Bengali</Language>
+        <Language ID="sa-Beng">Sanskrit (Bengali)</Language>
       </Languages>
     </Keyboard>
   </Keyboards>

@@ -7,7 +7,7 @@ c mantra_svara; the svara keys are the same characters: / \ !
 store(&VERSION) '14.0'
 store(&NAME) 'Mantra Svara (Russian)'
 store(&COPYRIGHT) '© 2026 Oleksandr Popov (Ananta Rāma dāsa)'
-store(&KEYBOARDVERSION) '1.5.0'
+store(&KEYBOARDVERSION) '1.6.0'
 store(&TARGETS) 'desktop web'
 store(&BITMAP) 'mantra_svara_ru.ico'
 store(&VISUALKEYBOARD) 'mantra_svara_ru.kvks'

@@ -7,14 +7,14 @@
   kbd { white-space: nowrap; }
   .big { font-size: 1.35em; }
 </style>
-<p><b>English</b> | <a href="mantra_svara_ru.php">Русский</a> | <a href="mantra_svara_uk.php">Українська</a></p>
-<p>Three keyboards for typing Sanskrit mantras in transliteration with svara marks, in Latin and Cyrillic (Russian and Ukrainian). The typing rules follow The Heidelberg Input Solution.</p>
+<p><b>English</b> | <a href="mantra_svara_ru.php">Русский</a> | <a href="mantra_svara_uk.php">Українська</a> | <a href="mantra_svara_hi.php">हिन्दी</a> | <a href="mantra_svara_bn.php">বাংলা</a></p>
+<p>Five keyboards for typing Sanskrit mantras with svara marks. Three type transliteration, in Latin and Cyrillic (Russian and Ukrainian); the Hindi keyboard types Devanagari and the Bengali keyboard types Bengali script. The typing rules follow The Heidelberg Input Solution.</p>
 
 <h2>Installing and switching</h2>
 <p><b>Windows.</b> Install Keyman from keyman.com/windows. Double-click <b>mantra_svara.kmp</b> and click Install. To switch keyboards press left <kbd>Alt</kbd> + <kbd>Shift</kbd>, or click the Keyman icon near the clock. The same icon opens the On Screen Keyboard.</p>
 <p><b>macOS.</b> Install Keyman from keyman.com/mac and allow it in System Settings → Privacy &amp; Security → Accessibility. Double-click <b>mantra_svara.kmp</b> and click Yes. Choose the keyboard in the Input menu, under Keyman. Where this manual says right Alt, use the right <kbd>Option</kbd> key.</p>
-<p><b>Linux.</b> Install Keyman from keyman.com/linux. Run <kbd>km-config</kbd>, click Install and choose <b>mantra_svara.kmp</b>. To switch keyboards press <kbd>Super</kbd> + <kbd>Space</kbd>. On Omarchy run <kbd>linux/install-omarchy.sh</kbd> from the project folder instead, and switch with <kbd>Super</kbd> + <kbd>I</kbd>; the bar shows ॐLA, ॐRU or ॐUK.</p>
-<p>The package adds three keyboards. Each types its own letters, but the typing rules are the same in all three: <kbd>.s</kbd> and <kbd>.ш</kbd>, <kbd>`m</kbd> and <kbd>`м</kbd>, <kbd>a/</kbd> and <kbd>а/</kbd>.</p>
+<p><b>Linux.</b> Install Keyman from keyman.com/linux. Run <kbd>km-config</kbd>, click Install and choose <b>mantra_svara.kmp</b>. To switch keyboards press <kbd>Super</kbd> + <kbd>Space</kbd>. On Omarchy run <kbd>linux/install-omarchy.sh</kbd> from the project folder instead, and switch with <kbd>Super</kbd> + <kbd>I</kbd>; the bar shows ॐLA, ॐRU, ॐUK, ॐHI or ॐBN.</p>
+<p>The package adds five keyboards. Each types its own letters, but the typing rules are the same in all of them: <kbd>.s</kbd> and <kbd>.ш</kbd>, <kbd>`m</kbd> and <kbd>`м</kbd>, <kbd>a/</kbd> and <kbd>а/</kbd>. The Hindi and Bengali keyboards are typed with the keys of the Latin one: <kbd>k.r.s.na</kbd> gives kṛṣṇa, कृष्ण and কৃষ্ণ.</p>
 
 <h2>Svaras</h2>
 <p>Type the letter first, then the svara key.</p>
@@ -28,7 +28,19 @@
 <tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
 <tr><td>svarita, level</td><td>no mark</td><td class=big>a</td><td>no mark</td><td class=big>а</td></tr>
 </table>
-<p><b>Where the svara keys are.</b> Latin keyboard: <kbd>/</kbd> is next to the right Shift, <kbd>\</kbd> is above Enter. Russian and Ukrainian keyboards: both are on the key above Enter: <kbd>\</kbd> alone, <kbd>/</kbd> with Shift. <kbd>!</kbd> is Shift + 1 everywhere. The <kbd>/</kbd>, <kbd>*</kbd> and digit keys of the numeric keypad work too.</p>
+<p>On the Hindi and Bengali keyboards the same keys type the Vedic signs of those scripts. The svara is typed after the whole syllable.</p>
+<table>
+<tr><th>Svara</th><th>Keys, Hindi and Bengali</th><th>Hindi</th><th>Bengali</th></tr>
+<tr><td>udātta, high</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>क॑&nbsp; का॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কা॑&nbsp; কৃ॑</td></tr>
+<tr><td>dīrgha-udātta</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>का᳚&nbsp; को᳚&nbsp; म्᳚</td><td class=big>কা॑॑&nbsp; কো॑॑&nbsp; ম্॑॑</td></tr>
+<tr><td>anudātta, low</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>क॒&nbsp; का॒&nbsp; कृ॒</td><td class=big>ক॒&nbsp; কা॒&nbsp; কৃ॒</td></tr>
+<tr><td>atinīca, lower still</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>क॒॒&nbsp; का॒॒</td><td class=big>ক॒॒&nbsp; কা॒॒</td></tr>
+<tr><td>pracaya (Ṛg Veda, short vowels only)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>क॑&nbsp; कि॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কি॑&nbsp; কৃ॑</td></tr>
+<tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>१॒॑&nbsp; ३॒॑</td><td class=big>১॒॑&nbsp; ৩॒॑</td></tr>
+<tr><td>svarita, level</td><td>no mark</td><td class=big>क</td><td class=big>ক</td></tr>
+</table>
+<p>In these scripts udātta and pracaya are written with the same sign, so <kbd>!</kbd> gives the sign of <kbd>/</kbd>. Atinīca is two anudātta signs, and on the Bengali keyboard dīrgha-udātta is two udātta signs; most fonts draw the two in the same place, so they look like one. The svara may be typed before or after anusvāra and visarga: <kbd>na/.h</kbd> and <kbd>na.h/</kbd> both give नः॑.</p>
+<p><b>Where the svara keys are.</b> Latin, Hindi and Bengali keyboards: <kbd>/</kbd> is next to the right Shift, <kbd>\</kbd> is above Enter. Russian and Ukrainian keyboards: both are on the key above Enter: <kbd>\</kbd> alone, <kbd>/</kbd> with Shift. <kbd>!</kbd> is Shift + 1 everywhere. The <kbd>/</kbd>, <kbd>*</kbd> and digit keys of the numeric keypad work too.</p>
 <ul>
 <li><b>Wrong svara?</b> Press the right svara key: it replaces the mark. Backspace removes the mark and keeps the letter.</li>
 <li><b>Need the plain sign after a letter?</b> Press once more than there are marks: <kbd>a///</kbd> → a/, <kbd>a\\\</kbd> → a\, <kbd>a!!</kbd> → a!.</li>
@@ -66,6 +78,26 @@
 <tr><td>avagraha</td><td><kbd>``сйа</kbd></td><td class=big>'сйа</td></tr>
 <tr><td>gāna note number (Sāma Veda)</td><td><kbd>о*4</kbd> <kbd>аа*20</kbd></td><td class=big>о⁴&nbsp; а̄²⁰</td></tr>
 <tr><td>gāna line above letters (Sāma Veda)</td><td><kbd>то*(йаа*)2і</kbd></td><td class=big>то˹йа̄˺2і</td></tr>
+</table>
+<h3>Hindi keyboard</h3>
+<table>
+<tr><th>Sign</th><th>Keys</th><th>Result</th></tr>
+<tr><td>om</td><td><kbd>OM</kbd> (<kbd>OMM</kbd>: the letters ओम्)</td><td class=big>ॐ</td></tr>
+<tr><td>daṇḍa, double daṇḍa</td><td>after a space: <kbd>\</kbd> <kbd>\\</kbd><br>anywhere: right Alt + <kbd>\</kbd>, once or twice<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: plain |)</td><td class=big>।&nbsp; ॥</td></tr>
+<tr><td>candrabindu</td><td><kbd>g~m</kbd> <kbd>maa~~</kbd> <kbd>maa^^</kbd></td><td class=big>ग्ँ&nbsp; माँ&nbsp; माँ</td></tr>
+<tr><td>avagraha</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>ऽस्य</td></tr>
+<tr><td>gāna note number (Sāma Veda)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>ओ꣤&nbsp; आ꣢꣠</td></tr>
+<tr><td>gāna line above letters (Sāma Veda)</td><td><kbd>to*(yaa*)2i</kbd></td><td class=big>तो˹या˺२इ</td></tr>
+</table>
+<h3>Bengali keyboard</h3>
+<table>
+<tr><th>Sign</th><th>Keys</th><th>Result</th></tr>
+<tr><td>om</td><td><kbd>OM</kbd> (<kbd>OMM</kbd>: the letters ওম্)</td><td class=big>ওঁ</td></tr>
+<tr><td>daṇḍa, double daṇḍa</td><td>after a space: <kbd>\</kbd> <kbd>\\</kbd><br>anywhere: right Alt + <kbd>\</kbd>, once or twice<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: plain |)</td><td class=big>।&nbsp; ॥</td></tr>
+<tr><td>candrabindu</td><td><kbd>g~m</kbd> <kbd>maa~~</kbd> <kbd>maa^^</kbd></td><td class=big>গ্ঁ&nbsp; মাঁ&nbsp; মাঁ</td></tr>
+<tr><td>avagraha</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>ঽস্য</td></tr>
+<tr><td>gāna note number (Sāma Veda)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>ও⁴&nbsp; আ²⁰</td></tr>
+<tr><td>gāna line above letters (Sāma Veda)</td><td><kbd>to*(yaa*)2i</kbd></td><td class=big>তো˹যা˺২ই</td></tr>
 </table>
 
 <h2>Transliteration: Latin keyboard</h2>
@@ -137,8 +169,65 @@
 </table>
 <p>Capital letters work the same way: <kbd>.Р</kbd> → Р̣, <kbd>`Ш</kbd> → Ш́, <kbd>Аа</kbd> → А̄, <kbd>АА</kbd> → А̄.</p>
 
+<h2>Letters: Hindi keyboard</h2>
+<p>Type the word as it is written in transliteration, with the keys of the Latin keyboard. A consonant comes with a virama, which the vowel after it takes away: <kbd>k</kbd> → क्, <kbd>ka</kbd> → क, <kbd>kaa</kbd> → का. So type the a of every consonant, also where Hindi does not pronounce it: <kbd>raama</kbd> → राम, <kbd>karanaa</kbd> → करना. Capital letters type the same as small ones; only ॐ is typed in capitals.</p>
+<table>
+<tr><th>Group</th><th>Keys</th><th>Result</th></tr>
+<tr><td>Vowels</td><td><kbd>a</kbd> <kbd>aa</kbd> <kbd>i</kbd> <kbd>ii</kbd> <kbd>u</kbd> <kbd>uu</kbd> <kbd>e</kbd> <kbd>ai</kbd> <kbd>o</kbd> <kbd>au</kbd></td><td class=big>अ&nbsp; आ&nbsp; इ&nbsp; ई&nbsp; उ&nbsp; ऊ&nbsp; ए&nbsp; ऐ&nbsp; ओ&nbsp; औ</td></tr>
+<tr><td>Vowel signs</td><td><kbd>ka</kbd> <kbd>kaa</kbd> <kbd>ki</kbd> <kbd>kii</kbd> <kbd>ku</kbd> <kbd>kuu</kbd> <kbd>ke</kbd> <kbd>kai</kbd> <kbd>ko</kbd> <kbd>kau</kbd></td><td class=big>क&nbsp; का&nbsp; कि&nbsp; की&nbsp; कु&nbsp; कू&nbsp; के&nbsp; कै&nbsp; को&nbsp; कौ</td></tr>
+<tr><td>Vocalic r, l</td><td><kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.l</kbd> <kbd>.ll</kbd> <kbd>k.r</kbd></td><td class=big>ऋ&nbsp; ॠ&nbsp; ऌ&nbsp; ॡ&nbsp; कृ</td></tr>
+<tr><td>Anusvāra, visarga</td><td><kbd>ka`m</kbd> <kbd>ka.m</kbd> <kbd>ka.h</kbd></td><td class=big>कं&nbsp; कं&nbsp; कः</td></tr>
+<tr><td>ka-varga</td><td><kbd>ka</kbd> <kbd>kha</kbd> <kbd>ga</kbd> <kbd>gha</kbd> <kbd>`na</kbd></td><td class=big>क&nbsp; ख&nbsp; ग&nbsp; घ&nbsp; ङ</td></tr>
+<tr><td>ca-varga</td><td><kbd>ca</kbd> <kbd>cha</kbd> <kbd>ja</kbd> <kbd>jha</kbd> <kbd>~na</kbd></td><td class=big>च&nbsp; छ&nbsp; ज&nbsp; झ&nbsp; ञ</td></tr>
+<tr><td>ṭa-varga</td><td><kbd>.ta</kbd> <kbd>.tha</kbd> <kbd>.da</kbd> <kbd>.dha</kbd> <kbd>.na</kbd></td><td class=big>ट&nbsp; ठ&nbsp; ड&nbsp; ढ&nbsp; ण</td></tr>
+<tr><td>ta-varga</td><td><kbd>ta</kbd> <kbd>tha</kbd> <kbd>da</kbd> <kbd>dha</kbd> <kbd>na</kbd></td><td class=big>त&nbsp; थ&nbsp; द&nbsp; ध&nbsp; न</td></tr>
+<tr><td>pa-varga</td><td><kbd>pa</kbd> <kbd>pha</kbd> <kbd>ba</kbd> <kbd>bha</kbd> <kbd>ma</kbd></td><td class=big>प&nbsp; फ&nbsp; ब&nbsp; भ&nbsp; म</td></tr>
+<tr><td>Semivowels</td><td><kbd>ya</kbd> <kbd>ra</kbd> <kbd>la</kbd> <kbd>va</kbd></td><td class=big>य&nbsp; र&nbsp; ल&nbsp; व</td></tr>
+<tr><td>Sibilants, h</td><td><kbd>`sa</kbd> <kbd>.sa</kbd> <kbd>sa</kbd> <kbd>ha</kbd></td><td class=big>श&nbsp; ष&nbsp; स&nbsp; ह</td></tr>
+<tr><td>Conjuncts</td><td><kbd>k.sa</kbd> <kbd>j~na</kbd> <kbd>`sra</kbd> <kbd>tra</kbd> <kbd>dya</kbd></td><td class=big>क्ष&nbsp; ज्ञ&nbsp; श्र&nbsp; त्र&nbsp; द्य</td></tr>
+<tr><td>Letters with a nukta</td><td><kbd>_ra</kbd> <kbd>_rha</kbd> <kbd>qa</kbd> <kbd>_kha</kbd> <kbd>_ga</kbd> <kbd>za</kbd> <kbd>fa</kbd></td><td class=big>ड़&nbsp; ढ़&nbsp; क़&nbsp; ख़&nbsp; ग़&nbsp; ज़&nbsp; फ़</td></tr>
+<tr><td>ḷa</td><td><kbd>_la</kbd></td><td class=big>ळ</td></tr>
+<tr><td>Short e, o</td><td><kbd>.e</kbd> <kbd>.o</kbd> <kbd>k.e</kbd> <kbd>k.o</kbd></td><td class=big>ऎ&nbsp; ऒ&nbsp; कॆ&nbsp; कॊ</td></tr>
+<tr><td>Two vowels in a row</td><td><kbd>ka+i</kbd> <kbd>kaii</kbd> <kbd>a+u</kbd></td><td class=big>कइ&nbsp; कई&nbsp; अउ</td></tr>
+<tr><td>k and h apart</td><td><kbd>k+ha</kbd></td><td class=big>क्ह</td></tr>
+<tr><td>Digits</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>१&nbsp; २&nbsp; ३</td></tr>
+<tr><td>Latin digits</td><td>right Alt + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>1&nbsp; 2&nbsp; 3</td></tr>
+<tr><td>Full stop, then a letter</td><td><kbd>.+ta</kbd></td><td class=big>.त</td></tr>
+<tr><td>Quotes</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
+<tr><td>Dashes</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
+</table>
+<p><b>Fonts.</b> Noto Serif Devanagari and Noto Sans Devanagari (free, fonts.google.com/noto) show all the signs, including ᳚ and the gāna note numbers above the letters.</p>
+
+<h2>Letters: Bengali keyboard</h2>
+<p>The keys are the same as on the Hindi keyboard: <kbd>k</kbd> → ক্, <kbd>ka</kbd> → ক, <kbd>kaa</kbd> → কা, <kbd>raama</kbd> → রাম. Without a vowel <kbd>t</kbd> gives ৎ; before a vowel and in the conjuncts ত্ত ত্থ ত্ন ত্ম ত্য ত্র ত্ব it becomes ত. <kbd>b</kbd> and <kbd>v</kbd> both give ব. <kbd>y</kbd> gives য; for য় type <kbd>`y</kbd>.</p>
+<table>
+<tr><th>Group</th><th>Keys</th><th>Result</th></tr>
+<tr><td>Vowels</td><td><kbd>a</kbd> <kbd>aa</kbd> <kbd>i</kbd> <kbd>ii</kbd> <kbd>u</kbd> <kbd>uu</kbd> <kbd>e</kbd> <kbd>ai</kbd> <kbd>o</kbd> <kbd>au</kbd></td><td class=big>অ&nbsp; আ&nbsp; ই&nbsp; ঈ&nbsp; উ&nbsp; ঊ&nbsp; এ&nbsp; ঐ&nbsp; ও&nbsp; ঔ</td></tr>
+<tr><td>Vowel signs</td><td><kbd>ka</kbd> <kbd>kaa</kbd> <kbd>ki</kbd> <kbd>kii</kbd> <kbd>ku</kbd> <kbd>kuu</kbd> <kbd>ke</kbd> <kbd>kai</kbd> <kbd>ko</kbd> <kbd>kau</kbd></td><td class=big>ক&nbsp; কা&nbsp; কি&nbsp; কী&nbsp; কু&nbsp; কূ&nbsp; কে&nbsp; কৈ&nbsp; কো&nbsp; কৌ</td></tr>
+<tr><td>Vocalic r, l</td><td><kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.l</kbd> <kbd>.ll</kbd> <kbd>k.r</kbd></td><td class=big>ঋ&nbsp; ৠ&nbsp; ঌ&nbsp; ৡ&nbsp; কৃ</td></tr>
+<tr><td>Anusvāra, visarga</td><td><kbd>ka`m</kbd> <kbd>ka.m</kbd> <kbd>ka.h</kbd></td><td class=big>কং&nbsp; কং&nbsp; কঃ</td></tr>
+<tr><td>ka-varga</td><td><kbd>ka</kbd> <kbd>kha</kbd> <kbd>ga</kbd> <kbd>gha</kbd> <kbd>`na</kbd></td><td class=big>ক&nbsp; খ&nbsp; গ&nbsp; ঘ&nbsp; ঙ</td></tr>
+<tr><td>ca-varga</td><td><kbd>ca</kbd> <kbd>cha</kbd> <kbd>ja</kbd> <kbd>jha</kbd> <kbd>~na</kbd></td><td class=big>চ&nbsp; ছ&nbsp; জ&nbsp; ঝ&nbsp; ঞ</td></tr>
+<tr><td>ṭa-varga</td><td><kbd>.ta</kbd> <kbd>.tha</kbd> <kbd>.da</kbd> <kbd>.dha</kbd> <kbd>.na</kbd></td><td class=big>ট&nbsp; ঠ&nbsp; ড&nbsp; ঢ&nbsp; ণ</td></tr>
+<tr><td>ta-varga</td><td><kbd>ta</kbd> <kbd>tha</kbd> <kbd>da</kbd> <kbd>dha</kbd> <kbd>na</kbd></td><td class=big>ত&nbsp; থ&nbsp; দ&nbsp; ধ&nbsp; ন</td></tr>
+<tr><td>pa-varga</td><td><kbd>pa</kbd> <kbd>pha</kbd> <kbd>ba</kbd> <kbd>bha</kbd> <kbd>ma</kbd></td><td class=big>প&nbsp; ফ&nbsp; ব&nbsp; ভ&nbsp; ম</td></tr>
+<tr><td>Semivowels</td><td><kbd>ya</kbd> <kbd>`ya</kbd> <kbd>ra</kbd> <kbd>la</kbd> <kbd>va</kbd></td><td class=big>য&nbsp; য়&nbsp; র&nbsp; ল&nbsp; ব</td></tr>
+<tr><td>Sibilants, h</td><td><kbd>`sa</kbd> <kbd>.sa</kbd> <kbd>sa</kbd> <kbd>ha</kbd></td><td class=big>শ&nbsp; ষ&nbsp; স&nbsp; হ</td></tr>
+<tr><td>Conjuncts</td><td><kbd>k.sa</kbd> <kbd>j~na</kbd> <kbd>`sra</kbd> <kbd>tra</kbd> <kbd>dya</kbd></td><td class=big>ক্ষ&nbsp; জ্ঞ&nbsp; শ্র&nbsp; ত্র&nbsp; দ্য</td></tr>
+<tr><td>Letters with a nukta</td><td><kbd>_ra</kbd> <kbd>_rha</kbd></td><td class=big>ড়&nbsp; ঢ়</td></tr>
+<tr><td>Khaṇḍa ta</td><td><kbd>t</kbd> <kbd>tat</kbd> <kbd>utsava</kbd> <kbd>aatmaa</kbd> <kbd>satya</kbd></td><td class=big>ৎ&nbsp; তৎ&nbsp; উৎসব&nbsp; আত্মা&nbsp; সত্য</td></tr>
+<tr><td>Two vowels in a row</td><td><kbd>ka+i</kbd> <kbd>kaii</kbd> <kbd>a+u</kbd></td><td class=big>কই&nbsp; কঈ&nbsp; অউ</td></tr>
+<tr><td>k and h apart</td><td><kbd>k+ha</kbd></td><td class=big>ক্হ</td></tr>
+<tr><td>Digits</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>১&nbsp; ২&nbsp; ৩</td></tr>
+<tr><td>Latin digits</td><td>right Alt + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>1&nbsp; 2&nbsp; 3</td></tr>
+<tr><td>Full stop, then a letter</td><td><kbd>.+ta</kbd></td><td class=big>.ত</td></tr>
+<tr><td>Quotes</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
+<tr><td>Dashes</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
+</table>
+<p><b>Fonts.</b> Noto Serif Bengali and Noto Sans Bengali (free, fonts.google.com/noto) show ॑ and ॒. They have no ᳚ and no note numbers above the letters, which is why the Bengali keyboard writes dīrgha-udātta as two ॑ and the note numbers as raised digits.</p>
+
 <h2>Right Alt: an accent on any letter</h2>
-<p>Type the letter, then hold right Alt and press a key. The keys are named as on a Latin keyboard; they are in the same places on all three.</p>
+<p>Type the letter, then hold right Alt and press a key. The keys are named as on a Latin keyboard; they are in the same places on the Latin, Russian and Ukrainian keyboards.</p>
 <table>
 <tr><th>Accent</th><th>Right Alt +</th><th>Accent</th><th>Right Alt +</th></tr>
 <tr><td>circumflex (udātta)</td><td><kbd>6</kbd></td><td>caron (anudātta)</td><td><kbd>V</kbd></td></tr>
@@ -150,6 +239,7 @@
 <tr><td>cedilla; ogonek</td><td><kbd>,</kbd>; <kbd>(</kbd></td><td>half rings ʿ ʾ</td><td><kbd>9</kbd>; <kbd>0</kbd></td></tr>
 </table>
 <p>On the Ukrainian keyboard right Alt + U types ґ instead of the breve.</p>
+<p>On the Hindi and Bengali keyboards right Alt + a digit types the Latin digit and right Alt + <kbd>\</kbd> the daṇḍa after any letter; there are no accents on right Alt there.</p>
 
 <h2>Example</h2>
 <p class="big">ॐ svǎsti nǎ indrô̂ vṛ̌ddhaśra̍vāḥ । svǎsti nâḥ pū̌ṣā vǐśvavê̂dāḥ ।</p>
@@ -158,6 +248,9 @@
 <p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сти</kbd> <kbd>на\</kbd> <kbd>индро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сти</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ви\`шваве//даа.х</kbd> <kbd>\</kbd></p>
 <p class="big">ॐ сва̌сті на̌ індро̂̂ вр̣̌ддхаш́ра̍ва̄х̣ । сва̌сті на̂х̣ пӯ̌ш̣а̄ ві̌ш́ваве̂̂да̄х̣ ।</p>
 <p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сті</kbd> <kbd>на\</kbd> <kbd>індро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сті</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ві\`шваве//даа.х</kbd> <kbd>\</kbd></p>
+<p class="big">ॐ स्व॒स्ति न॒ इन्द्रो᳚ वृ॒द्धश्र॑वाः । स्व॒स्ति नः॑ पू॒षा वि॒श्ववे᳚दाः ।</p>
+<p class="big">ওঁ স্ব॒স্তি ন॒ ইন্দ্রো॑॑ বৃ॒দ্ধশ্র॑বাঃ । স্ব॒স্তি নঃ॑ পূ॒ষা বি॒শ্ববে॑॑দাঃ ।</p>
+<p class="keys">Hindi and Bengali keyboards: the same keys as on the Latin keyboard.</p>
 
 <h2>Fonts</h2>
 <p>The svaras are ordinary Unicode characters, so the text can be copied, searched and sent. How well the marks stack depends on the font. <b>Gentium Plus</b> and <b>Charis SIL</b> (free, software.sil.org) place all of them correctly. Noto Serif and Noto Sans do too, except for the kampa digits. Many other fonts put double marks side by side. Old fonts with their own encoding, such as Balaram, ScaTimes and ScaGoudy, do not work: they have no svaras or Cyrillic and show ñ as ṣ. The red colour of ॐ and the daṇḍas in mantra books is formatting: set it in your editor.</p>

@@ -35,12 +35,14 @@ bsdtar -xf "$kmp" -C "$dest"
 echo 'ॐLA' >"$dest/mantra_svara.label"
 echo 'ॐRU' >"$dest/mantra_svara_ru.label"
 echo 'ॐUK' >"$dest/mantra_svara_uk.label"
+echo 'ॐHI' >"$dest/mantra_svara_hi.label"
+echo 'ॐBN' >"$dest/mantra_svara_bn.label"
 # Versions before 1.3.0 were called sanskrit_svara; fcitx5 drops their entries
 rm -rf "$data/sanskrit_svara"
 
 echo "== Adding them to fcitx5"
 omarchy-restart-xcompose
-ids=(keyman:mantra_svara keyman:mantra_svara_ru keyman:mantra_svara_uk)
+ids=(keyman:mantra_svara keyman:mantra_svara_ru keyman:mantra_svara_uk keyman:mantra_svara_hi keyman:mantra_svara_bn)
 for attempt in {1..50}; do
   found=$(busctl --user call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 AvailableInputMethods 2>/dev/null || true)
   [[ $found == *"\"${ids[-1]}\""* ]] && break

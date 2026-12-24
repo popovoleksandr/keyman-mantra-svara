@@ -7,14 +7,14 @@
   kbd { white-space: nowrap; }
   .big { font-size: 1.35em; }
 </style>
-<p><a href="mantra_svara.php">English</a> | <a href="mantra_svara_ru.php">Русский</a> | <b>Українська</b></p>
-<p>Три розкладки для набору санскритських мантр у транслітерації зі знаками свар: латинська і дві кириличні, російська та українська. Правила набору ті самі, що в The Heidelberg Input Solution. Тут описано українську та латинську розкладки; про російську читайте в російському посібнику.</p>
+<p><a href="mantra_svara.php">English</a> | <a href="mantra_svara_ru.php">Русский</a> | <b>Українська</b> | <a href="mantra_svara_hi.php">हिन्दी</a> | <a href="mantra_svara_bn.php">বাংলা</a></p>
+<p>П’ять розкладок для набору санскритських мантр зі знаками свар. Три набирають транслітерацію: латинська і дві кириличні, російська та українська; розкладка гінді набирає деванаґарі, а бенгальська — бенгальське письмо. Правила набору ті самі, що в The Heidelberg Input Solution. Тут описано українську та латинську розкладки; про російську читайте в російському посібнику, про розкладки гінді та бенгальську — в англійському.</p>
 
 <h2>Встановлення та перемикання</h2>
 <p><b>Windows.</b> Встановіть Keyman із сайту keyman.com/windows. Двічі клацніть файл <b>mantra_svara.kmp</b> і натисніть Install. Розкладки перемикаються лівим <kbd>Alt</kbd> + <kbd>Shift</kbd> або через значок Keyman біля годинника. Там само відкривається екранна клавіатура (On Screen Keyboard).</p>
 <p><b>macOS.</b> Встановіть Keyman із сайту keyman.com/mac і дозвольте йому доступ: System Settings → Privacy &amp; Security → Accessibility. Двічі клацніть <b>mantra_svara.kmp</b> і натисніть Yes. Розкладку вибирають у меню введення, у розділі Keyman. Замість правого Alt натискайте правий <kbd>Option</kbd>.</p>
-<p><b>Linux.</b> Встановіть Keyman із сайту keyman.com/linux. Запустіть <kbd>km-config</kbd>, натисніть Install і виберіть <b>mantra_svara.kmp</b>. Розкладки перемикаються клавішами <kbd>Super</kbd> + <kbd>Пробіл</kbd>. В Omarchy натомість запустіть <kbd>linux/install-omarchy.sh</kbd> з теки проєкту, а перемикайте клавішами <kbd>Super</kbd> + <kbd>I</kbd>; на панелі видно ॐLA, ॐRU або ॐUK.</p>
-<p>Пакет додає одразу три розкладки. Літери в кожної свої, а правила набору однакові: <kbd>.s</kbd> і <kbd>.ш</kbd>, <kbd>`m</kbd> і <kbd>`м</kbd>, <kbd>a/</kbd> і <kbd>а/</kbd>.</p>
+<p><b>Linux.</b> Встановіть Keyman із сайту keyman.com/linux. Запустіть <kbd>km-config</kbd>, натисніть Install і виберіть <b>mantra_svara.kmp</b>. Розкладки перемикаються клавішами <kbd>Super</kbd> + <kbd>Пробіл</kbd>. В Omarchy натомість запустіть <kbd>linux/install-omarchy.sh</kbd> з теки проєкту, а перемикайте клавішами <kbd>Super</kbd> + <kbd>I</kbd>; на панелі видно ॐLA, ॐRU, ॐUK, ॐHI або ॐBN.</p>
+<p>Пакет додає одразу п’ять розкладок. Літери в кожної свої, а правила набору однакові: <kbd>.s</kbd> і <kbd>.ш</kbd>, <kbd>`m</kbd> і <kbd>`м</kbd>, <kbd>a/</kbd> і <kbd>а/</kbd>. На розкладках гінді та бенгальській натискають ті самі клавіші, що на латинській: <kbd>k.r.s.na</kbd> дає कृष्ण і কৃষ্ণ, <kbd>ka/</kbd> дає क॑ і ক॑.</p>
 
 <h2>Свари</h2>
 <p>Спочатку наберіть літеру, потім натисніть клавішу свари.</p>

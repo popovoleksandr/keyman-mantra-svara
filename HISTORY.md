@@ -1,5 +1,10 @@
 # Mantra Svara change history
 
+## 1.6.0 (2026-12-24)
+
+* New keyboards: Hindi (`mantra_svara_hi`) types Devanagari and Bengali (`mantra_svara_bn`) types Bengali script, both with the Vedic signs of those scripts. The keys are those of the Latin keyboard: `sva\sti` gives स्व॒स्ति and স্ব॒স্তি.
+* Manuals in Hindi and Bengali.
+
 ## 1.5.0 (2026-12-19)
 
 * New on all three keyboards: the line that mantra books draw above several gāna syllables. `*(` before the first letter under the line and `*)` after the last give ˹ and ˺: `to*(yaa*)2i` gives to˹yā˺2i.

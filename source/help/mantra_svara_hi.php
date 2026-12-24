@@ -1,0 +1,130 @@
+<?php
+  $pagename = 'Mantra Svara: निर्देशिका';
+  $pagetitle = $pagename;
+  require_once('header.php');
+?>
+<style>
+  kbd { white-space: nowrap; }
+  .big { font-size: 1.35em; }
+</style>
+<p><a href="mantra_svara.php">English</a> | <a href="mantra_svara_ru.php">Русский</a> | <a href="mantra_svara_uk.php">Українська</a> | <b>हिन्दी</b> | <a href="mantra_svara_bn.php">বাংলা</a></p>
+<p>वैदिक स्वर-चिह्नों के साथ संस्कृत मंत्र टाइप करने के लिए पाँच कीबोर्ड। हिन्दी कीबोर्ड देवनागरी में लिखता है और बांग्ला कीबोर्ड बांग्ला लिपि में; लैटिन, रूसी और यूक्रेनी कीबोर्ड लिप्यंतरण में लिखते हैं। टाइप करने के नियम The Heidelberg Input Solution के अनुसार हैं। इस निर्देशिका में हिन्दी और बांग्ला कीबोर्ड का वर्णन है; बाकी कीबोर्ड अंग्रेज़ी, रूसी और यूक्रेनी निर्देशिकाओं में बताए गए हैं।</p>
+
+<h2>इंस्टॉल करना और कीबोर्ड बदलना</h2>
+<p><b>Windows.</b> keyman.com/windows से Keyman इंस्टॉल करें। <b>mantra_svara.kmp</b> फ़ाइल पर डबल-क्लिक करें और Install दबाएँ। कीबोर्ड बदलने के लिए बाईं <kbd>Alt</kbd> + <kbd>Shift</kbd> दबाएँ या घड़ी के पास Keyman के आइकन पर क्लिक करें। वहीं से ऑन-स्क्रीन कीबोर्ड (On Screen Keyboard) भी खुलता है।</p>
+<p><b>macOS.</b> keyman.com/mac से Keyman इंस्टॉल करें और System Settings → Privacy &amp; Security → Accessibility में उसे अनुमति दें। <b>mantra_svara.kmp</b> पर डबल-क्लिक करें और Yes दबाएँ। कीबोर्ड इनपुट मेनू में Keyman के नीचे चुनें। जहाँ इस निर्देशिका में दाईं Alt लिखा है, वहाँ दाईं <kbd>Option</kbd> कुंजी दबाएँ।</p>
+<p><b>Linux.</b> keyman.com/linux से Keyman इंस्टॉल करें। <kbd>km-config</kbd> चलाएँ, Install दबाएँ और <b>mantra_svara.kmp</b> चुनें। कीबोर्ड बदलने के लिए <kbd>Super</kbd> + <kbd>Space</kbd> दबाएँ। Omarchy में इसके बजाय प्रोजेक्ट फ़ोल्डर से <kbd>linux/install-omarchy.sh</kbd> चलाएँ और <kbd>Super</kbd> + <kbd>I</kbd> से कीबोर्ड बदलें; पट्टी पर ॐLA, ॐRU, ॐUK, ॐHI या ॐBN दिखता है।</p>
+<p>पैकेज एक साथ पाँच कीबोर्ड जोड़ता है। हिन्दी और बांग्ला कीबोर्ड पर वही कुंजियाँ दबाई जाती हैं जो लैटिन कीबोर्ड पर, यानी अंग्रेज़ी (QWERTY) अक्षरों की कुंजियाँ: <kbd>k.r.s.na</kbd> से कृष्ण, কৃষ্ণ और kṛṣṇa बनता है।</p>
+
+<h2>वैदिक स्वर</h2>
+<p>पहले अक्षर टाइप करें, फिर स्वर की कुंजी दबाएँ। हिन्दी, बांग्ला और लैटिन कीबोर्ड पर कुंजियाँ एक ही हैं।</p>
+<table>
+<tr><th>स्वर</th><th>कुंजियाँ</th><th>हिन्दी</th><th>बांग्ला</th><th>लैटिन</th></tr>
+<tr><td>उदात्त (ऊँचा)</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>क॑&nbsp; का॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কা॑&nbsp; কৃ॑</td><td class=big>kâ&nbsp; kā̂&nbsp; kṛ̂</td></tr>
+<tr><td>दीर्घ-उदात्त</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>का᳚&nbsp; को᳚&nbsp; म्᳚</td><td class=big>কা॑॑&nbsp; কো॑॑&nbsp; ম্॑॑</td><td class=big>kā̂̂&nbsp; kô̂&nbsp; m̂̂</td></tr>
+<tr><td>अनुदात्त (नीचा)</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>क॒&nbsp; का॒&nbsp; कृ॒</td><td class=big>ক॒&nbsp; কা॒&nbsp; কৃ॒</td><td class=big>kǎ&nbsp; kā̌&nbsp; kṛ̌</td></tr>
+<tr><td>अतिनीच (और नीचा)</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>क॒॒&nbsp; का॒॒</td><td class=big>ক॒॒&nbsp; কা॒॒</td><td class=big>kǎ̌&nbsp; kā̌̌</td></tr>
+<tr><td>प्रचय (ऋग्वेद, केवल ह्रस्व स्वर वर्णों पर)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>क॑&nbsp; कि॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কি॑&nbsp; কৃ॑</td><td class=big>ka̍&nbsp; ki̍&nbsp; kṛ̍</td></tr>
+<tr><td>कम्प</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>१॒॑&nbsp; ३॒॑</td><td class=big>১॒॑&nbsp; ৩॒॑</td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
+<tr><td>स्वरित (सम)</td><td>कोई चिह्न नहीं</td><td class=big>क</td><td class=big>ক</td><td class=big>ka</td></tr>
+</table>
+<p><b>स्वर की कुंजियाँ कहाँ हैं।</b> <kbd>/</kbd> दाईं Shift के पास है, <kbd>\</kbd> Enter के ऊपर, और <kbd>!</kbd> के लिए Shift + 1 दबाएँ। संख्या-पैड की <kbd>/</kbd>, <kbd>*</kbd> और अंकों की कुंजियाँ भी काम करती हैं।</p>
+<ul>
+<li><b>गलत स्वर लग गया?</b> सही स्वर की कुंजी दबाएँ: वह चिह्न को बदल देगी। Backspace चिह्न हटाता है और अक्षर रहता है।</li>
+<li><b>अक्षर के बाद सादा चिह्न चाहिए?</b> कुंजी को एक बार और दबाएँ: <kbd>ka///</kbd> → क/, <kbd>ka\\\</kbd> → क\, <kbd>ka!!</kbd> → क!.</li>
+<li>देवनागरी और बांग्ला में उदात्त और प्रचय का चिह्न एक ही है, इसलिए <kbd>!</kbd> वही चिह्न देती है जो <kbd>/</kbd>; <kbd>!</kbd> केवल ह्रस्व स्वर वर्णों पर काम करती है।</li>
+<li>अतिनीच अनुदात्त के दो चिह्नों से लिखा जाता है। अधिकतर फ़ॉन्ट दोनों को एक ही जगह बनाते हैं, इसलिए वे एक चिह्न जैसे दिखते हैं। बांग्ला कीबोर्ड पर दीर्घ-उदात्त भी इसी तरह उदात्त के दो चिह्नों से लिखा जाता है।</li>
+<li>स्वर स्वर वर्ण पर, व्यंजन और उसकी मात्रा पर, अनुस्वार या विसर्ग पर लगता है, और म् तथा न् पर भी। उसे अनुस्वार और विसर्ग से पहले या बाद में टाइप किया जा सकता है: <kbd>na/.h</kbd> और <kbd>na.h/</kbd> दोनों से नः॑ बनता है।</li>
+<li>ऐ और औ में स्वर a के बाद भी टाइप किया जा सकता है: <kbd>na/u</kbd> → नौ॑।</li>
+</ul>
+
+<h2>मंत्र-चिह्न</h2>
+<h3>हिन्दी कीबोर्ड</h3>
+<table>
+<tr><th>चिह्न</th><th>कुंजियाँ</th><th>परिणाम</th></tr>
+<tr><td>ओंकार</td><td><kbd>OM</kbd> (<kbd>OMM</kbd>: अक्षर ओम्)</td><td class=big>ॐ</td></tr>
+<tr><td>दण्ड, दोहरा दण्ड</td><td>स्पेस के बाद: <kbd>\</kbd> <kbd>\\</kbd><br>कहीं भी: दाईं Alt + <kbd>\</kbd>, एक या दो बार<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: सादा |)</td><td class=big>।&nbsp; ॥</td></tr>
+<tr><td>चन्द्रबिन्दु</td><td><kbd>g~m</kbd> <kbd>maa~~</kbd> <kbd>maa^^</kbd></td><td class=big>ग्ँ&nbsp; माँ&nbsp; माँ</td></tr>
+<tr><td>अवग्रह</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>ऽस्य</td></tr>
+<tr><td>गान का स्वर-अंक (सामवेद)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>ओ꣤&nbsp; आ꣢꣠</td></tr>
+<tr><td>अक्षरों के ऊपर गान की रेखा (सामवेद)</td><td><kbd>to*(yaa*)2i</kbd></td><td class=big>तो˹या˺२इ</td></tr>
+</table>
+<h3>बांग्ला कीबोर्ड</h3>
+<table>
+<tr><th>चिह्न</th><th>कुंजियाँ</th><th>परिणाम</th></tr>
+<tr><td>ओंकार</td><td><kbd>OM</kbd> (<kbd>OMM</kbd>: अक्षर ওম্)</td><td class=big>ওঁ</td></tr>
+<tr><td>दण्ड, दोहरा दण्ड</td><td>स्पेस के बाद: <kbd>\</kbd> <kbd>\\</kbd><br>कहीं भी: दाईं Alt + <kbd>\</kbd>, एक या दो बार<br><kbd>|</kbd> <kbd>||</kbd> (<kbd>|||</kbd>: सादा |)</td><td class=big>।&nbsp; ॥</td></tr>
+<tr><td>चन्द्रबिन्दु</td><td><kbd>g~m</kbd> <kbd>maa~~</kbd> <kbd>maa^^</kbd></td><td class=big>গ্ঁ&nbsp; মাঁ&nbsp; মাঁ</td></tr>
+<tr><td>अवग्रह</td><td><kbd>'sya</kbd> <kbd>``sya</kbd></td><td class=big>ঽস্য</td></tr>
+<tr><td>गान का स्वर-अंक (सामवेद)</td><td><kbd>o*4</kbd> <kbd>aa*20</kbd></td><td class=big>ও⁴&nbsp; আ²⁰</td></tr>
+<tr><td>अक्षरों के ऊपर गान की रेखा (सामवेद)</td><td><kbd>to*(yaa*)2i</kbd></td><td class=big>তো˹যা˺২ই</td></tr>
+</table>
+
+<h2>अक्षर: हिन्दी कीबोर्ड</h2>
+<p>शब्द वैसे टाइप करें जैसे वह रोमन लिप्यंतरण में लिखा जाता है। व्यंजन हलन्त के साथ आता है, और उसके बाद का स्वर वर्ण हलन्त हटा देता है: <kbd>k</kbd> → क्, <kbd>ka</kbd> → क, <kbd>kaa</kbd> → का। इसलिए हर व्यंजन का a टाइप करें, वहाँ भी जहाँ हिन्दी में वह बोला नहीं जाता: <kbd>raama</kbd> → राम, <kbd>karanaa</kbd> → करना। बड़े अक्षर (capital) वही देते हैं जो छोटे; केवल ॐ बड़े अक्षरों से टाइप होता है।</p>
+<table>
+<tr><th>समूह</th><th>कुंजियाँ</th><th>परिणाम</th></tr>
+<tr><td>स्वर वर्ण</td><td><kbd>a</kbd> <kbd>aa</kbd> <kbd>i</kbd> <kbd>ii</kbd> <kbd>u</kbd> <kbd>uu</kbd> <kbd>e</kbd> <kbd>ai</kbd> <kbd>o</kbd> <kbd>au</kbd></td><td class=big>अ&nbsp; आ&nbsp; इ&nbsp; ई&nbsp; उ&nbsp; ऊ&nbsp; ए&nbsp; ऐ&nbsp; ओ&nbsp; औ</td></tr>
+<tr><td>मात्राएँ</td><td><kbd>ka</kbd> <kbd>kaa</kbd> <kbd>ki</kbd> <kbd>kii</kbd> <kbd>ku</kbd> <kbd>kuu</kbd> <kbd>ke</kbd> <kbd>kai</kbd> <kbd>ko</kbd> <kbd>kau</kbd></td><td class=big>क&nbsp; का&nbsp; कि&nbsp; की&nbsp; कु&nbsp; कू&nbsp; के&nbsp; कै&nbsp; को&nbsp; कौ</td></tr>
+<tr><td>ऋ और ऌ</td><td><kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.l</kbd> <kbd>.ll</kbd> <kbd>k.r</kbd></td><td class=big>ऋ&nbsp; ॠ&nbsp; ऌ&nbsp; ॡ&nbsp; कृ</td></tr>
+<tr><td>अनुस्वार, विसर्ग</td><td><kbd>ka`m</kbd> <kbd>ka.m</kbd> <kbd>ka.h</kbd></td><td class=big>कं&nbsp; कं&nbsp; कः</td></tr>
+<tr><td>क-वर्ग</td><td><kbd>ka</kbd> <kbd>kha</kbd> <kbd>ga</kbd> <kbd>gha</kbd> <kbd>`na</kbd></td><td class=big>क&nbsp; ख&nbsp; ग&nbsp; घ&nbsp; ङ</td></tr>
+<tr><td>च-वर्ग</td><td><kbd>ca</kbd> <kbd>cha</kbd> <kbd>ja</kbd> <kbd>jha</kbd> <kbd>~na</kbd></td><td class=big>च&nbsp; छ&nbsp; ज&nbsp; झ&nbsp; ञ</td></tr>
+<tr><td>ट-वर्ग</td><td><kbd>.ta</kbd> <kbd>.tha</kbd> <kbd>.da</kbd> <kbd>.dha</kbd> <kbd>.na</kbd></td><td class=big>ट&nbsp; ठ&nbsp; ड&nbsp; ढ&nbsp; ण</td></tr>
+<tr><td>त-वर्ग</td><td><kbd>ta</kbd> <kbd>tha</kbd> <kbd>da</kbd> <kbd>dha</kbd> <kbd>na</kbd></td><td class=big>त&nbsp; थ&nbsp; द&nbsp; ध&nbsp; न</td></tr>
+<tr><td>प-वर्ग</td><td><kbd>pa</kbd> <kbd>pha</kbd> <kbd>ba</kbd> <kbd>bha</kbd> <kbd>ma</kbd></td><td class=big>प&nbsp; फ&nbsp; ब&nbsp; भ&nbsp; म</td></tr>
+<tr><td>अन्तःस्थ</td><td><kbd>ya</kbd> <kbd>ra</kbd> <kbd>la</kbd> <kbd>va</kbd></td><td class=big>य&nbsp; र&nbsp; ल&nbsp; व</td></tr>
+<tr><td>ऊष्म</td><td><kbd>`sa</kbd> <kbd>.sa</kbd> <kbd>sa</kbd> <kbd>ha</kbd></td><td class=big>श&nbsp; ष&nbsp; स&nbsp; ह</td></tr>
+<tr><td>संयुक्ताक्षर</td><td><kbd>k.sa</kbd> <kbd>j~na</kbd> <kbd>`sra</kbd> <kbd>tra</kbd> <kbd>dya</kbd></td><td class=big>क्ष&nbsp; ज्ञ&nbsp; श्र&nbsp; त्र&nbsp; द्य</td></tr>
+<tr><td>नुक़्ता वाले अक्षर</td><td><kbd>_ra</kbd> <kbd>_rha</kbd> <kbd>qa</kbd> <kbd>_kha</kbd> <kbd>_ga</kbd> <kbd>za</kbd> <kbd>fa</kbd></td><td class=big>ड़&nbsp; ढ़&nbsp; क़&nbsp; ख़&nbsp; ग़&nbsp; ज़&nbsp; फ़</td></tr>
+<tr><td>ळ</td><td><kbd>_la</kbd></td><td class=big>ळ</td></tr>
+<tr><td>ह्रस्व ए, ओ</td><td><kbd>.e</kbd> <kbd>.o</kbd> <kbd>k.e</kbd> <kbd>k.o</kbd></td><td class=big>ऎ&nbsp; ऒ&nbsp; कॆ&nbsp; कॊ</td></tr>
+<tr><td>दो स्वर वर्ण साथ-साथ</td><td><kbd>ka+i</kbd> <kbd>kaii</kbd> <kbd>a+u</kbd></td><td class=big>कइ&nbsp; कई&nbsp; अउ</td></tr>
+<tr><td>k और h अलग-अलग</td><td><kbd>k+ha</kbd></td><td class=big>क्ह</td></tr>
+<tr><td>अंक</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>१&nbsp; २&nbsp; ३</td></tr>
+<tr><td>रोमन अंक</td><td>दाईं Alt + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>1&nbsp; 2&nbsp; 3</td></tr>
+<tr><td>बिन्दु, फिर अक्षर</td><td><kbd>.+ta</kbd></td><td class=big>.त</td></tr>
+<tr><td>उद्धरण-चिह्न</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
+<tr><td>डैश</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
+</table>
+
+<h2>अक्षर: बांग्ला कीबोर्ड</h2>
+<p>कुंजियाँ वही हैं जो हिन्दी कीबोर्ड पर: <kbd>k</kbd> → ক্, <kbd>ka</kbd> → ক, <kbd>kaa</kbd> → কা, <kbd>raama</kbd> → রাম। बिना स्वर वर्ण के <kbd>t</kbd> से ৎ बनता है; स्वर वर्ण से पहले और संयुक्ताक्षरों ত্ত ত্থ ত্ন ত্ম ত্য ত্র ত্ব में वह ত हो जाता है। <kbd>b</kbd> और <kbd>v</kbd> दोनों से ব बनता है। <kbd>y</kbd> से য बनता है; য় के लिए <kbd>`y</kbd> टाइप करें।</p>
+<table>
+<tr><th>समूह</th><th>कुंजियाँ</th><th>परिणाम</th></tr>
+<tr><td>स्वर वर्ण</td><td><kbd>a</kbd> <kbd>aa</kbd> <kbd>i</kbd> <kbd>ii</kbd> <kbd>u</kbd> <kbd>uu</kbd> <kbd>e</kbd> <kbd>ai</kbd> <kbd>o</kbd> <kbd>au</kbd></td><td class=big>অ&nbsp; আ&nbsp; ই&nbsp; ঈ&nbsp; উ&nbsp; ঊ&nbsp; এ&nbsp; ঐ&nbsp; ও&nbsp; ঔ</td></tr>
+<tr><td>मात्राएँ</td><td><kbd>ka</kbd> <kbd>kaa</kbd> <kbd>ki</kbd> <kbd>kii</kbd> <kbd>ku</kbd> <kbd>kuu</kbd> <kbd>ke</kbd> <kbd>kai</kbd> <kbd>ko</kbd> <kbd>kau</kbd></td><td class=big>ক&nbsp; কা&nbsp; কি&nbsp; কী&nbsp; কু&nbsp; কূ&nbsp; কে&nbsp; কৈ&nbsp; কো&nbsp; কৌ</td></tr>
+<tr><td>ऋ और ऌ</td><td><kbd>.r</kbd> <kbd>.rr</kbd> <kbd>.l</kbd> <kbd>.ll</kbd> <kbd>k.r</kbd></td><td class=big>ঋ&nbsp; ৠ&nbsp; ঌ&nbsp; ৡ&nbsp; কৃ</td></tr>
+<tr><td>अनुस्वार, विसर्ग</td><td><kbd>ka`m</kbd> <kbd>ka.m</kbd> <kbd>ka.h</kbd></td><td class=big>কং&nbsp; কং&nbsp; কঃ</td></tr>
+<tr><td>क-वर्ग</td><td><kbd>ka</kbd> <kbd>kha</kbd> <kbd>ga</kbd> <kbd>gha</kbd> <kbd>`na</kbd></td><td class=big>ক&nbsp; খ&nbsp; গ&nbsp; ঘ&nbsp; ঙ</td></tr>
+<tr><td>च-वर्ग</td><td><kbd>ca</kbd> <kbd>cha</kbd> <kbd>ja</kbd> <kbd>jha</kbd> <kbd>~na</kbd></td><td class=big>চ&nbsp; ছ&nbsp; জ&nbsp; ঝ&nbsp; ঞ</td></tr>
+<tr><td>ट-वर्ग</td><td><kbd>.ta</kbd> <kbd>.tha</kbd> <kbd>.da</kbd> <kbd>.dha</kbd> <kbd>.na</kbd></td><td class=big>ট&nbsp; ঠ&nbsp; ড&nbsp; ঢ&nbsp; ণ</td></tr>
+<tr><td>त-वर्ग</td><td><kbd>ta</kbd> <kbd>tha</kbd> <kbd>da</kbd> <kbd>dha</kbd> <kbd>na</kbd></td><td class=big>ত&nbsp; থ&nbsp; দ&nbsp; ধ&nbsp; ন</td></tr>
+<tr><td>प-वर्ग</td><td><kbd>pa</kbd> <kbd>pha</kbd> <kbd>ba</kbd> <kbd>bha</kbd> <kbd>ma</kbd></td><td class=big>প&nbsp; ফ&nbsp; ব&nbsp; ভ&nbsp; ম</td></tr>
+<tr><td>अन्तःस्थ</td><td><kbd>ya</kbd> <kbd>`ya</kbd> <kbd>ra</kbd> <kbd>la</kbd> <kbd>va</kbd></td><td class=big>য&nbsp; য়&nbsp; র&nbsp; ল&nbsp; ব</td></tr>
+<tr><td>ऊष्म</td><td><kbd>`sa</kbd> <kbd>.sa</kbd> <kbd>sa</kbd> <kbd>ha</kbd></td><td class=big>শ&nbsp; ষ&nbsp; স&nbsp; হ</td></tr>
+<tr><td>संयुक्ताक्षर</td><td><kbd>k.sa</kbd> <kbd>j~na</kbd> <kbd>`sra</kbd> <kbd>tra</kbd> <kbd>dya</kbd></td><td class=big>ক্ষ&nbsp; জ্ঞ&nbsp; শ্র&nbsp; ত্র&nbsp; দ্য</td></tr>
+<tr><td>नुक़्ता वाले अक्षर</td><td><kbd>_ra</kbd> <kbd>_rha</kbd></td><td class=big>ড়&nbsp; ঢ়</td></tr>
+<tr><td>खण्ड-त (ৎ)</td><td><kbd>t</kbd> <kbd>tat</kbd> <kbd>utsava</kbd> <kbd>aatmaa</kbd> <kbd>satya</kbd></td><td class=big>ৎ&nbsp; তৎ&nbsp; উৎসব&nbsp; আত্মা&nbsp; সত্য</td></tr>
+<tr><td>दो स्वर वर्ण साथ-साथ</td><td><kbd>ka+i</kbd> <kbd>kaii</kbd> <kbd>a+u</kbd></td><td class=big>কই&nbsp; কঈ&nbsp; অউ</td></tr>
+<tr><td>k और h अलग-अलग</td><td><kbd>k+ha</kbd></td><td class=big>ক্হ</td></tr>
+<tr><td>अंक</td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>১&nbsp; ২&nbsp; ৩</td></tr>
+<tr><td>रोमन अंक</td><td>दाईं Alt + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td class=big>1&nbsp; 2&nbsp; 3</td></tr>
+<tr><td>बिन्दु, फिर अक्षर</td><td><kbd>.+ta</kbd></td><td class=big>.ত</td></tr>
+<tr><td>उद्धरण-चिह्न</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
+<tr><td>डैश</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
+</table>
+
+<h2>दाईं Alt</h2>
+<p>दाईं Alt + अंक की कुंजी से रोमन अंक बनता है: 1 2 3। दाईं Alt + <kbd>\</kbd> किसी भी अक्षर के बाद दण्ड (।) देती है, दो बार दबाने पर दोहरा दण्ड (॥)। लैटिन, रूसी और यूक्रेनी कीबोर्ड पर दाईं Alt से जो चिह्न लगते हैं, उनकी इन लिपियों में ज़रूरत नहीं है, इसलिए वे यहाँ नहीं हैं।</p>
+
+<h2>उदाहरण</h2>
+<p class="big">ॐ स्व॒स्ति न॒ इन्द्रो᳚ वृ॒द्धश्र॑वाः । स्व॒स्ति नः॑ पू॒षा वि॒श्ववे᳚दाः ।</p>
+<p class="keys">कुंजियाँ: <kbd>OM</kbd> <kbd>sva\sti</kbd> <kbd>na\</kbd> <kbd>indro//</kbd> <kbd>v.r\ddha`sra!vaa.h</kbd> <kbd>|</kbd> <kbd>sva\sti</kbd> <kbd>na/.h</kbd> <kbd>puu\.saa</kbd> <kbd>vi\`svave//daa.h</kbd> <kbd>|</kbd></p>
+<p class="big">ওঁ স্ব॒স্তি ন॒ ইন্দ্রো॑॑ বৃ॒দ্ধশ্র॑বাঃ । স্ব॒স্তি নঃ॑ পূ॒ষা বি॒শ্ববে॑॑দাঃ ।</p>
+<p class="keys">बांग्ला कीबोर्ड पर कुंजियाँ वही हैं।</p>
+
+<h2>फ़ॉन्ट</h2>
+<p>स्वर-चिह्न यूनिकोड के सामान्य अक्षर हैं, इसलिए पाठ को कॉपी किया, खोजा और भेजा जा सकता है। वे कैसे दिखेंगे, यह फ़ॉन्ट पर निर्भर है। देवनागरी के लिए <b>Noto Serif Devanagari</b> और <b>Noto Sans Devanagari</b> (निःशुल्क, fonts.google.com/noto) सभी चिह्न दिखाते हैं, ᳚ और गान के स्वर-अंक भी। बांग्ला के लिए <b>Noto Serif Bengali</b> और <b>Noto Sans Bengali</b> ॑ और ॒ दिखाते हैं, पर ᳚ और अक्षर के ऊपर के स्वर-अंक उनमें नहीं हैं; इसीलिए बांग्ला कीबोर्ड दीर्घ-उदात्त को दो ॑ से और स्वर-अंकों को ऊपर उठे अंकों (⁴) से लिखता है। ˹ और ˺ गान की रेखा का आरम्भ और अन्त दिखाते हैं। मंत्र-पुस्तकों में ॐ और दण्ड का लाल रंग फ़ॉर्मैटिंग है: उसे अपने एडिटर में लगाएँ।</p>
+
+<p>लेखक: Oleksandr Popov (Ananta Rāma dāsa)</p>
