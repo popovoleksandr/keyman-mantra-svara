@@ -1,41 +1,63 @@
-# Publishing on keyman.com
+# Publishing Mantra Svara on keyman.com
 
-keyman.com builds its keyboards from the [keymanapp/keyboards](https://github.com/keymanapp/keyboards) repository, so a keyboard is published with a pull request there. The Keyman team reviews it; after the merge it appears on keyman.com and updates itself on users' computers.
+Keyman reviews keyboard sources through pull requests to [keymanapp/keyboards](https://github.com/keymanapp/keyboards). A GitHub release in this project updates the downloads here. It does not submit a keyboard to Keyman.
 
-This project already meets their requirements: the MIT license, the file layout, an ID in lower case, the help pages in `source/help`, and a build without warnings (`kmc build -W --for-publishing`).
+Keyman reviews one keyboard per pull request, so each layout is submitted on its own. For a first submission the team advises taking one keyboard through to approval before sending the next.
 
-## Submit
+## Prepare the source files
 
-Run this next to the `keyman-mantra-svara` folder, with [GitHub CLI](https://cli.github.com) signed in:
+Follow [Keyman's layout for related keyboards](https://help.keyman.com/developer/keyboards/advanced/step-4). The five layouts keep the keyboard IDs they have here.
 
-    gh repo fork keymanapp/keyboards --clone -- --depth 1
-    cd keyboards
-    git switch -c mantra_svara
-    mkdir -p release/m/mantra_svara
-    git -C ../keyman-mantra-svara archive HEAD mantra_svara.kpj README.md HISTORY.md LICENSE.md source extras | tar -x -C release/m/mantra_svara
-    git add release/m/mantra_svara
-    git commit -m "[mantra_svara] New keyboard"
-    git push -u origin mantra_svara
-    gh pr create --repo keymanapp/keyboards --title "[mantra_svara] New keyboard" --web
+| Keyman project | Contents | First submission |
+|---|---|---|
+| `release/m/mantra_svara` | Latin (IAST), English manual | [#4289](https://github.com/keymanapp/keyboards/pull/4289) |
+| `release/m/mantra_svara_ru` | Russian Cyrillic, Russian manual | [#4290](https://github.com/keymanapp/keyboards/pull/4290) |
+| `release/m/mantra_svara_uk` | Ukrainian Cyrillic, Ukrainian manual | [#4291](https://github.com/keymanapp/keyboards/pull/4291) |
+| `release/m/mantra_svara_hi` | Devanagari, Hindi manual | [#4292](https://github.com/keymanapp/keyboards/pull/4292) |
+| `release/m/mantra_svara_bn` | Bengali script, Bengali manual | [#4293](https://github.com/keymanapp/keyboards/pull/4293) |
 
-The last command opens the pull request in the browser. Suggested text:
+In this repository, `mantra_svara.kmp` still installs all five layouts. In the Keyman submission, `mantra_svara.kmp` installs the Latin layout only. Keep this distinction in the pull request so the reviewers can check the update path for existing users.
 
-> Sanskrit transliteration with the svara marks of Vedic mantra books, in Latin (IAST) and Cyrillic (Russian and Ukrainian). The typing rules follow The Heidelberg Input Solution.
->
-> The package contains three keyboards, because they share one set of rules and one manual. If you prefer one keyboard per folder, I can split them.
->
-> Tested on Linux. Source: https://github.com/popovoleksandr/keyman-mantra-svara
+From the root of this project, export the sources into a new directory with Python 3.9 or newer.
 
-Leave "Allow edits by maintainers" on.
+```sh
+python3 extras/prepare-keyman.py build/keyman-export
+```
 
-## What the reviewers may ask
+The exporter copies keyboard rules, visual layouts and icons without changing them. It creates package metadata, localized welcome pages and web help. The Hindi and Bengali projects also get their fonts, Mantra Svara Devanagari and Mantra Svara Bengali, next to the package source: without them the svara marks of these keyboards do not show. The fonts for the transliteration remain optional and are linked from the manuals.
 
-* **Splitting the package.** Their guide asks for one keyboard per folder, and no other project in the repository has several `.kmn` files. The usual form for a set is one folder per keyboard (`release/m/mantra_svara`, `mantra_svara_ru`, `mantra_svara_uk`) and, if wanted, a bundle in `release/packages`.
-* **A touch layout.** It is recommended but not required. Without it the keyboards are offered for Windows, macOS, Linux and the web, not for phones.
-* **Tests on Windows and macOS.** Type the example from the manual there first.
+The exporter also writes `release/packages/mantra_svara_all`, a combined project that references the five keyboard sources. It is not submitted for now: Keyman takes a package only after its keyboards, and recommends that people download the keyboards individually.
 
-## Updating later
+## Build in a Keyman checkout
 
-1. Change the keyboards, raise `&KEYBOARDVERSION` in the three `.kmn` files and add an entry to `HISTORY.md`.
-2. Commit, then `git tag v1.5.0 && git push origin main v1.5.0`. GitHub Actions publishes the release.
-3. Repeat the steps above with the title "[mantra_svara] Update to 1.5.0". Run `gh repo sync` in the fork first.
+Start a branch for each keyboard from the current upstream `master` in a clean checkout. The following example assumes a sibling checkout called `keyboards` and takes the Hindi layout. Check that the target folder is new before copying it. In a sparse checkout, add the folder first with `git sparse-checkout add release/m/mantra_svara_hi`.
+
+```sh
+cd ../keyboards
+git switch --no-track -c mantra_svara_hi origin/master
+cp -R ../keyman-mantra-svara/build/keyman-export/release/m/mantra_svara_hi release/m/
+./build.sh configure
+./build.sh build -k release/m/mantra_svara_hi
+```
+
+Check that the compiler reports a successful build. The project's `build/` folder should contain its `.kmp`, its `.keyboard_info` and a web keyboard.
+
+## Review and submit
+
+Check the installer, including the name, language tags, keyboard diagram and welcome page. Run the typing tests in this repository with Keyman Core. Use `python3 tests/test_same_rules.py --all` and `python3 tests/test_same_rules_indic.py --all` for the full comparisons. The tests read `build/<id>.kmx` here; to test the files built in the Keyman checkout, copy them there.
+
+Stage only the keyboard's folder. Leave generated files and the build directory out of the pull request.
+
+```sh
+git add release/m/mantra_svara_hi
+git diff --cached --check
+git diff --cached --stat
+```
+
+After review, push the branch to your fork and open [a pull request against Keyman's master branch](https://help.keyman.com/developer/keyboards/advanced/step-5). Include the layout ID, package naming, supported platforms and test results. Name the pull requests of the other layouts and say which one to review first. Keep the release here and the submission to Keyman separate.
+
+Keyman's build check on the pull request fails until the team starts it. When the files are complete, post a "Ready for review" comment: the team waits for it.
+
+## Later updates
+
+Update the keyboard versions in the five `.kmn` files, their entries in `source/mantra_svara.kps` and `HISTORY.md`. Regenerate the export in a fresh directory and review the changes against the latest upstream files before copying them. Preserve any fixes made by the Keyman team. An update is again one pull request per keyboard.
