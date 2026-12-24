@@ -9,8 +9,8 @@ Five [Keyman](https://keyman.com) keyboards for Sanskrit with the svara marks us
 | Latin | `mantra_svara` | IAST |
 | Russian | `mantra_svara_ru` | а̄ ӣ ӯ р̣ м̇ х̣ н̇ н̃ н̣ т̣ д̣ ш́ ш̣ ш |
 | Ukrainian | `mantra_svara_uk` | а̄ і̄ ӯ р̣ м̇ х̣ н̇ н̃ н̣ т̣ д̣ ш́ ш̣ ш ґ |
-| Hindi | `mantra_svara_hi` | Devanagari: क॑ का᳚ कृ॒ |
-| Bengali | `mantra_svara_bn` | Bengali script: ক॑ কা॑॑ কৃ॒ |
+| Hindi | `mantra_svara_hi` | Devanagari |
+| Bengali | `mantra_svara_bn` | Bengali script |
 
 **[Download mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp)** · Manuals: [English](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome.htm), [Русский](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_ru.htm), [Українська](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_uk.htm), [हिन्दी](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_hi.htm), [বাংলা](https://htmlpreview.github.io/?https://github.com/popovoleksandr/keyman-mantra-svara/blob/main/source/welcome_bn.htm)
 
@@ -49,22 +49,22 @@ The typing rules are the same on the three transliteration keyboards: `.s` and `
 
 ### Hindi and Bengali
 
-The Hindi and Bengali keyboards are typed with the keys of the Latin keyboard, on the English (QWERTY) layout, and write the script itself. A consonant comes with a virama until its vowel is typed: `k` gives क्, `ka` gives क, `kaa` gives का. The svara keys are the same and type the Vedic signs of these scripts:
+The Hindi and Bengali keyboards are typed with the keys of the Latin keyboard, on the English (QWERTY) layout, and write the script itself. A consonant comes with a virama until its vowel is typed: `k` gives क्, `ka` gives क, `kaa` gives का.
 
-| Svara | Keys | Hindi | Bengali | Unicode |
-|---|---|---|---|---|
-| udātta | `ka/` | क॑ | ক॑ | U+0951 |
-| dīrgha-udātta | `kaa//` | का᳚ | কা॑॑ | U+1CDA; in Bengali U+0951 U+0951 |
-| anudātta | `ka\` | क॒ | ক॒ | U+0952 |
-| atinīca | `ka\\` | क॒॒ | ক॒॒ | U+0952 U+0952 |
-| pracaya (short vowels) | `ka!` | क॑ | ক॑ | U+0951 |
-| kampa | `1\` `3\` | १॒॑ ३॒॑ | ১॒॑ ৩॒॑ | U+0952 U+0951 |
+The svara keys are the same and so are the marks: the keyboards put the marks of the transliteration after the Devanagari or Bengali syllable.
 
-The keys of the example above give:
+| Svara | Keys | Mark | Unicode |
+|---|---|---|---|
+| udātta | `ka/` | as in kâ | U+0302 |
+| dīrgha-udātta | `kaa//` | as in kā̂̂ | U+0302 U+0302 |
+| anudātta | `ka\` | as in kǎ | U+030C |
+| atinīca | `ka\\` | as in kǎ̌ | U+030C U+030C |
+| pracaya (short vowels) | `ka!` | as in ka̍ | U+030D |
+| kampa | `1\` `3\` | as in 1̱̍ 3̱̍ | U+0331 U+030D, after the digit of the script |
 
-> ॐ स्व॒स्ति न॒ इन्द्रो᳚ वृ॒द्धश्र॑वाः । स्व॒स्ति नः॑ पू॒षा वि॒श्ववे᳚दाः ।
+Ordinary Devanagari and Bengali fonts do not have these marks. The package comes with two fonts that do, **Mantra Svara Devanagari** and **Mantra Svara Bengali**. The keys of the example above give this, here in Noto Serif Devanagari, in the two fonts and in transliteration:
 
-> ওঁ স্ব॒স্তি ন॒ ইন্দ্রো॑॑ বৃ॒দ্ধশ্র॑বাঃ । স্ব॒স্তি নঃ॑ পূ॒ষা বি॒শ্ববে॑॑দাঃ ।
+![The example in Noto Serif Devanagari, Mantra Svara Devanagari, Mantra Svara Bengali and Mantra Svara](fonts/mantra-svara-indic.png)
 
 A gāna note number is a combining digit above the letter in Devanagari (ओ꣤) and a raised digit in Bengali (ও⁴). The digit keys type the digits of the script; right Alt with a digit types 1 2 3. On the Bengali keyboard `t` without a vowel gives ৎ, which turns into ত before a vowel and in its conjuncts.
 
@@ -107,14 +107,14 @@ For Sāma Veda gāna the same folder has **Mantra Svara**: Gentium Plus that dra
 
 Then choose Gentium Plus as the font in your editor. [Charis SIL](https://software.sil.org/charis/) works too. Fonts made for plain IAST usually do not: they have ā and ṛ, but no ā̂ or ṛ̌. Old fonts with their own encoding, such as Balaram, do not work at all.
 
-For the Hindi and Bengali keyboards use a font of that script that has the Vedic signs. **Noto Serif Devanagari** and **Noto Sans Devanagari** show all of them. **Noto Serif Bengali** and **Noto Sans Bengali** show ॑ and ॒. They are at [fonts.google.com/noto](https://fonts.google.com/noto), in `noto-fonts` on Arch and in `fonts-noto-core` on Debian and Ubuntu.
+For the Hindi and Bengali keyboards use **Mantra Svara Devanagari** and **Mantra Svara Bengali**: Noto Serif Devanagari and Noto Serif Bengali with the svara marks of the transliteration added. They are in the package and Keyman installs them with the keyboards; the files are in the [`fonts`](fonts) folder too. No other font will do, not even Mantra Svara, which has no Devanagari or Bengali letters: the mark shows as an empty box or lands on its letter in the wrong place. [`fonts/README.md`](fonts/README.md#mantra-svara-devanagari-and-mantra-svara-bengali) tells more.
 
 ## Known limits
 
 * There is no touch layout for phones yet.
 * The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it, and the line above gāna syllables comes out as ˹ and ˺ around them: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The Mantra Svara font draws both as mantra books print them, with [limits of its own](fonts/README.md#mantra-svara).
-* On the Hindi and Bengali keyboards udātta and pracaya are the same sign, U+0951. Atinīca is two U+0952, for which Unicode has no single character, and most fonts draw the two as one line.
-* Bengali fonts have no U+1CDA and no combining digits. So the Bengali keyboard writes dīrgha-udātta as two U+0951, which fonts also draw as one, and gāna note numbers as raised digits after the letter.
+* The svara marks on Devanagari and Bengali letters show only in the Mantra Svara Devanagari and Mantra Svara Bengali fonts. Someone who reads your text without these fonts, on a web page or in a message, does not see the marks in their places. The fonts were checked in Chromium on Linux, not yet in Microsoft Word or on macOS.
+* Bengali fonts have no combining digits, so the Bengali keyboard writes gāna note numbers as raised digits after the letter.
 * On the Latin keyboard, letters with a precomposed form (â, ǎ, ā, ṛ and so on) are output precomposed (NFC). The exception is n with caron, which stays n + U+030C.
 
 ## Build
@@ -128,7 +128,7 @@ The installable package is `build/mantra_svara.kmp`. GitHub Actions builds it on
 
 After changing a manual (`source/welcome*.htm`), run `python3 extras/make-help.py` to update the pages for help.keyman.com.
 
-`python3 extras/make-font.py fonts fonts` builds the Mantra Svara fonts from the Gentium Plus ones (needs fontTools).
+`python3 extras/make-font.py fonts fonts` builds the Mantra Svara fonts from the Gentium Plus ones, and `python3 extras/make-indic-font.py /usr/share/fonts/noto fonts fonts` builds Mantra Svara Devanagari and Mantra Svara Bengali from the Noto Serif fonts of these scripts (both need fontTools).
 
 ## Author
 
@@ -136,4 +136,4 @@ Oleksandr Popov (Ananta Rāma dāsa)
 
 ## License
 
-[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too. The fonts in `fonts` are under the [SIL Open Font License](fonts/OFL.txt): Gentium Plus by SIL International, and Mantra Svara, which is Gentium Plus with changes.
+[MIT](LICENSE.md). The exception is `linux/fcitx5-keyman`, which changes the GPL module fcitx5-keyman and is [GPL-2.0-or-later](linux/fcitx5-keyman/LICENSE), like the module itself. `linux/keyman-config` changes Keyman Configuration by SIL Global, which is MIT too. The fonts in `fonts` are under the [SIL Open Font License](fonts/OFL.txt): Gentium Plus by SIL International; Mantra Svara, which is Gentium Plus with changes; and Mantra Svara Devanagari and Mantra Svara Bengali, which are Noto Serif Devanagari and Noto Serif Bengali by the Noto Project Authors with changes.

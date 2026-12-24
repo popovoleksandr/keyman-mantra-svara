@@ -17,7 +17,7 @@ BEN = 'অআইঈউঊঋৠঌৡএঐওঔকখগঘঙচছজঝঞ�
 assert len(DEV) == len(BEN)
 M = dict(zip(DEV, BEN))
 # what Bengali has no letter or sign for
-M.update({'ऎ': 'এ', 'ऒ': 'ও', 'ॆ': 'ে', 'ॊ': 'ো', 'ळ': 'ল' + chr(0x9bc), chr(0x1cda): chr(0x951) * 2, 'ॐ': 'ওঁ'})
+M.update({'ऎ': 'এ', 'ऒ': 'ও', 'ॆ': 'ে', 'ॊ': 'ো', 'ळ': 'ল' + chr(0x9bc), 'ॐ': 'ওঁ'})
 M.update({chr(0xa8e0 + i): c for i, c in enumerate('⁰¹²³⁴⁵⁶⁷⁸⁹')})
 def bengali(s):
     s = ''.join(M.get(c, c) for c in s)
@@ -49,17 +49,15 @@ for e in ex: print('  ', *e)
 failed = bad
 
 # --- The svara keys: the same marks as on the Latin keyboard.
-# Udātta and pracaya are one mark in these scripts, so ! after a single / and / after ! are left out,
-# and so is ! after ai and au, which are long vowels here and two letters in transliteration.
-SVARA = {chr(0x302): 'U', chr(0x30c): 'A', chr(0x30d): 'U', chr(0x331): 'A', chr(0x951): 'U', chr(0x952): 'A', chr(0x1cda): 'UU',
-         '/': '/', '\\': '\\', '!': '!', '।': '|', '॥': '||'}
-marks = lambda s: ''.join(SVARA.get(c, '') for c in U.normalize('NFD', s))
+# Left out: ! after ai and au, which are long vowels here and two letters in transliteration.
+MARKS = {chr(0x302), chr(0x30c), chr(0x30d), chr(0x331), '/', '\\', '!', '।', '॥'}
+marks = lambda s: ''.join(c for c in U.normalize('NFD', s) if c in MARKS)
 bases = ['a', 'i', 'ka', 'ki', 'ku', 'k.r', 'kaa', 'kii', 'kuu', 'ke', 'ko', 'kai', 'kau', 'a`m', 'a.m', 'a.h', 'ka~~', 'g~m', 'm', 'n', 't', 'k', '.s', '1', '3', '2', ' ', '']
 keys = [''.join(x) for n in (1, 2, 3, 4) for x in itertools.product('/\\!', repeat=n)]
 bad = n = 0; ex = []
 for base in bases:
     for k in keys:
-        if re.search(r'(?<!/)/!|!/', k) or ('!' in k and base in ('kai', 'kau')): continue
+        if '!' in k and base in ('kai', 'kau'): continue
         want = marks(LA(base + k, fresh=True)); n += 1
         for name, typ in (('hi', HI), ('bn', BN)):
             got = marks(typ(base + k, fresh=True))

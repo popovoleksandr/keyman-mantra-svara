@@ -7,7 +7,7 @@
       <displayunderlying/>
     </flags>
   </header>
-  <encoding name="unicode" fontname="Nirmala UI" fontsize="-12">
+  <encoding name="unicode" fontname="Mantra Svara Bengali" fontsize="-12">
     <layer shift="">
       <key vkey="K_BKQUOTE">`</key>
       <key vkey="K_1">১</key>
@@ -34,7 +34,7 @@
       <key vkey="K_P">প</key>
       <key vkey="K_LBRKT">[</key>
       <key vkey="K_RBRKT">]</key>
-      <key vkey="K_BKSLASH">◌॒</key>
+      <key vkey="K_BKSLASH">◌̌</key>
       <key vkey="K_A">অ</key>
       <key vkey="K_S">স</key>
       <key vkey="K_D">দ</key>
@@ -55,11 +55,11 @@
       <key vkey="K_M">ম</key>
       <key vkey="K_COMMA">,</key>
       <key vkey="K_PERIOD">.</key>
-      <key vkey="K_SLASH">◌॑</key>
+      <key vkey="K_SLASH">◌̂</key>
     </layer>
     <layer shift="S">
       <key vkey="K_BKQUOTE">~</key>
-      <key vkey="K_1">◌॑</key>
+      <key vkey="K_1">◌̍</key>
       <key vkey="K_2">@</key>
       <key vkey="K_3">#</key>
       <key vkey="K_4">$</key>

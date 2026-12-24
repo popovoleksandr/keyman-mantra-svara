@@ -41,3 +41,20 @@ Good to know:
 * It was checked in LibreOffice and Chromium, not yet in Microsoft Word.
 
 Mantra Svara is a changed version of Gentium Plus 6.200, under the same [SIL Open Font License 1.1](OFL.txt). The licence keeps the name Gentium for the original, so the changed font has a name of its own. The changes: glyphs for the numbers above letters and for the line, and the rules that place them, were added; kerning now skips these new glyphs; SIL's TypeTuner table was removed. `python3 extras/make-font.py fonts fonts` builds the four files from the Gentium Plus ones (needs fontTools).
+
+## Mantra Svara Devanagari and Mantra Svara Bengali
+
+The fonts for the Hindi and Bengali keyboards. These keyboards type the svara marks of the transliteration after Devanagari and Bengali letters: a circumflex for udātta, a caron for anudātta, a vertical line for pracaya, and for a kampa digit a line below and a vertical line above. No font of these scripts has those marks, and a program draws a letter and its marks with one font, so in any other font the mark shows as an empty box or lands on its letter in the wrong place. That goes for Mantra Svara too: it has no Devanagari or Bengali letters.
+
+![The same text in Noto Serif Devanagari, in the two fonts and in transliteration](mantra-svara-indic.png)
+
+They are Noto Serif Devanagari 2.006 and Noto Serif Bengali 3.000 with four marks added: U+0302, U+030C, U+030D and U+0331. The marks are drawn as in Gentium Plus, so they look as they do in the transliteration.
+
+* The marks above stand over the letter where Noto puts the Vedic udātta, at one height for the whole line, clear of the vowel signs. The second of two marks (dīrgha-udātta, atinīca) stands on the first.
+* After visarga, and after the Bengali anusvāra, the mark goes to the letter before it, as in nâḥ. The keyboards put the svara after these signs whichever you type first.
+* Text without these marks looks exactly as in the Noto fonts.
+* They were checked in Chromium on Linux, not yet in LibreOffice, Microsoft Word or on macOS.
+
+The files are `MantraSvaraDevanagari-Regular.ttf`, `MantraSvaraDevanagari-Bold.ttf`, `MantraSvaraBengali-Regular.ttf` and `MantraSvaraBengali-Bold.ttf`. The keyboard package contains them and Keyman installs them with the keyboards. To install them yourself, do as with Gentium Plus. Then choose Mantra Svara Devanagari or Mantra Svara Bengali as the font.
+
+They are changed versions of Noto Serif Devanagari and Noto Serif Bengali, © The Noto Project Authors, with marks from Gentium Plus, © SIL International, under the same SIL Open Font License 1.1; each font file carries its copyright lines. Noto is a trademark of Google and the licence keeps the name Gentium for the original, so the fonts have a name of their own. `python3 extras/make-indic-font.py /usr/share/fonts/noto fonts fonts` builds the four files from `NotoSerifDevanagari-*.ttf` and `NotoSerifBengali-*.ttf` in the first folder and the Gentium Plus files in the second (needs fontTools).

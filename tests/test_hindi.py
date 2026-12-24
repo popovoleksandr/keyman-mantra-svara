@@ -2,7 +2,7 @@
 import sys
 from engine import load
 typ = load('mantra_svara_hi')
-u,uu,a,aa=chr(0x951),chr(0x1cda),chr(0x952),chr(0x952)*2; n=chr(0x93c); d=[chr(0xa8e0+i) for i in range(10)]
+u,a,p=chr(0x302),chr(0x30c),chr(0x30d); uu,aa,kp=u+u,a+a,chr(0x331)+p; n=chr(0x93c); d=[chr(0xa8e0+i) for i in range(10)]
 T=[ # keys, expected
 # a consonant comes with a virama; the vowel takes it away or becomes a vowel sign
 ('k','क्'),('ka','क'),('kaa','का'),('kaaa','कअ'),('ki','कि'),('kii','की'),('kiii','किइ'),('ku','कु'),('kuu','कू'),('kuuu','कुउ'),
@@ -22,13 +22,13 @@ T=[ # keys, expected
 ('a¬m','अं'),('a.m','अं'),('a.h','अः'),('a~~','अँ'),('a^^','अँ'),('g~m','ग्ँ'),('ha¬msa','हंस'),('du.hkha','दुःख'),('maa~~','माँ'),('huu~~','हूँ'),
 # svaras
 ('ka/','क'+u),('ka//','क'+uu),('ka///','क/'),('ka////','क//'),('ka\\','क'+a),('ka\\\\','क'+aa),('ka\\\\\\','क\\'),
-('ka!','क'+u),('ka!!','क!'),('kaa!','का!'),('ke!','के!'),('ki!','कि'+u),('ku!!','कु!'),('k.r!','कृ'+u),('k.r!!','कृ!'),('a!','अ'+u),('aa!','आ!'),
+('ka!','क'+p),('ka!!','क!'),('kaa!','का!'),('ke!','के!'),('ki!','कि'+p),('ku!!','कु!'),('k.r!','कृ'+p),('k.r!!','कृ!'),('a!','अ'+p),('aa!','आ!'),
 ('kaa/','का'+u),('kaa//','का'+uu),('kaa///','का/'),('kaa\\','का'+a),('kaa\\\\','का'+aa),('kaa\\\\\\','का\\'),('a/','अ'+u),('.r\\','ऋ'+a),('ai//','ऐ'+uu),
 # replacing one svara by another
-('ka/\\','क'+a),('ka//\\','क'+a),('ka!\\','क'+a),('ka\\/','क'+u),('ka\\\\/','क'+u),('ka\\!','क'+u),('ka\\\\!','क'+u),('ka//!','क'+u),
+('ka/\\','क'+a),('ka//\\','क'+a),('ka!\\','क'+a),('ka\\/','क'+u),('ka\\\\/','क'+u),('ka\\!','क'+p),('ka\\\\!','क'+p),('ka//!','क'+p),
 ('ko/\\','को'+a),('ko\\\\/','को'+u),('kaa/\\','का'+a),('kaa\\\\/','का'+u),
 # ! is the same mark as /, so it does not replace it
-('ka/!','क!'),('ka!/','क'+uu),
+('ka/!','क'+p),('ka!/','क'+u),
 # the svara stays after anusvāra, visarga and candrabindu
 ('na/.h','नः'+u),('na.h/','नः'+u),('ta/¬m','तं'+u),('ta¬m/','तं'+u),('ta/.m','तं'+u),('ta\\\\.m','तं'+aa),('ta//.h','तः'+uu),('a/~~','अँ'+u),('a\\^^','अँ'+a),
 ('na/.h\\','नः'+a),('ta\\~m','तँ'+a),
@@ -37,7 +37,7 @@ T=[ # keys, expected
 # m and n carry a svara, other consonants do not
 ('m/','म्'+u),('m//','म्'+uu),('n\\','न्'+a),('n\\\\','न्'+aa),('t/','त्/'),('t\\','त्।'),('km/h','क्म्'+u+'ह्'),
 # kampa
-('1\\','१'+a+u),('3\\','३'+a+u),('1\\\\','१\\'),('2\\','२।'),('1\\/','१'+a+u+'/'),('ve1\\','वे१'+a+u),
+('1\\','१'+kp),('3\\','३'+kp),('1\\\\','१\\'),('2\\','२।'),('1\\/','१'+kp+'/'),('ve1\\','वे१'+kp),
 # dandas, om, avagraha
 ('a \\','अ ।'),('a \\\\','अ ॥'),('a \\\\\\','अ \\'),('|','।'),('||','॥'),('|||','|'),('a |','अ ।'),('a{RA+\\}','अ।'),('a{RA+\\}{RA+\\}','अ॥'),
 ('OM','ॐ'),('OMM','ओम्'),('om','ओम्'),('x OM ','क्ष् ॐ '),('SOMA','सोम'),('naOM','नओम्'),('ta OM','त ॐ'),
@@ -53,12 +53,12 @@ T=[ # keys, expected
 ('i.+e.','इ.ए.'),('a.+r','अ.र्'),('a.+ta','अ.त'),("''",'‘'),("'''",'’'),("''''",'‚'),('""','“'),('"""','”'),('""""','„'),
 ('--','–'),('---','—'),('<<','‹'),('<<<','«'),('>>','›'),('>>>','»'),
 # the numeric keypad and capitals
-('ka{NP/}','क'+u),('ka{NP/}{NP/}','क'+uu),('to{NP*}{NP4}','तो'+d[4]),('{NP1}\\','१'+a+u),('ka{NP+}i','कइ'),
+('ka{NP/}','क'+u),('ka{NP/}{NP/}','क'+uu),('to{NP*}{NP4}','तो'+d[4]),('{NP1}\\','१'+kp),('ka{NP+}i','कइ'),
 ('KA','क'),('Kaa','का'),('RAAMA','राम'),('.Sa','ष'),('¬Sa','श'),
 (',;:?()[]{}@#$%&=',',;:?()[]{}@#$%&='),
 # mantras and words
 ('OM sva\\sti na\\ indro// v.r\\ddha¬sra!vaa.h | sva\\sti na/.h puu\\.saa vi\\¬svave//daa.h |',
- 'ॐ स्व'+a+'स्ति न'+a+' इन्द्रो'+uu+' वृ'+a+'द्धश्र'+u+'वाः । स्व'+a+'स्ति नः'+u+' पू'+a+'षा वि'+a+'श्ववे'+uu+'दाः ।'),
+ 'ॐ स्व'+a+'स्ति न'+a+' इन्द्रो'+uu+' वृ'+a+'द्धश्र'+p+'वाः । स्व'+a+'स्ति नः'+u+' पू'+a+'षा वि'+a+'श्ववे'+uu+'दाः ।'),
 ('tat sa\\vi\\turvare//.nya¬m bhargo// de\\vasya\\ dhiimahi | dhiyo\\ yo na/.h praco\\dayaa//t ||',
  'तत् स'+a+'वि'+a+'तुर्वरे'+uu+'ण्यं भर्गो'+uu+' दे'+a+'वस्य'+a+' धीमहि । धियो'+a+' यो नः'+u+' प्रचो'+a+'दया'+uu+'त् ॥'),
 ('sa\\hasra/¬siir.saa\\ puru/.sa.h','स'+a+'हस्र'+u+'शीर्षा'+a+' पुरु'+u+'षः'),('bhuumi/¬m vi\\¬svato/','भूमिं'+u+' वि'+a+'श्वतो'+u),
@@ -72,7 +72,7 @@ for k,e in T:
     for fresh in(False,True):
         g=typ(k,fresh=fresh)
         if g!=e: bad+=1; print('FAIL',k,'fresh' if fresh else '','| want',ascii(e),e,'| got',ascii(g),g)
-for k,e in [('raama','राम'),('om','ॐ'),('ka/','क'+u),('1\\','१'+a+u)]:
+for k,e in [('raama','राम'),('om','ॐ'),('ka/','क'+u),('1\\','१'+kp)]:
     g=typ(k,caps=True)
     if g!=e: bad+=1; print('FAIL caps',k,e,g)
 g=typ('/',start='देव'); bad+=g!='देव'+u; print('existing text:',g)

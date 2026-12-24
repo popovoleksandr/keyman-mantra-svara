@@ -72,6 +72,18 @@
     <File>
       <Name>..\LICENSE.md</Name>
     </File>
+    <File>
+      <Name>..\fonts\MantraSvaraDevanagari-Regular.ttf</Name>
+    </File>
+    <File>
+      <Name>..\fonts\MantraSvaraDevanagari-Bold.ttf</Name>
+    </File>
+    <File>
+      <Name>..\fonts\MantraSvaraBengali-Regular.ttf</Name>
+    </File>
+    <File>
+      <Name>..\fonts\MantraSvaraBengali-Bold.ttf</Name>
+    </File>
   </Files>
   <Keyboards>
     <Keyboard>
@@ -104,6 +116,8 @@
       <Name>Mantra Svara (Hindi)</Name>
       <ID>mantra_svara_hi</ID>
       <Version>1.6.0</Version>
+      <OSKFont>..\fonts\MantraSvaraDevanagari-Regular.ttf</OSKFont>
+      <DisplayFont>..\fonts\MantraSvaraDevanagari-Regular.ttf</DisplayFont>
       <Languages>
         <Language ID="hi">Hindi</Language>
         <Language ID="sa">Sanskrit</Language>
@@ -113,6 +127,8 @@
       <Name>Mantra Svara (Bengali)</Name>
       <ID>mantra_svara_bn</ID>
       <Version>1.6.0</Version>
+      <OSKFont>..\fonts\MantraSvaraBengali-Regular.ttf</OSKFont>
+      <DisplayFont>..\fonts\MantraSvaraBengali-Regular.ttf</DisplayFont>
       <Languages>
         <Language ID="bn">Bengali</Language>
         <Language ID="sa-Beng">Sanskrit (Bengali)</Language>

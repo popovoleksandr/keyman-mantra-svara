@@ -6,7 +6,9 @@
 <style>
   kbd { white-space: nowrap; }
   .big { font-size: 1.35em; }
+  .mantra-svara { font-family: "Mantra Svara Bengali", "Mantra Svara Devanagari", serif; }
 </style>
+<div class="mantra-svara">
 <p><a href="mantra_svara.php">English</a> | <a href="mantra_svara_ru.php">Русский</a> | <a href="mantra_svara_uk.php">Українська</a> | <a href="mantra_svara_hi.php">हिन्दी</a> | <b>বাংলা</b></p>
 <p>বৈদিক স্বরের চিহ্নসহ সংস্কৃত মন্ত্র টাইপ করার জন্য পাঁচটি কিবোর্ড। বাংলা কিবোর্ডে বাংলা লিপিতে লেখা হয় এবং হিন্দি কিবোর্ডে দেবনাগরীতে; লাতিন, রুশ ও ইউক্রেনীয় কিবোর্ডে প্রতিবর্ণীকরণে লেখা হয়। টাইপ করার নিয়ম The Heidelberg Input Solution অনুসারে। এই নির্দেশিকায় বাংলা ও হিন্দি কিবোর্ডের বর্ণনা আছে; বাকি কিবোর্ডগুলির বর্ণনা ইংরেজি, রুশ ও ইউক্রেনীয় নির্দেশিকায় আছে।</p>
 
@@ -17,25 +19,25 @@
 <p>প্যাকেজটি একসঙ্গে পাঁচটি কিবোর্ড যোগ করে। বাংলা ও হিন্দি কিবোর্ডে লাতিন কিবোর্ডের মতো একই বোতাম টিপতে হয়, অর্থাৎ ইংরেজি (QWERTY) অক্ষরের বোতাম: <kbd>k.r.s.na</kbd> টিপলে কৃষ্ণ, कृष्ण ও kṛṣṇa হয়।</p>
 
 <h2>বৈদিক স্বর</h2>
-<p>প্রথমে অক্ষর টাইপ করুন, তারপর স্বরের বোতাম টিপুন। বাংলা, হিন্দি ও লাতিন কিবোর্ডে বোতামগুলি একই।</p>
+<p>প্রথমে অক্ষর টাইপ করুন, তারপর স্বরের বোতাম টিপুন। বাংলা, হিন্দি ও লাতিন কিবোর্ডে বোতামগুলি একই, আর স্বরের চিহ্নগুলিও প্রতিবর্ণীকরণের চিহ্নের মতোই।</p>
 <table>
 <tr><th>স্বর</th><th>বোতাম</th><th>বাংলা</th><th>হিন্দি</th><th>লাতিন</th></tr>
-<tr><td>উদাত্ত (উঁচু)</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>ক॑&nbsp; কা॑&nbsp; কৃ॑</td><td class=big>क॑&nbsp; का॑&nbsp; कृ॑</td><td class=big>kâ&nbsp; kā̂&nbsp; kṛ̂</td></tr>
-<tr><td>দীর্ঘ-উদাত্ত</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>কা॑॑&nbsp; কো॑॑&nbsp; ম্॑॑</td><td class=big>का᳚&nbsp; को᳚&nbsp; म्᳚</td><td class=big>kā̂̂&nbsp; kô̂&nbsp; m̂̂</td></tr>
-<tr><td>অনুদাত্ত (নিচু)</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>ক॒&nbsp; কা॒&nbsp; কৃ॒</td><td class=big>क॒&nbsp; का॒&nbsp; कृ॒</td><td class=big>kǎ&nbsp; kā̌&nbsp; kṛ̌</td></tr>
-<tr><td>অতিনীচ (আরও নিচু)</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>ক॒॒&nbsp; কা॒॒</td><td class=big>क॒॒&nbsp; का॒॒</td><td class=big>kǎ̌&nbsp; kā̌̌</td></tr>
-<tr><td>প্রচয় (ঋগ্বেদ, শুধু হ্রস্ব স্বরবর্ণে)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>ক॑&nbsp; কি॑&nbsp; কৃ॑</td><td class=big>क॑&nbsp; कि॑&nbsp; कृ॑</td><td class=big>ka̍&nbsp; ki̍&nbsp; kṛ̍</td></tr>
-<tr><td>কম্প</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>১॒॑&nbsp; ৩॒॑</td><td class=big>१॒॑&nbsp; ३॒॑</td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
+<tr><td>উদাত্ত (উঁচু)</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>ক̂&nbsp; কা̂&nbsp; কৃ̂</td><td class=big>क̂&nbsp; का̂&nbsp; कृ̂</td><td class=big>kâ&nbsp; kā̂&nbsp; kṛ̂</td></tr>
+<tr><td>দীর্ঘ-উদাত্ত</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>কা̂̂&nbsp; কো̂̂&nbsp; ম্̂̂</td><td class=big>का̂̂&nbsp; को̂̂&nbsp; म्̂̂</td><td class=big>kā̂̂&nbsp; kô̂&nbsp; m̂̂</td></tr>
+<tr><td>অনুদাত্ত (নিচু)</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>ক̌&nbsp; কা̌&nbsp; কৃ̌</td><td class=big>क̌&nbsp; का̌&nbsp; कृ̌</td><td class=big>kǎ&nbsp; kā̌&nbsp; kṛ̌</td></tr>
+<tr><td>অতিনীচ (আরও নিচু)</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>ক̌̌&nbsp; কা̌̌</td><td class=big>क̌̌&nbsp; का̌̌</td><td class=big>kǎ̌&nbsp; kā̌̌</td></tr>
+<tr><td>প্রচয় (ঋগ্বেদ, শুধু হ্রস্ব স্বরবর্ণে)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>ক̍&nbsp; কি̍&nbsp; কৃ̍</td><td class=big>क̍&nbsp; कि̍&nbsp; कृ̍</td><td class=big>ka̍&nbsp; ki̍&nbsp; kṛ̍</td></tr>
+<tr><td>কম্প</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>১̱̍&nbsp; ৩̱̍</td><td class=big>१̱̍&nbsp; ३̱̍</td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
 <tr><td>স্বরিত (সম)</td><td>কোনো চিহ্ন নেই</td><td class=big>ক</td><td class=big>क</td><td class=big>ka</td></tr>
 </table>
 <p><b>স্বরের বোতাম কোথায়।</b> <kbd>/</kbd> ডান Shift-এর পাশে, <kbd>\</kbd> Enter-এর উপরে, আর <kbd>!</kbd>-এর জন্য Shift + 1 টিপুন। নিউমেরিক কিপ্যাডের <kbd>/</kbd>, <kbd>*</kbd> ও সংখ্যার বোতামও কাজ করে।</p>
 <ul>
 <li><b>ভুল স্বর পড়েছে?</b> ঠিক স্বরের বোতাম টিপুন: সেটি চিহ্নটি বদলে দেবে। Backspace চিহ্নটি মুছে দেয়, অক্ষর থেকে যায়।</li>
 <li><b>অক্ষরের পরে সাধারণ চিহ্ন দরকার?</b> বোতামটি আরও একবার টিপুন: <kbd>ka///</kbd> → ক/, <kbd>ka\\\</kbd> → ক\, <kbd>ka!!</kbd> → ক!.</li>
-<li>বাংলা ও দেবনাগরীতে উদাত্ত ও প্রচয়ের চিহ্ন একই, তাই <kbd>!</kbd> টিপলে <kbd>/</kbd>-এর চিহ্নই পড়ে; <kbd>!</kbd> শুধু হ্রস্ব স্বরবর্ণে কাজ করে।</li>
-<li>অতিনীচ লেখা হয় অনুদাত্তের দুটি চিহ্ন দিয়ে, আর বাংলা কিবোর্ডে দীর্ঘ-উদাত্ত লেখা হয় উদাত্তের দুটি চিহ্ন দিয়ে। বেশির ভাগ ফন্ট দুটি চিহ্নকে একই জায়গায় আঁকে, তাই সেগুলি একটি চিহ্নের মতো দেখায়।</li>
-<li>স্বর বসে স্বরবর্ণে, ব্যঞ্জনবর্ণ ও তার কার-চিহ্নে, অনুস্বার বা বিসর্গে, এবং ম্ ও ন্-এও। অনুস্বার ও বিসর্গের আগে বা পরে তা টাইপ করা যায়: <kbd>na/.h</kbd> ও <kbd>na.h/</kbd> দুটিতেই নঃ॑ হয়।</li>
-<li>ঐ ও ঔ-তে স্বর a-এর পরেও টাইপ করা যায়: <kbd>na/u</kbd> → নৌ॑।</li>
+<li><kbd>!</kbd> শুধু হ্রস্ব স্বরবর্ণে কাজ করে।</li>
+<li>এই চিহ্নগুলি <b>Mantra Svara Bengali</b> ও <b>Mantra Svara Devanagari</b> ফন্টে দেখা যায়, যেগুলি এই প্যাকেজের সঙ্গে আসে। বাংলা ও দেবনাগরীর অন্য ফন্টে এই চিহ্নগুলি নেই।</li>
+<li>স্বর বসে স্বরবর্ণে, ব্যঞ্জনবর্ণ ও তার কার-চিহ্নে, অনুস্বার বা বিসর্গে, এবং ম্ ও ন্-এও। অনুস্বার ও বিসর্গের আগে বা পরে তা টাইপ করা যায়: <kbd>na/.h</kbd> ও <kbd>na.h/</kbd> দুটিতেই নঃ̂ হয়।</li>
+<li>ঐ ও ঔ-তে স্বর a-এর পরেও টাইপ করা যায়: <kbd>na/u</kbd> → নৌ̂।</li>
 </ul>
 
 <h2>মন্ত্রের চিহ্ন</h2>
@@ -119,12 +121,13 @@
 <p>ডান Alt + সংখ্যার বোতাম টিপলে ইংরেজি সংখ্যা হয়: 1 2 3। ডান Alt + <kbd>\</kbd> যেকোনো অক্ষরের পরে দাঁড়ি (।) দেয়, দুবার টিপলে জোড়া দাঁড়ি (॥)। লাতিন, রুশ ও ইউক্রেনীয় কিবোর্ডে ডান Alt দিয়ে যে চিহ্নগুলি বসে, এই লিপিগুলিতে সেগুলির দরকার নেই, তাই এখানে সেগুলি নেই।</p>
 
 <h2>উদাহরণ</h2>
-<p class="big">ওঁ স্ব॒স্তি ন॒ ইন্দ্রো॑॑ বৃ॒দ্ধশ্র॑বাঃ । স্ব॒স্তি নঃ॑ পূ॒ষা বি॒শ্ববে॑॑দাঃ ।</p>
+<p class="big">ওঁ স্ব̌স্তি ন̌ ইন্দ্রো̂̂ বৃ̌দ্ধশ্র̍বাঃ । স্ব̌স্তি নঃ̂ পূ̌ষা বি̌শ্ববে̂̂দাঃ ।</p>
 <p class="keys">বোতাম: <kbd>OM</kbd> <kbd>sva\sti</kbd> <kbd>na\</kbd> <kbd>indro//</kbd> <kbd>v.r\ddha`sra!vaa.h</kbd> <kbd>|</kbd> <kbd>sva\sti</kbd> <kbd>na/.h</kbd> <kbd>puu\.saa</kbd> <kbd>vi\`svave//daa.h</kbd> <kbd>|</kbd></p>
-<p class="big">ॐ स्व॒स्ति न॒ इन्द्रो᳚ वृ॒द्धश्र॑वाः । स्व॒स्ति नः॑ पू॒षा वि॒श्ववे᳚दाः ।</p>
+<p class="big">ॐ स्व̌स्ति न̌ इन्द्रो̂̂ वृ̌द्धश्र̍वाः । स्व̌स्ति नः̂ पू̌षा वि̌श्ववे̂̂दाः ।</p>
 <p class="keys">হিন্দি কিবোর্ডে বোতামগুলি একই।</p>
 
 <h2>ফন্ট</h2>
-<p>স্বরের চিহ্নগুলি ইউনিকোডের সাধারণ অক্ষর, তাই লেখা কপি করা, খোঁজা ও পাঠানো যায়। সেগুলি কেমন দেখাবে তা ফন্টের উপর নির্ভর করে। বাংলার জন্য <b>Noto Serif Bengali</b> ও <b>Noto Sans Bengali</b> (বিনামূল্যে, fonts.google.com/noto) ॑ ও ॒ দেখায়, কিন্তু ᳚ এবং অক্ষরের উপরের স্বরাঙ্ক সেগুলিতে নেই; সেই কারণেই বাংলা কিবোর্ড দীর্ঘ-উদাত্ত দুটি ॑ দিয়ে এবং স্বরাঙ্ক উঁচুতে বসা সংখ্যা (⁴) দিয়ে লেখে। দেবনাগরীর জন্য <b>Noto Serif Devanagari</b> ও <b>Noto Sans Devanagari</b> সব চিহ্ন দেখায়, ᳚ এবং গানের স্বরাঙ্কও। ˹ ও ˺ গানের রেখার শুরু ও শেষ দেখায়। মন্ত্রের বইয়ে ওঁ ও দাঁড়ির লাল রং ফরম্যাটিং: সেটি আপনার এডিটরে দিন।</p>
+<p>স্বরের চিহ্নগুলি ইউনিকোডের সাধারণ অক্ষর, তাই লেখা কপি করা, খোঁজা ও পাঠানো যায়। এগুলি প্রতিবর্ণীকরণের চিহ্নই, আর বাংলা ও দেবনাগরীর সাধারণ ফন্টে এগুলি নেই। তাই প্যাকেজের সঙ্গে দুটি ফন্ট আসে, যেগুলি Keyman কিবোর্ডের সঙ্গে ইনস্টল করে: বাংলার জন্য <b>Mantra Svara Bengali</b> এবং দেবনাগরীর জন্য <b>Mantra Svara Devanagari</b>। এগুলি Noto Serif Bengali ও Noto Serif Devanagari, যেগুলিতে স্বরের চিহ্ন যোগ করা হয়েছে। আপনার এডিটরে এই লিপির লেখার জন্য এই ফন্টই বেছে নিন। অন্য যে-কোনো ফন্টে, Mantra Svara-তেও, যাতে বাংলা ও দেবনাগরীর অক্ষর নেই, চিহ্নের জায়গায় ফাঁকা চৌকো দেখা যায় বা চিহ্ন অক্ষরের উপর ভুল জায়গায় বসে। ফন্টের ফাইলগুলি প্রকল্পের fonts ফোল্ডারেও আছে (github.com/popovoleksandr/keyman-mantra-svara)। বাংলা কিবোর্ড গানের স্বরাঙ্ক উঁচুতে বসা সংখ্যা (⁴) দিয়ে লেখে; দেবনাগরীতে তা অক্ষরের উপরে লেখা হয়। ˹ ও ˺ গানের রেখার শুরু ও শেষ দেখায়। মন্ত্রের বইয়ে ওঁ ও দাঁড়ির লাল রং ফরম্যাটিং: সেটি আপনার এডিটরে দিন।</p>
 
 <p>লেখক: Oleksandr Popov (Ananta Rāma dāsa)</p>
+</div>

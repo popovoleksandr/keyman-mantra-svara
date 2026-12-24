@@ -28,18 +28,18 @@
 <tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>1̱̍&nbsp; 3̱̍</td></tr>
 <tr><td>svarita, level</td><td>no mark</td><td class=big>a</td><td>no mark</td><td class=big>а</td></tr>
 </table>
-<p>On the Hindi and Bengali keyboards the same keys type the Vedic signs of those scripts. The svara is typed after the whole syllable.</p>
+<p>On the Hindi and Bengali keyboards the same keys type the same marks after Devanagari and Bengali letters. The svara is typed after the whole syllable. Ordinary fonts of these scripts do not have these marks: use the fonts Mantra Svara Devanagari and Mantra Svara Bengali, which come with the package (see Fonts below).</p>
 <table>
 <tr><th>Svara</th><th>Keys, Hindi and Bengali</th><th>Hindi</th><th>Bengali</th></tr>
-<tr><td>udātta, high</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>क॑&nbsp; का॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কা॑&nbsp; কৃ॑</td></tr>
-<tr><td>dīrgha-udātta</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>का᳚&nbsp; को᳚&nbsp; म्᳚</td><td class=big>কা॑॑&nbsp; কো॑॑&nbsp; ম্॑॑</td></tr>
-<tr><td>anudātta, low</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>क॒&nbsp; का॒&nbsp; कृ॒</td><td class=big>ক॒&nbsp; কা॒&nbsp; কৃ॒</td></tr>
-<tr><td>atinīca, lower still</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>क॒॒&nbsp; का॒॒</td><td class=big>ক॒॒&nbsp; কা॒॒</td></tr>
-<tr><td>pracaya (Ṛg Veda, short vowels only)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>क॑&nbsp; कि॑&nbsp; कृ॑</td><td class=big>ক॑&nbsp; কি॑&nbsp; কৃ॑</td></tr>
-<tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>१॒॑&nbsp; ३॒॑</td><td class=big>১॒॑&nbsp; ৩॒॑</td></tr>
+<tr><td>udātta, high</td><td><kbd>ka/</kbd> <kbd>kaa/</kbd> <kbd>k.r/</kbd></td><td class=big>क̂&nbsp; का̂&nbsp; कृ̂</td><td class=big>ক̂&nbsp; কা̂&nbsp; কৃ̂</td></tr>
+<tr><td>dīrgha-udātta</td><td><kbd>kaa//</kbd> <kbd>ko//</kbd> <kbd>m//</kbd></td><td class=big>का̂̂&nbsp; को̂̂&nbsp; म्̂̂</td><td class=big>কা̂̂&nbsp; কো̂̂&nbsp; ম্̂̂</td></tr>
+<tr><td>anudātta, low</td><td><kbd>ka\</kbd> <kbd>kaa\</kbd> <kbd>k.r\</kbd></td><td class=big>क̌&nbsp; का̌&nbsp; कृ̌</td><td class=big>ক̌&nbsp; কা̌&nbsp; কৃ̌</td></tr>
+<tr><td>atinīca, lower still</td><td><kbd>ka\\</kbd> <kbd>kaa\\</kbd></td><td class=big>क̌̌&nbsp; का̌̌</td><td class=big>ক̌̌&nbsp; কা̌̌</td></tr>
+<tr><td>pracaya (Ṛg Veda, short vowels only)</td><td><kbd>ka!</kbd> <kbd>ki!</kbd> <kbd>k.r!</kbd></td><td class=big>क̍&nbsp; कि̍&nbsp; कृ̍</td><td class=big>ক̍&nbsp; কি̍&nbsp; কৃ̍</td></tr>
+<tr><td>kampa</td><td><kbd>1\</kbd> <kbd>3\</kbd></td><td class=big>१̱̍&nbsp; ३̱̍</td><td class=big>১̱̍&nbsp; ৩̱̍</td></tr>
 <tr><td>svarita, level</td><td>no mark</td><td class=big>क</td><td class=big>ক</td></tr>
 </table>
-<p>In these scripts udātta and pracaya are written with the same sign, so <kbd>!</kbd> gives the sign of <kbd>/</kbd>. Atinīca is two anudātta signs, and on the Bengali keyboard dīrgha-udātta is two udātta signs; most fonts draw the two in the same place, so they look like one. The svara may be typed before or after anusvāra and visarga: <kbd>na/.h</kbd> and <kbd>na.h/</kbd> both give नः॑.</p>
+<p>The svara may be typed before or after anusvāra and visarga: <kbd>na/.h</kbd> and <kbd>na.h/</kbd> both give नः̂.</p>
 <p><b>Where the svara keys are.</b> Latin, Hindi and Bengali keyboards: <kbd>/</kbd> is next to the right Shift, <kbd>\</kbd> is above Enter. Russian and Ukrainian keyboards: both are on the key above Enter: <kbd>\</kbd> alone, <kbd>/</kbd> with Shift. <kbd>!</kbd> is Shift + 1 everywhere. The <kbd>/</kbd>, <kbd>*</kbd> and digit keys of the numeric keypad work too.</p>
 <ul>
 <li><b>Wrong svara?</b> Press the right svara key: it replaces the mark. Backspace removes the mark and keeps the letter.</li>
@@ -196,7 +196,7 @@
 <tr><td>Quotes</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
 <tr><td>Dashes</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
 </table>
-<p><b>Fonts.</b> Noto Serif Devanagari and Noto Sans Devanagari (free, fonts.google.com/noto) show all the signs, including ᳚ and the gāna note numbers above the letters.</p>
+<p><b>Fonts.</b> Use Mantra Svara Devanagari, which comes with the package: other Devanagari fonts do not have the svara marks. It draws the gāna note numbers above the letters.</p>
 
 <h2>Letters: Bengali keyboard</h2>
 <p>The keys are the same as on the Hindi keyboard: <kbd>k</kbd> → ক্, <kbd>ka</kbd> → ক, <kbd>kaa</kbd> → কা, <kbd>raama</kbd> → রাম. Without a vowel <kbd>t</kbd> gives ৎ; before a vowel and in the conjuncts ত্ত ত্থ ত্ন ত্ম ত্য ত্র ত্ব it becomes ত. <kbd>b</kbd> and <kbd>v</kbd> both give ব. <kbd>y</kbd> gives য; for য় type <kbd>`y</kbd>.</p>
@@ -224,7 +224,7 @@
 <tr><td>Quotes</td><td><kbd>''</kbd> <kbd>'''</kbd> <kbd>""</kbd> <kbd>"""</kbd></td><td class=big>‘&nbsp; ’&nbsp; “&nbsp; ”</td></tr>
 <tr><td>Dashes</td><td><kbd>--</kbd> <kbd>---</kbd></td><td class=big>–&nbsp; —</td></tr>
 </table>
-<p><b>Fonts.</b> Noto Serif Bengali and Noto Sans Bengali (free, fonts.google.com/noto) show ॑ and ॒. They have no ᳚ and no note numbers above the letters, which is why the Bengali keyboard writes dīrgha-udātta as two ॑ and the note numbers as raised digits.</p>
+<p><b>Fonts.</b> Use Mantra Svara Bengali, which comes with the package: other Bengali fonts do not have the svara marks. Bengali fonts have no note numbers above the letters, which is why the Bengali keyboard writes the note numbers as raised digits.</p>
 
 <h2>Right Alt: an accent on any letter</h2>
 <p>Type the letter, then hold right Alt and press a key. The keys are named as on a Latin keyboard; they are in the same places on the Latin, Russian and Ukrainian keyboards.</p>
@@ -248,12 +248,13 @@
 <p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сти</kbd> <kbd>на\</kbd> <kbd>индро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сти</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ви\`шваве//даа.х</kbd> <kbd>\</kbd></p>
 <p class="big">ॐ сва̌сті на̌ індро̂̂ вр̣̌ддхаш́ра̍ва̄х̣ । сва̌сті на̂х̣ пӯ̌ш̣а̄ ві̌ш́ваве̂̂да̄х̣ ।</p>
 <p class="keys">Keys: <kbd>ОМ</kbd> <kbd>сва\сті</kbd> <kbd>на\</kbd> <kbd>індро//</kbd> <kbd>в.р\ддха`шра!ваа.х</kbd> <kbd>\</kbd> <kbd>сва\сті</kbd> <kbd>на/.х</kbd> <kbd>пуу\.шаа</kbd> <kbd>ві\`шваве//даа.х</kbd> <kbd>\</kbd></p>
-<p class="big">ॐ स्व॒स्ति न॒ इन्द्रो᳚ वृ॒द्धश्र॑वाः । स्व॒स्ति नः॑ पू॒षा वि॒श्ववे᳚दाः ।</p>
-<p class="big">ওঁ স্ব॒স্তি ন॒ ইন্দ্রো॑॑ বৃ॒দ্ধশ্র॑বাঃ । স্ব॒স্তি নঃ॑ পূ॒ষা বি॒শ্ববে॑॑দাঃ ।</p>
+<p class="big">ॐ स्व̌स्ति न̌ इन्द्रो̂̂ वृ̌द्धश्र̍वाः । स्व̌स्ति नः̂ पू̌षा वि̌श्ववे̂̂दाः ।</p>
+<p class="big">ওঁ স্ব̌স্তি ন̌ ইন্দ্রো̂̂ বৃ̌দ্ধশ্র̍বাঃ । স্ব̌স্তি নঃ̂ পূ̌ষা বি̌শ্ববে̂̂দাঃ ।</p>
 <p class="keys">Hindi and Bengali keyboards: the same keys as on the Latin keyboard.</p>
 
 <h2>Fonts</h2>
 <p>The svaras are ordinary Unicode characters, so the text can be copied, searched and sent. How well the marks stack depends on the font. <b>Gentium Plus</b> and <b>Charis SIL</b> (free, software.sil.org) place all of them correctly. Noto Serif and Noto Sans do too, except for the kampa digits. Many other fonts put double marks side by side. Old fonts with their own encoding, such as Balaram, ScaTimes and ScaGoudy, do not work: they have no svaras or Cyrillic and show ñ as ṣ. The red colour of ॐ and the daṇḍas in mantra books is formatting: set it in your editor.</p>
 <p>For Sāma Veda gāna there is the <b>Mantra Svara</b> font (github.com/popovoleksandr/keyman-mantra-svara, folder fonts). It is Gentium Plus that draws a note number above its letter and a line above the letters between ˹ and ˺. In other fonts you see o⁴ and to˹yā˺2i.</p>
+<p>The Hindi and Bengali keyboards type the same svara marks as the transliteration, and ordinary Devanagari and Bengali fonts do not have them. So the package comes with two fonts that do, and Keyman installs them with the keyboards: <b>Mantra Svara Devanagari</b> and <b>Mantra Svara Bengali</b>. They are Noto Serif Devanagari and Noto Serif Bengali with the svara marks added. Choose them in your editor for the text in these scripts. In any other font, also in Mantra Svara, which has no Devanagari or Bengali letters, a mark shows as an empty box or lands on its letter in the wrong place. The files are also in the folder fonts of the project.</p>
 
 <p>Author: Oleksandr Popov (Ananta Rāma dāsa)</p>

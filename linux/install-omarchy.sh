@@ -40,6 +40,15 @@ echo 'ॐBN' >"$dest/mantra_svara_bn.label"
 # Versions before 1.3.0 were called sanskrit_svara; fcitx5 drops their entries
 rm -rf "$data/sanskrit_svara"
 
+# The Hindi and Bengali keyboards type svara marks that only these fonts show
+if compgen -G "$dest/*.ttf" >/dev/null; then
+  echo "== Installing the fonts of the package"
+  fonts="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/MantraSvara"
+  mkdir -p "$fonts"
+  cp "$dest"/*.ttf "$fonts"
+  fc-cache -f "$fonts"
+fi
+
 echo "== Adding them to fcitx5"
 omarchy-restart-xcompose
 ids=(keyman:mantra_svara keyman:mantra_svara_ru keyman:mantra_svara_uk keyman:mantra_svara_hi keyman:mantra_svara_bn)

@@ -1,4 +1,4 @@
-﻿c Mantra Svara (Bengali): Sanskrit in Bengali letters with Vedic svaras.
+﻿c Mantra Svara (Bengali): Sanskrit in Bengali letters with the svara marks of the transliteration.
 c
 c The keys are those of the Latin keyboard mantra_svara: what is typed there as
 c transliteration comes out here in Bengali script. A consonant is typed without
@@ -54,7 +54,9 @@ store(kAltDigit) [RALT K_0] [RALT K_1] [RALT K_2] [RALT K_3] [RALT K_4] [RALT K_
 c ------------------------------------------------------------- letter stores --
 
 c The signs are written as numbers: U+09CD virama, U+09BC nukta, U+0982 anusvāra,
-c U+0983 visarga, U+0981 candrabindu; U+0951 udātta, U+0952 anudātta.
+c U+0983 visarga, U+0981 candrabindu.
+c The svaras are the marks of the transliteration: U+0302 udātta, U+030C anudātta,
+c U+030D pracaya; U+0331 and U+030D make a kampa digit.
 c Vowel signs: U+09BE ā, U+09BF i, U+09C0 ī, U+09C1 u, U+09C2 ū, U+09C3 ṛ, U+09C4 ṝ, U+09E2 ḷ, U+09E3 ḹ,
 c U+09C7 e, U+09C8 ai, U+09CB o, U+09CC au.
 
@@ -87,7 +89,7 @@ store(X)     outs(vowel) outs(consE) outs(matra) outs(mod)
 c Short vowels, which may carry pracaya: a consonant alone has a short a
 store(sV)    'অইউঋঌ' outs(consE) U+09BF U+09C1 U+09C3 U+09E2
 store(mn)    'মন'
-store(svara) U+0951 U+0952
+store(svara) U+0302 U+030C U+030D
 c Kampa digits
 store(kd)    '১৩'
 
@@ -115,9 +117,9 @@ notany(inWord) 'ও' + any(kCapM) > context(1) 'ও' U+0981
 + any(kNum) > index(cNum,1) use(compose)
 
 c Backspace takes off the svara first and leaves the letter in place.
-any(kd) U+0952 U+0951  + [K_BKSP] > context(1)
-U+0951 U+0951          + [K_BKSP] > nul
-U+0952 U+0952          + [K_BKSP] > nul
+any(kd) U+0331 U+030D  + [K_BKSP] > context(1)
+U+0302 U+0302          + [K_BKSP] > nul
+U+030C U+030C          + [K_BKSP] > nul
 any(svara)             + [K_BKSP] > nul
 
 c The next press deletes a consonant together with its virama and nukta.
@@ -143,37 +145,39 @@ c ========================================================================== --
 
 group(compose)
 
-c --- Svaras: type the syllable, then the svara key. One press more than the
-c     marks on offer gives the plain character.
+c --- Svaras: type the syllable, then the svara key. The marks are those of the
+c     transliteration. One press more than the marks on offer gives the plain character.
 
-c /  udātta (॑);  //  dīrgha-udātta (॑॑);  ///  plain /
-any(X) '/'                 > context(1) U+0951
-any(mn) U+09CD '/'         > context(1) U+09CD U+0951
-U+0951 '/'                  > U+0951 U+0951
-U+0951 U+0951 '/'            > '/'
-U+0952 '/'                  > U+0951
-U+0952 U+0952 '/'           > U+0951
-any(kd) U+0952 U+0951 '/'   > context(1) U+0952 U+0951 '/'
+c /  udātta (U+0302);  //  dīrgha-udātta (two of them);  ///  plain /
+any(X) '/'                 > context(1) U+0302
+any(mn) U+09CD '/'         > context(1) U+09CD U+0302
+U+0302 '/'                 > U+0302 U+0302
+U+0302 U+0302 '/'          > '/'
+U+030C '/'                 > U+0302
+U+030C U+030C '/'          > U+0302
+U+030D '/'                 > U+0302
+any(kd) U+0331 U+030D '/'  > context(1) U+0331 U+030D '/'
 
-c \  anudātta (॒);  \\  atinīca (॒॒);  \\\  plain \
-any(X) '\'                 > context(1) U+0952
-any(mn) U+09CD '\'         > context(1) U+09CD U+0952
-U+0952 '\'                  > U+0952 U+0952
-U+0952 U+0952 '\'           > '\'
-U+0951 '\'                  > U+0952
-U+0951 U+0951 '\'           > U+0952
+c \  anudātta (U+030C);  \\  atinīca (two of them);  \\\  plain \
+any(X) '\'                 > context(1) U+030C
+any(mn) U+09CD '\'         > context(1) U+09CD U+030C
+U+030C '\'                 > U+030C U+030C
+U+030C U+030C '\'          > '\'
+U+0302 '\'                 > U+030C
+U+0302 U+0302 '\'          > U+030C
+U+030D '\'                 > U+030C
 
-c !  pracaya, on short vowels only. It is the same mark as udātta, so after
-c    udātta too the next ! is plain.
-any(sV) '!'                > context(1) U+0951
-any(sV) U+0951 '!'         > context(1) '!'
-any(sV) U+0951 U+0951 '!'  > context(1) U+0951
-any(sV) U+0952 '!'         > context(1) U+0951
-any(sV) U+0952 U+0952 '!'  > context(1) U+0951
+c !  pracaya (U+030D), on short vowels only;  !!  plain !
+any(sV) '!'                > context(1) U+030D
+any(sV) U+030D '!'         > context(1) '!'
+any(sV) U+0302 '!'         > context(1) U+030D
+any(sV) U+0302 U+0302 '!'  > context(1) U+030D
+any(sV) U+030C '!'         > context(1) U+030D
+any(sV) U+030C U+030C '!'  > context(1) U+030D
 
 c Kampa: the digit 1 or 3, then the anudātta key.
-any(kd) '\'               > context(1) U+0952 U+0951
-any(kd) U+0952 U+0951 '\' > context(1) '\'
+any(kd) '\'               > context(1) U+0331 U+030D
+any(kd) U+0331 U+030D '\' > context(1) '\'
 
 c --- Dandas
 '|'  > '।'
@@ -226,16 +230,12 @@ U+09C1 '+' 'u' > U+09C1 'উ'
 c ai and au with the svara on the a: na/u
 any(consE) any(svara) 'i'   > context(1) U+09C8 context(2)
 any(consE) any(svara) 'u'   > context(1) U+09CC context(2)
-any(consE) U+0952 U+0952 'i' > context(1) U+09C8 U+0952 U+0952
-any(consE) U+0952 U+0952 'u' > context(1) U+09CC U+0952 U+0952
-any(consE) U+0951 U+0951 'i' > context(1) U+09C8 U+0951 U+0951
-any(consE) U+0951 U+0951 'u' > context(1) U+09CC U+0951 U+0951
+any(consE) any(svara) any(svara) 'i' > context(1) U+09C8 context(2) context(3)
+any(consE) any(svara) any(svara) 'u' > context(1) U+09CC context(2) context(3)
 'অ' any(svara) 'i'        > 'ঐ' context(2)
 'অ' any(svara) 'u'        > 'ঔ' context(2)
-'অ' U+0952 U+0952 'i'      > 'ঐ' U+0952 U+0952
-'অ' U+0952 U+0952 'u'      > 'ঔ' U+0952 U+0952
-'অ' U+0951 U+0951 'i'      > 'ঐ' U+0951 U+0951
-'অ' U+0951 U+0951 'u'      > 'ঔ' U+0951 U+0951
+'অ' any(svara) any(svara) 'i'      > 'ঐ' context(2) context(3)
+'অ' any(svara) any(svara) 'u'      > 'ঔ' context(2) context(3)
 c Anywhere else a vowel is a letter of its own
 'a' > 'অ'
 'i' > 'ই'
@@ -286,25 +286,19 @@ c --- Candrabindu on the syllable before: ^^ or ~~
 '~~' > U+0981
 
 c --- Anusvāra, visarga and candrabindu go before the svara of their syllable,
-c     so that na/.h and na.h/ give the same নঃ॑
+c     so that na/.h and na.h/ give the same নঃ̂
 any(svara) '.' 'm' > U+0982 context(1)
-U+0952 U+0952 '.' 'm' > U+0982 U+0952 U+0952
-U+0951 U+0951 '.' 'm' > U+0982 U+0951 U+0951
+any(svara) any(svara) '.' 'm' > U+0982 context(1) context(2)
 any(svara) '`' 'm' > U+0982 context(1)
-U+0952 U+0952 '`' 'm' > U+0982 U+0952 U+0952
-U+0951 U+0951 '`' 'm' > U+0982 U+0951 U+0951
+any(svara) any(svara) '`' 'm' > U+0982 context(1) context(2)
 any(svara) '.' 'h' > U+0983 context(1)
-U+0952 U+0952 '.' 'h' > U+0983 U+0952 U+0952
-U+0951 U+0951 '.' 'h' > U+0983 U+0951 U+0951
+any(svara) any(svara) '.' 'h' > U+0983 context(1) context(2)
 any(svara) '~' 'm' > U+0981 context(1)
-U+0952 U+0952 '~' 'm' > U+0981 U+0952 U+0952
-U+0951 U+0951 '~' 'm' > U+0981 U+0951 U+0951
+any(svara) any(svara) '~' 'm' > U+0981 context(1) context(2)
 any(svara) '^' '^' > U+0981 context(1)
-U+0952 U+0952 '^' '^' > U+0981 U+0952 U+0952
-U+0951 U+0951 '^' '^' > U+0981 U+0951 U+0951
+any(svara) any(svara) '^' '^' > U+0981 context(1) context(2)
 any(svara) '~' '~' > U+0981 context(1)
-U+0952 U+0952 '~' '~' > U+0981 U+0952 U+0952
-U+0951 U+0951 '~' '~' > U+0981 U+0951 U+0951
+any(svara) any(svara) '~' '~' > U+0981 context(1) context(2)
 
 c --- Consonants. Each comes with a virama, which the vowel after it takes away.
 any(aspK) U+09CD 'h'          > index(aspC,1) U+09CD
