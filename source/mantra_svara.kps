@@ -28,10 +28,16 @@
       <Name>..\build\mantra_svara.kvk</Name>
     </File>
     <File>
+      <Name>..\build\mantra_svara.js</Name>
+    </File>
+    <File>
       <Name>..\build\mantra_svara_ru.kmx</Name>
     </File>
     <File>
       <Name>..\build\mantra_svara_ru.kvk</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_ru.js</Name>
     </File>
     <File>
       <Name>..\build\mantra_svara_uk.kmx</Name>
@@ -40,16 +46,25 @@
       <Name>..\build\mantra_svara_uk.kvk</Name>
     </File>
     <File>
+      <Name>..\build\mantra_svara_uk.js</Name>
+    </File>
+    <File>
       <Name>..\build\mantra_svara_hi.kmx</Name>
     </File>
     <File>
       <Name>..\build\mantra_svara_hi.kvk</Name>
     </File>
     <File>
+      <Name>..\build\mantra_svara_hi.js</Name>
+    </File>
+    <File>
       <Name>..\build\mantra_svara_bn.kmx</Name>
     </File>
     <File>
       <Name>..\build\mantra_svara_bn.kvk</Name>
+    </File>
+    <File>
+      <Name>..\build\mantra_svara_bn.js</Name>
     </File>
     <File>
       <Name>welcome.htm</Name>
@@ -89,7 +104,7 @@
     <Keyboard>
       <Name>Mantra Svara (Latin)</Name>
       <ID>mantra_svara</ID>
-      <Version>1.7.0</Version>
+      <Version>1.8.0</Version>
       <Languages>
         <Language ID="sa-Latn">Sanskrit (Latin)</Language>
       </Languages>
@@ -97,7 +112,7 @@
     <Keyboard>
       <Name>Mantra Svara (Russian)</Name>
       <ID>mantra_svara_ru</ID>
-      <Version>1.7.0</Version>
+      <Version>1.8.0</Version>
       <Languages>
         <Language ID="ru">Russian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
@@ -106,7 +121,7 @@
     <Keyboard>
       <Name>Mantra Svara (Ukrainian)</Name>
       <ID>mantra_svara_uk</ID>
-      <Version>1.7.0</Version>
+      <Version>1.8.0</Version>
       <Languages>
         <Language ID="uk">Ukrainian</Language>
         <Language ID="sa-Cyrl">Sanskrit (Cyrillic)</Language>
@@ -115,7 +130,7 @@
     <Keyboard>
       <Name>Mantra Svara (Hindi)</Name>
       <ID>mantra_svara_hi</ID>
-      <Version>1.7.0</Version>
+      <Version>1.8.0</Version>
       <OSKFont>..\fonts\MantraSvaraDevanagari-Regular.ttf</OSKFont>
       <DisplayFont>..\fonts\MantraSvaraDevanagari-Regular.ttf</DisplayFont>
       <Languages>
@@ -126,7 +141,7 @@
     <Keyboard>
       <Name>Mantra Svara (Bengali)</Name>
       <ID>mantra_svara_bn</ID>
-      <Version>1.7.0</Version>
+      <Version>1.8.0</Version>
       <OSKFont>..\fonts\MantraSvaraBengali-Regular.ttf</OSKFont>
       <DisplayFont>..\fonts\MantraSvaraBengali-Regular.ttf</DisplayFont>
       <Languages>

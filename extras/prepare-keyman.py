@@ -158,7 +158,7 @@ def export(destination, layout):
         name = keyboards.findtext('Keyboard/Name')
         lang, _, description, _ = LAYOUTS[layout]
         copyfile(ROOT / 'mantra_svara.kpj', folder / (layout + '.kpj'))
-        for suffix in ('.kmn', '.kvks', '.ico'):
+        for suffix in ('.kmn', '.kvks', '.keyman-touch-layout', '.ico'):
             copyfile(SOURCE / (layout + suffix), src / (layout + suffix))
         page, body = layout_manual(name, layout)
         write(src / 'welcome/welcome.htm', page)
@@ -180,7 +180,7 @@ def export(destination, layout):
     package.find('Options/WelcomeFile').text = r'welcome\welcome.htm'
     files = package.find('Files')
     files.clear()
-    names = [f'..\\build\\{kb.findtext("ID")}.{ext}' for kb in keyboards for ext in ('kmx', 'kvk')]
+    names = [f'..\\build\\{kb.findtext("ID")}.{ext}' for kb in keyboards for ext in ('kmx', 'kvk', 'js')]
     names.extend('welcome\\' + file.name for file in sorted((src / 'welcome').glob('*.htm')))
     # The Hindi and Bengali keyboards need their fonts to show the svara marks.
     for keyboard in keyboards:
@@ -216,7 +216,9 @@ The optional [Mantra Svara font]({HOME}/tree/main/fonts) places gāna numbers an
 * Windows
 * macOS
 * Linux
-* Desktop web
+* Web
+* Android
+* iPhone and iPad
 
 Created by {package.findtext('Info/Author')}. See [LICENSE.md](LICENSE.md) for the MIT license.""")
     print(folder)

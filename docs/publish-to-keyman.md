@@ -24,7 +24,7 @@ From the root of this project, export the sources into a new directory with Pyth
 python3 extras/prepare-keyman.py build/keyman-export
 ```
 
-The exporter copies keyboard rules, visual layouts and icons without changing them. It creates package metadata, localized welcome pages and web help. The Hindi and Bengali projects also get their fonts, Mantra Svara Devanagari and Mantra Svara Bengali, next to the package source: without them the svara marks of these keyboards do not show. The fonts for the transliteration remain optional and are linked from the manuals.
+The exporter copies keyboard rules, visual layouts, touch layouts and icons without changing them. It creates package metadata, localized welcome pages and web help. The Hindi and Bengali projects also get their fonts, Mantra Svara Devanagari and Mantra Svara Bengali, next to the package source: without them the svara marks of these keyboards do not show. The fonts for the transliteration remain optional and are linked from the manuals.
 
 The exporter also writes `release/packages/mantra_svara_all`, a combined project that references the five keyboard sources. It is not submitted for now: Keyman takes a package only after its keyboards, and recommends that people download the keyboards individually.
 

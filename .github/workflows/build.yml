@@ -25,6 +25,11 @@ jobs:
       - name: Build the package
         run: npx --yes @keymanapp/kmc@18.0.255 build -W --for-publishing mantra_svara.kpj
 
+      - name: Check that the touch layouts match their plan
+        run: |
+          python3 extras/make-touch.py
+          git diff --exit-code source/*.keyman-touch-layout
+
       - name: Check that the help pages match the manuals
         run: |
           python3 extras/make-help.py

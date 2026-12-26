@@ -76,6 +76,15 @@ A gāna note number is a combining digit above the letter in Devanagari (ओ꣤)
 2. Download [mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp) and open it. On Linux, open it from `km-config`.
 3. Switch keyboards: left Alt + Shift on Windows, the Input menu on macOS, Super + Space on most Linux desktops.
 
+### Android, iPhone, iPad
+
+1. Install Keyman for [Android](https://keyman.com/android) or for [iPhone and iPad](https://keyman.com/iphone-and-ipad).
+2. Download [mantra_svara.kmp](https://github.com/popovoleksandr/keyman-mantra-svara/releases/latest/download/mantra_svara.kmp) on the device and open it with Keyman. Or open the settings of Keyman and choose **Install Keyboard or Dictionary** (Android) or **Install From File** (iPhone, iPad).
+3. To type in other apps, make Keyman a keyboard of the system. Android: in the Keyman menu choose **Get Started → Enable Keyman as system-wide keyboard**. iPhone, iPad: **Settings → General → Keyboard → Keyboards → Add New Keyboard → Keyman**, then switch on **Allow Full Access**.
+4. Switch keyboards with the globe key; hold it for the list.
+
+The typing rules are the same as on a desktop keyboard; only the keys are placed differently. The letters are where a phone has them. Above them is a row of signs: `` ` `` `~` `_` `'` `-` `+`, the daṇḍa and the three svara keys, marked ◌̂ ◌̌ ◌̍. The `123` key opens the digits and the other signs, and the key above `abc` there opens the accents of right Alt. Shift is for one letter; on the transliteration keyboards, tap it twice for capitals only. ъ is under ь on the Russian keyboard and ґ under г on the Ukrainian one: hold the key.
+
 ### Omarchy
 
     git clone https://github.com/popovoleksandr/keyman-mantra-svara.git
@@ -109,9 +118,12 @@ Then choose Gentium Plus as the font in your editor. [Charis SIL](https://softwa
 
 For the Hindi and Bengali keyboards use **Mantra Svara Devanagari** and **Mantra Svara Bengali**: Noto Serif Devanagari and Noto Serif Bengali with the svara marks of the transliteration added. They are in the package and Keyman installs them with the keyboards; the files are in the [`fonts`](fonts) folder too. No other font will do, not even Mantra Svara, which has no Devanagari or Bengali letters: the mark shows as an empty box or lands on its letter in the wrong place. [`fonts/README.md`](fonts/README.md#mantra-svara-devanagari-and-mantra-svara-bengali) tells more.
 
+On a phone the app you type in chooses the font. The Keyman app itself shows the Hindi and Bengali keyboards in the fonts of the package, and Keyman for iPhone and iPad offers to install these fonts for the other apps.
+
 ## Known limits
 
-* There is no touch layout for phones yet.
+* The touch layouts for phones and tablets were checked in Keyman's web engine with an emulated phone and tablet, not yet in the Keyman apps on a device.
+* On a phone the text shows in the font of the app you type in. How the fonts of Android and iOS stack double svaras was not checked. On Android there is no way to add the Mantra Svara Devanagari and Mantra Svara Bengali fonts to other apps, so there the svara marks of the Hindi and Bengali keyboards do not show in their places.
 * The note numbers of Sāma Veda gāna come out after the letter (o⁴), not above it, and the line above gāna syllables comes out as ˹ and ˺ around them: Unicode has combining digits for Devanagari and Grantha, but not for Latin or Cyrillic. The Mantra Svara font draws both as mantra books print them, with [limits of its own](fonts/README.md#mantra-svara).
 * The svara marks on Devanagari and Bengali letters show only in the Mantra Svara Devanagari and Mantra Svara Bengali fonts. Someone who reads your text without these fonts, on a web page or in a message, does not see the marks in their places. The fonts were checked in Chromium on Linux, not yet in Microsoft Word or on macOS.
 * Bengali fonts have no combining digits, so the Bengali keyboard writes gāna note numbers as raised digits after the letter.
@@ -127,6 +139,8 @@ Open `mantra_svara.kpj` in Keyman Developer, or run:
 The installable package is `build/mantra_svara.kmp`. GitHub Actions builds it on every push and runs the checks in `tests/`, including one that types the same keys on all three keyboards and compares the results (`python3 tests/test_same_rules.py --all` checks every combination). `tests/test_same_rules_indic.py` does the same for the Hindi and Bengali keyboards. A tag such as `v1.3.0` also publishes a release.
 
 After changing a manual (`source/welcome*.htm`), run `python3 extras/make-help.py` to update the pages for help.keyman.com.
+
+The touch layouts for phones and tablets (`source/*.keyman-touch-layout`) are written by `python3 extras/make-touch.py` from one plan for the five keyboards, with the key caps of the on-screen keyboards (`source/*.kvks`). Change the plan, not the files. Each key sends the key code and modifiers of a desktop key, so the rules in the `.kmn` files stay the only typing rules; `tests/test_touch.py` checks that each touch layout has exactly the keys of its on-screen keyboard.
 
 `python3 extras/make-font.py fonts fonts` builds the Mantra Svara fonts from the Gentium Plus ones, and `python3 extras/make-indic-font.py /usr/share/fonts/noto fonts fonts` builds Mantra Svara Devanagari and Mantra Svara Bengali from the Noto Serif fonts of these scripts (both need fontTools).
 
